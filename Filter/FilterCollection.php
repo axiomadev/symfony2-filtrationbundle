@@ -1,0 +1,100 @@
+<?php
+
+namespace Axioma\FiltrationBundle\Filter;
+
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\MongoDB\Query\Builder as MongoDBQueryBuilder;
+use Doctrine\ORM\QueryBuilder as ORMQueryBuilder;
+
+/**
+ * Class FilterCollection
+ * @package Axioma\FiltrationBundle\Filter
+ */
+class FilterCollection
+{
+    /**
+     * @var ArrayCollection $filters
+     */
+    protected $filters;
+
+
+    /**
+     * Constructor
+     */
+    public function __construct()
+    {
+        $this->filters = new ArrayCollection();
+    }
+
+    /**
+     * Get filters
+     *
+     * @return array
+     */
+    public function getFilters()
+    {
+        return $this->filters;
+    }
+
+    /**
+     * Add filter
+     *
+     * @param AbstractFilter $filter
+     *
+     * @return self|null
+     */
+    public function addFilter(AbstractFilter $filter)
+    {
+        if ($this->filters->contains($filter)) {
+            return null;
+        }
+
+        $this->filters[] = $filter;
+
+        return $this;
+    }
+
+    /**
+     * Applies filters to the QueryBuilder object.
+     *
+     * @param ORMQueryBuilder|MongoDBQueryBuilder $queryBuilder
+     *
+     * @return self
+     * @throws \Exception
+     */
+    public function applyFilters($queryBuilder)
+    {
+        if (
+            !($queryBuilder instanceof ORMQueryBuilder)
+            || !($queryBuilder instanceof MongoDBQueryBuilder)
+        ) {
+            throw new \Exception();
+        }
+
+        foreach ($this->filters as $filter) {
+            /** @var AbstractFilter $filter */
+            $filter->applyFilter($queryBuilder);
+        }
+
+        return $this;
+    }
+
+    /**
+     * Removes filter from collection by name.
+     *
+     * @param string $name
+     *
+     * @return self
+     */
+    public function removeFilterByName($name)
+    {
+        foreach ($this->filters as $filter) {
+            /** @var AbstractFilter $filter */
+            if ($filter->getName() == $name) {
+                $this->filters->removeElement($filter);
+            }
+        }
+
+        return $this;
+    }
+}

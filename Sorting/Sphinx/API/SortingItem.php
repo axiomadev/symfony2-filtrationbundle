@@ -1,0 +1,33 @@
+<?php
+
+namespace Axioma\FiltrationBundle\Sorting\Sphinx\API;
+
+use Axioma\FiltrationBundle\Sorting\Sphinx\AbstractSortingItem;
+
+/**
+ * Class SortingItem
+ * @package Axioma\FiltrationBundle\Sorting\Sphinx\API
+ */
+class SortingItem extends AbstractSortingItem
+{
+    /**
+     * {@inheritdoc}
+     */
+    public function getTransformedDirection()
+    {
+        return $this->direction == self::DIRECTION_ASC ? SPH_SORT_ATTR_ASC : SPH_SORT_ATTR_DESC;
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function applySorting($sphinxClient)
+    {
+        $sphinxClient->SetSortMode(
+            $this->getTransformedDirection(),
+            $this->getFieldName()
+        );
+
+        return $this;
+    }
+}

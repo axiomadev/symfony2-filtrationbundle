@@ -1,0 +1,21 @@
+{
+    "name": "axioma/filtration-bundle",
+    "description": "todo",
+    "keywords": ["filtration"],
+    "type": "library",
+    "license": "MIT",
+
+    "require": {
+        "php": ">=5.3.3",
+        "symfony/symfony": "2.3.*"
+    },
+
+    "autoload": {
+        "psr-0": {
+            "Axioma\\FiltrationBundle": ""
+        }
+    },
+
+    "target-dir": "Axioma/FiltrationBundle",
+    "minimum-stability": "dev"
+}
