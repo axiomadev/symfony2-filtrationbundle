@@ -20,12 +20,6 @@ class Configuration implements ConfigurationInterface
         $treeBuilder = new TreeBuilder();
         $rootNode = $treeBuilder->root('axioma_filtration');
 
-        $rootNode->children()
-            ->scalarNode('db_driver')
-                ->defaultValue('doctrine_orm')
-                ->info('Default DB driver (supports only Doctrine ORM and MongoDB ODM)')
-                ->example('doctrine_orm');
-
         return $treeBuilder;
     }
 }

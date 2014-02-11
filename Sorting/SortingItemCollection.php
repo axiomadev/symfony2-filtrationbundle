@@ -1,14 +1,16 @@
 <?php
 
-namespace Axioma\FiltrationBundle\Sorting;
+namespace Axioma\FiltrationBundle\Sorting\Doctrine;
 
+use Axioma\FiltrationBundle\Sorting\AbstractBaseSortingItem;
+use Axioma\FiltrationBundle\Sorting\Doctrine\AbstractSortingItem;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\MongoDB\Query\Builder as MongoDBQueryBuilder;
 use Doctrine\ORM\QueryBuilder as ORMQueryBuilder;
 
 /**
  * Class AbstractSortingItemCollection
- * @package Axioma\FiltrationBundle\Sorting
+ * @package Axioma\FiltrationBundle\Sorting\Doctrine
  */
 class SortingItemCollection
 {
@@ -18,9 +20,9 @@ class SortingItemCollection
     protected $items;
 
     /**
-     * @var AbstractSortingItem
+     * @var array
      */
-    protected $selectedItem;
+    protected $selectedItems = array();
 
     /**
      * Constructor
@@ -53,11 +55,11 @@ class SortingItemCollection
     /**
      * Add item
      *
-     * @param AbstractSortingItem $item
+     * @param AbstractBaseSortingItem $item
      *
      * @return self
      */
-    public function addItem(AbstractSortingItem $item)
+    public function addItem(AbstractBaseSortingItem $item)
     {
         $this->items->add($item);
 
@@ -65,15 +67,15 @@ class SortingItemCollection
     }
 
     /**
-     * Set selected item
+     * Sets selected items.
      *
-     * @param AbstractSortingItem|null $item
+     * @param array $items
      *
      * @return self
      */
-    public function setSelectedItem($item)
+    public function setSelectedItems(array $items = array())
     {
-        $this->selectedItem = $item;
+        $this->selectedItems = $items;
 
         return $this;
     }
@@ -81,22 +83,23 @@ class SortingItemCollection
     /**
      * Gets selected item.
      *
-     * @return AbstractSortingItem|null
+     * @return array
      */
-    public function getSelectedItem()
+    public function getSelectedItems()
     {
-        if ($this->selectedItem) {
-            return $this->selectedItem;
+        if (count($this->selectedItems) > 0) {
+            return $this->selectedItems;
         }
 
         foreach ($this->getItems() as $item) {
             /** @var AbstractSortingItem $item */
+
             if ($item->getIsDefault()) {
-                return $item;
+                $this->selectedItems[] = $item;
             }
         }
 
-        return null;
+        return $this->selectedItems;
     }
 
     /**
@@ -106,22 +109,31 @@ class SortingItemCollection
      */
     public function getSelectedItemName()
     {
-        return $this->getSelectedItem() ? $this->getSelectedItem()->getName() : null;
+        foreach ($this->getSelectedItems() as $selectedItem) {
+            /** @var AbstractBaseSortingItem $selectedItem */
+
+            if ($selectedItem instanceof AbstractSortingItem) {
+                return $selectedItem->getName();
+            }
+        }
+
+        return null;
     }
 
     /**
      * Sets selectedItem by name.
      *
-     * @param AbstractSortingItem $selectedItemName
+     * @param string $selectedItemName
      *
      * @return self
      */
-    public function setSelectedItemName($selectedItemName)
+    public function setSelectedItemsByName($selectedItemName)
     {
         foreach ($this->getItems() as $item) {
-            /** @var AbstractSortingItem $item */
+            /** @var AbstractBaseSortingItem $item */
+
             if ($item->getName() == $selectedItemName) {
-                $this->selectedItem = $item;
+                $this->selectedItems[] = $item;
             }
         }
 
@@ -131,22 +143,45 @@ class SortingItemCollection
     /**
      * Applies sorting to the QueryBuilder object.
      *
-     * @param \Doctrine\ORM\QueryBuilder|\Doctrine\MongoDB\Query\Builder $queryBuilder
+     * @param object $sortableObject
+     * @param array  $linkedSortableObjects
      *
      * @return self
      * @throws \Exception
      */
-    public function applySorting($queryBuilder)
+    public function applySorting($sortableObject, array $linkedSortableObjects = array())
     {
         if (
-            !($queryBuilder instanceof ORMQueryBuilder)
-            || !($queryBuilder instanceof MongoDBQueryBuilder)
+            !($sortableObject instanceof ORMQueryBuilder)
+            || !($sortableObject instanceof MongoDBQueryBuilder)
         ) {
             throw new \Exception();
         }
 
-        if ($this->getSelectedItem()) {
-            $this->getSelectedItem()->applySorting($queryBuilder);
+        if (count($this->getSelectedItems()) > 0) {
+            foreach ($this->getSelectedItems() as $selectedItem) {
+                /** @var AbstractBaseSortingItem|AbstractSortingItem $selectedItem */
+
+                $selectedItem->applySorting($sortableObject);
+
+                if ($selectedItem->hasLinkedItems()) {
+                    if (count($linkedSortableObjects) == 0) {
+                        throw new \Exception();
+                    }
+
+                    foreach ($selectedItem->getLinkedItems() as $linkedItem) {
+                        /** @var AbstractBaseSortingItem $linkedItem */
+
+                        $type = $linkedItem->getType();
+
+                        if (!array_key_exists($type, $linkedSortableObjects)) {
+                            throw new \Exception();
+                        }
+
+                        $linkedItem->applySorting($linkedSortableObjects[$type]);
+                    }
+                }
+            }
         }
 
         return $this;

@@ -7,8 +7,10 @@ use Symfony\Component\Form\FormInterface;
 /**
  * Class AbstractMultipleChoiceFilter
  * @package Axioma\FiltrationBundle\Filter
+ *
+ * @abstract
  */
-class AbstractMultipleChoiceFilter extends AbstractFilter
+abstract class AbstractMultipleChoiceFilter extends AbstractFilter
 {
     /**
      * @var array $values

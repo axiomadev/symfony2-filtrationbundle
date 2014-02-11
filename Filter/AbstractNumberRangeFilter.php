@@ -5,6 +5,8 @@ namespace Axioma\FiltrationBundle\Filter;
 /**
  * Class AbstractNumberRangeFilter
  * @package Axioma\FiltrationBundle\Filter
+ *
+ * @abstract
  */
 abstract class AbstractNumberRangeFilter extends AbstractNumberFilter
 {

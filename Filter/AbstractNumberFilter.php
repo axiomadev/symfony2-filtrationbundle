@@ -8,6 +8,8 @@ use Symfony\Component\Validator\ExecutionContextInterface;
 
 /**
  * @Assert\Callback({"validate"})
+ *
+ * @abstract
  */
 abstract class AbstractNumberFilter extends AbstractFilter
 {

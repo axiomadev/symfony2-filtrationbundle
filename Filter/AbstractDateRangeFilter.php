@@ -5,6 +5,8 @@ namespace Axioma\FiltrationBundle\Filter;
 /**
  * Class AbstractDateRangeFilter
  * @package Axioma\FiltrationBundle\Filter
+ *
+ * @abstract
  */
 abstract class AbstractDateRangeFilter extends AbstractDateFilter
 {

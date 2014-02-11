@@ -7,6 +7,8 @@ use Symfony\Component\Form\FormInterface;
 /**
  * Class AbstractDateFilter
  * @package Axioma\FiltrationBundle\Filter
+ *
+ * @abstract
  */
 abstract class AbstractDateFilter extends AbstractBaseDateFilter
 {

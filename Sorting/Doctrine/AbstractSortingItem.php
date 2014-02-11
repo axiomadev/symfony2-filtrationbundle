@@ -2,29 +2,14 @@
 
 namespace Axioma\FiltrationBundle\Sorting\Doctrine;
 
-use Axioma\FiltrationBundle\Sorting\BaseSortingItem;
+use Axioma\FiltrationBundle\Sorting\AbstractBaseSortingItem;
 
 /**
  * Class AbstractSortingItem
  * @package Axioma\FiltrationBundle\Sorting\Doctrine
  */
-abstract class AbstractSortingItem extends BaseSortingItem
+abstract class AbstractSortingItem extends AbstractBaseSortingItem
 {
-    /**
-     * @var string
-     */
-    const DIRECTION_ASC = 'asc';
-
-    /**
-     * @var string
-     */
-    const DIRECTION_DESC = 'desc';
-
-    /**
-     * @var string
-     */
-    protected $name;
-
     /**
      * @var string
      */
@@ -38,6 +23,13 @@ abstract class AbstractSortingItem extends BaseSortingItem
     protected $isDefault;
 
     /**
+     * Contains an linked items to the sorting item (e.g. Sphinx).
+     *
+     * @var array
+     */
+    protected $linkedItems = array();
+
+    /**
      * Constructor
      */
     public function __construct()
@@ -45,30 +37,6 @@ abstract class AbstractSortingItem extends BaseSortingItem
         parent::__construct();
 
         $this->isDefault = false;
-    }
-
-    /**
-     * Get name
-     *
-     * @return string
-     */
-    public function getName()
-    {
-        return $this->name;
-    }
-
-    /**
-     * Set name
-     *
-     * @param string $name
-     *
-     * @return self
-     */
-    public function setName($name)
-    {
-        $this->name = $name;
-
-        return $this;
     }
 
     /**
@@ -86,7 +54,7 @@ abstract class AbstractSortingItem extends BaseSortingItem
      *
      * @param string $title
      *
-     * @return self
+     * @return static
      */
     public function setTitle($title)
     {
@@ -110,7 +78,7 @@ abstract class AbstractSortingItem extends BaseSortingItem
      *
      * @param bool $isDefault
      *
-     * @return self
+     * @return static
      */
     public function setIsDefault($isDefault)
     {
@@ -120,11 +88,79 @@ abstract class AbstractSortingItem extends BaseSortingItem
     }
 
     /**
-     * Applies sorting to the QueryBuilder object.
+     * Sets linked items.
      *
-     * @param \Doctrine\ORM\QueryBuilder|\Doctrine\MongoDB\Query\Builder $queryBuilder
+     * @param array $linkedItems
      *
-     * @return self
+     * @throws \Exception
+     * @return static
      */
-    abstract public function applySorting($queryBuilder);
+    public function setLinkedItems(array $linkedItems = array())
+    {
+        foreach ($linkedItems as $k => $linkedItem) {
+            if (!($linkedItem instanceof AbstractBaseSortingItem)) {
+                throw new \Exception();
+            }
+
+            $linkedItems[$k] = $this->prepareLinkedItem($linkedItem);
+        }
+
+        $this->linkedItems = $linkedItems;
+
+        return $this;
+    }
+
+    /**
+     * Gets linked items.
+     *
+     * @return array
+     */
+    public function getLinkedItems()
+    {
+        return $this->linkedItems;
+    }
+
+    /**
+     * Adds linked item.
+     *
+     * @param AbstractBaseSortingItem $item
+     *
+     * @return static
+     */
+    public function addLinkedItem(AbstractBaseSortingItem $item)
+    {
+        $this->linkedItems[] = $this->prepareLinkedItem($item);
+
+        return $this;
+    }
+
+    /**
+     * Checks if the sorting item has any linked items.
+     *
+     * @return bool
+     */
+    public function hasLinkedItems()
+    {
+        return count($this->linkedItems) > 0;
+    }
+
+    /**
+     * Prepares linked item with default values.
+     *
+     * @param AbstractBaseSortingItem $item
+     *
+     * @return AbstractBaseSortingItem
+     */
+    private function prepareLinkedItem(AbstractBaseSortingItem $item)
+    {
+        if ($item->getDirection() === null) {
+            $item->setDirection($this->getDirection());
+        }
+
+        if ($item->getName() === null) {
+            $item->setName($this->getName());
+        }
+
+        return $item;
+    }
 }

@@ -1,21 +1,40 @@
 {
     "name": "axioma/filtration-bundle",
-    "description": "todo",
-    "keywords": ["filtration"],
+    "description": "Filtration bundle, which handles filters and sorting functionality.",
+    "keywords": ["filtration, sorting, filter"],
     "type": "library",
     "license": "MIT",
-
+    "authors": [
+        {
+            "name": "Vadim Ashikhmah",
+            "email": "v.ashikhman@gmail.com"
+        },
+        {
+            "name": "Dmitry Abrosimov",
+            "email": "d.abrosimov@axioma.lv"
+        }
+    ],
     "require": {
         "php": ">=5.3.3",
-        "symfony/symfony": "2.3.*"
+        "symfony/symfony": "2.3.*",
+        "doctrine/orm": ">=2.2.3,<2.4-dev",
+        "doctrine/doctrine-bundle": "1.2.*",
+        "twig/extensions": "1.0.*",
+        "symfony/assetic-bundle": "2.3.*",
+        "sensio/distribution-bundle": "2.3.*",
+        "sensio/framework-extra-bundle": "2.3.*",
+        "sensio/generator-bundle": "2.3.*",
+        "incenteev/composer-parameter-handler": "~2.0"
     },
-
+    "suggest": {
+        "doctrine/mongodb-odm": "1.0.*@dev",
+        "doctrine/mongodb-odm-bundle": "3.0.*@dev"
+    },
     "autoload": {
         "psr-0": {
             "Axioma\\FiltrationBundle": ""
         }
     },
-
     "target-dir": "Axioma/FiltrationBundle",
     "minimum-stability": "dev"
 }

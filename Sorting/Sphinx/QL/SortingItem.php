@@ -2,13 +2,13 @@
 
 namespace Axioma\FiltrationBundle\Sorting\Sphinx\QL;
 
-use Axioma\FiltrationBundle\Sorting\Sphinx\AbstractSortingItem;
+use Axioma\FiltrationBundle\Sorting\AbstractBaseSortingItem;
 
 /**
  * Class SortingItem
  * @package Axioma\FiltrationBundle\Sorting\Sphinx\QL
  */
-class SortingItem extends AbstractSortingItem
+class SortingItem extends AbstractBaseSortingItem
 {
     /**
      * {@inheritdoc}

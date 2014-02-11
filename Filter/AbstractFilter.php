@@ -7,6 +7,8 @@ use Symfony\Component\Form\FormInterface;
 /**
  * Class AbstractFilter
  * @package Axioma\FiltrationBundle\Filter
+ *
+ * @abstract
  */
 abstract class AbstractFilter
 {
