@@ -3,6 +3,7 @@
 namespace Axioma\FiltrationBundle\Sorting;
 
 use Axioma\FiltrationBundle\Model\FilterModel;
+use Axioma\FiltrationBundle\Model\ItemInterface;
 
 /**
  * Class AbstractBaseSortingItem
@@ -10,7 +11,7 @@ use Axioma\FiltrationBundle\Model\FilterModel;
  *
  * @abstract
  */
-abstract class AbstractBaseSortingItem
+abstract class AbstractBaseSortingItem implements ItemInterface
 {
     /**
      * @const

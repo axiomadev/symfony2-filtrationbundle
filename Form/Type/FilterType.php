@@ -45,6 +45,6 @@ class FilterType extends AbstractType
      */
     public function getName()
     {
-        return 'catalog_filter';
+        return 'axioma_flr';
     }
 }

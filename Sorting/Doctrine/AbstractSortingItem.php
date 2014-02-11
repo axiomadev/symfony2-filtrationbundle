@@ -2,13 +2,15 @@
 
 namespace Axioma\FiltrationBundle\Sorting\Doctrine;
 
+use Axioma\FiltrationBundle\Model\ItemInterface;
+use Axioma\FiltrationBundle\Model\LinkedItemsInterface;
 use Axioma\FiltrationBundle\Sorting\AbstractBaseSortingItem;
 
 /**
  * Class AbstractSortingItem
  * @package Axioma\FiltrationBundle\Sorting\Doctrine
  */
-abstract class AbstractSortingItem extends AbstractBaseSortingItem
+abstract class AbstractSortingItem extends AbstractBaseSortingItem implements LinkedItemsInterface
 {
     /**
      * @var string
@@ -88,12 +90,7 @@ abstract class AbstractSortingItem extends AbstractBaseSortingItem
     }
 
     /**
-     * Sets linked items.
-     *
-     * @param array $linkedItems
-     *
-     * @throws \Exception
-     * @return static
+     * {@inheritdoc}
      */
     public function setLinkedItems(array $linkedItems = array())
     {
@@ -111,9 +108,7 @@ abstract class AbstractSortingItem extends AbstractBaseSortingItem
     }
 
     /**
-     * Gets linked items.
-     *
-     * @return array
+     * {@inheritdoc}
      */
     public function getLinkedItems()
     {
@@ -121,13 +116,9 @@ abstract class AbstractSortingItem extends AbstractBaseSortingItem
     }
 
     /**
-     * Adds linked item.
-     *
-     * @param AbstractBaseSortingItem $item
-     *
-     * @return static
+     * {@inheritdoc}
      */
-    public function addLinkedItem(AbstractBaseSortingItem $item)
+    public function addLinkedItem(ItemInterface $item)
     {
         $this->linkedItems[] = $this->prepareLinkedItem($item);
 
@@ -135,9 +126,7 @@ abstract class AbstractSortingItem extends AbstractBaseSortingItem
     }
 
     /**
-     * Checks if the sorting item has any linked items.
-     *
-     * @return bool
+     * {@inheritdoc}
      */
     public function hasLinkedItems()
     {

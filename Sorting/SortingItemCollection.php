@@ -143,17 +143,17 @@ class SortingItemCollection
     /**
      * Applies sorting to the QueryBuilder object.
      *
-     * @param object $sortableObject
+     * @param object $queryBuilder
      * @param array  $linkedSortableObjects
      *
      * @return self
      * @throws \Exception
      */
-    public function applySorting($sortableObject, array $linkedSortableObjects = array())
+    public function applySorting($queryBuilder, array $linkedSortableObjects = array())
     {
         if (
-            !($sortableObject instanceof ORMQueryBuilder)
-            || !($sortableObject instanceof MongoDBQueryBuilder)
+            !($queryBuilder instanceof ORMQueryBuilder)
+            || !($queryBuilder instanceof MongoDBQueryBuilder)
         ) {
             throw new \Exception();
         }
@@ -162,7 +162,7 @@ class SortingItemCollection
             foreach ($this->getSelectedItems() as $selectedItem) {
                 /** @var AbstractBaseSortingItem|AbstractSortingItem $selectedItem */
 
-                $selectedItem->applySorting($sortableObject);
+                $selectedItem->applySorting($queryBuilder);
 
                 if ($selectedItem->hasLinkedItems()) {
                     if (count($linkedSortableObjects) == 0) {

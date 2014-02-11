@@ -58,11 +58,12 @@ class FilterCollection
      * Applies filters to the QueryBuilder object.
      *
      * @param ORMQueryBuilder|MongoDBQueryBuilder $queryBuilder
+     * @param array                               $linkedSortableObjects
      *
      * @return self
      * @throws \Exception
      */
-    public function applyFilters($queryBuilder)
+    public function applyFilters($queryBuilder, array $linkedSortableObjects = array())
     {
         if (
             !($queryBuilder instanceof ORMQueryBuilder)
@@ -74,6 +75,24 @@ class FilterCollection
         foreach ($this->filters as $filter) {
             /** @var AbstractFilter $filter */
             $filter->applyFilter($queryBuilder);
+
+            if ($filter->hasLinkedItems()) {
+                if (count($linkedSortableObjects) == 0) {
+                    throw new \Exception();
+                }
+
+                foreach ($filter->getLinkedItems() as $linkedItem) {
+                    /** @var AbstractBaseSortingItem $linkedItem */
+
+                    $type = $linkedItem->getType();
+
+                    if (!array_key_exists($type, $linkedSortableObjects)) {
+                        throw new \Exception();
+                    }
+
+                    $linkedItem->applySorting($linkedSortableObjects[$type]);
+                }
+            }
         }
 
         return $this;

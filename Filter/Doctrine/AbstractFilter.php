@@ -2,6 +2,8 @@
 
 namespace Axioma\FiltrationBundle\Filter;
 
+use Axioma\FiltrationBundle\Model\ItemInterface;
+use Axioma\FiltrationBundle\Model\LinkedItemsInterface;
 use Symfony\Component\Form\FormInterface;
 
 /**
@@ -10,15 +12,8 @@ use Symfony\Component\Form\FormInterface;
  *
  * @abstract
  */
-abstract class AbstractFilter
+abstract class AbstractFilter extends AbstractBaseFilter implements LinkedItemsInterface
 {
-    /**
-     * Name of the property associated with the filter
-     *
-     * @var string $name
-     */
-    private $name;
-
     /**
      * Title of the filter
      *
@@ -32,6 +27,13 @@ abstract class AbstractFilter
     private $formOptions = array();
 
     /**
+     * Contains an linked items to the sorting item (e.g. Sphinx).
+     *
+     * @var array
+     */
+    protected $linkedItems = array();
+
+    /**
      * Constructor
      *
      * @param null  $name
@@ -40,33 +42,10 @@ abstract class AbstractFilter
      */
     public function __construct($name = null, $title = null, $formOptions = array())
     {
-        $this->setName($name);
+        parent::__construct($name);
+
         $this->setTitle($title);
         $this->setFormOptions($formOptions);
-    }
-
-    /**
-     * Get name
-     *
-     * @return string
-     */
-    public function getName()
-    {
-        return $this->name;
-    }
-
-    /**
-     * Set name
-     *
-     * @param string $name
-     *
-     * @return AbstractFilter
-     */
-    public function setName($name)
-    {
-        $this->name = $name;
-
-        return $this;
     }
 
     /**
@@ -136,6 +115,66 @@ abstract class AbstractFilter
     }
 
     /**
+     * {@inheritdoc}
+     */
+    public function setLinkedItems(array $linkedItems = array())
+    {
+        foreach ($linkedItems as $k => $linkedItem) {
+            if (!($linkedItem instanceof AbstractBaseFilter)) {
+                throw new \Exception();
+            }
+
+            $linkedItems[$k] = $this->prepareLinkedItem($linkedItem);
+        }
+
+        $this->linkedItems = $linkedItems;
+
+        return $this;
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function getLinkedItems()
+    {
+        return $this->linkedItems;
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function addLinkedItem(ItemInterface $item)
+    {
+        $this->linkedItems[] = $this->prepareLinkedItem($item);
+
+        return $this;
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function hasLinkedItems()
+    {
+        return count($this->linkedItems) > 0;
+    }
+
+    /**
+     * Prepares linked item with default values.
+     *
+     * @param AbstractBaseFilter $item
+     *
+     * @return AbstractBaseFilter
+     */
+    private function prepareLinkedItem(AbstractBaseFilter $item)
+    {
+        if ($item->getName() === null) {
+            $item->setName($this->getName());
+        }
+
+        return $item;
+    }
+
+    /**
      * Append corresponding filter form fields to the form.
      *
      * @abstract
@@ -145,15 +184,4 @@ abstract class AbstractFilter
      * @return self
      */
     public abstract function appendFormFieldsToForm(FormInterface $form);
-
-    /**
-     * Applies filter to Query Builder object.
-     *
-     * @abstract
-     *
-     * @param \Doctrine\ORM\QueryBuilder|\Doctrine\MongoDB\Query\Builder $queryBuilder
-     *
-     * @return self
-     */
-    public abstract function applyFilter($queryBuilder);
 }

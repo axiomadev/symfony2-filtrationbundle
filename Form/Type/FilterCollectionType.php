@@ -26,7 +26,7 @@ class FilterCollectionType extends AbstractType
     public function setDefaultOptions(OptionsResolverInterface $resolver)
     {
         $resolver->setDefaults(array(
-            'data_class'         => 'AbcAgro\CatalogBundle\Filter\FilterCollection',
+            'data_class'         => 'Axioma\FiltrationBundle\Filter\FilterCollection',
             'cascade_validation' => true,
             'method'             => 'get',
             'csrf_protection'    => false,
@@ -41,6 +41,6 @@ class FilterCollectionType extends AbstractType
      */
     public function getName()
     {
-        return 'catalog_filter_collection';
+        return 'axioma_flr_col';
     }
 }
