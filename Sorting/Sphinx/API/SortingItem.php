@@ -30,4 +30,12 @@ class SortingItem extends AbstractBaseSortingItem
 
         return $this;
     }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function setInheritedData(AbstractBaseSortingItem $item)
+    {
+        $this->setDirection($item->getDirection());
+    }
 }

@@ -1,16 +1,15 @@
 <?php
 
-namespace Axioma\FiltrationBundle\Filter\MongoDB;
+namespace Axioma\FiltrationBundle\Filter\Doctrine\MongoDB;
 
-use Axioma\FiltrationBundle\Filter\AbstractTextFilter;
+use Axioma\FiltrationBundle\Filter\Doctrine\View\AbstractPresentableTextFilter;
 use Doctrine\MongoDB\Query\Builder;
-use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Class TextFilter
- * @package Axioma\FiltrationBundle\Filter\MongoDB
+ * @package Axioma\FiltrationBundle\Filter\Doctrine\MongoDB
  */
-class TextFilter extends AbstractTextFilter
+class TextFilter extends AbstractPresentableTextFilter
 {
     /**
      * {@inheritDoc}

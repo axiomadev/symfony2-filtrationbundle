@@ -2,29 +2,39 @@
 
 namespace Axioma\FiltrationBundle\Filter\Sphinx\API;
 
-use Axioma\FiltrationBundle\Filter\AbstractBaseFilter;
+use Axioma\FiltrationBundle\Filter\AbstractToggleFilter;
+use \SphinxClient as SphinxClient;
 
 /**
  * Class ToggleFilter
  * @package Axioma\FiltrationBundle\Filter\Sphinx\API
  */
-class ToggleFilter extends AbstractBaseFilter
+class ToggleFilter extends AbstractToggleFilter
 {
     /**
      * {@inheritDoc}
      */
-    public function applyFilter($queryBuilder)
+    public function applyFilter($sphinxClient)
     {
-        if (!($queryBuilder instanceof Builder)) {
+        if (!($sphinxClient instanceof SphinxClient)) {
             throw new \Exception();
         }
 
         if (null !== $this->getValue()) {
-            $queryBuilder
-                ->field($this->getName())
-                ->equals($this->getValue());
+            $sphinxClient->SetFilter(
+                $this->getName(),
+                array($this->value)
+            );
         }
 
         return $this;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function setInheritedData(AbstractToggleFilter $item)
+    {
+        $this->setValue($item->getValue());
     }
 }

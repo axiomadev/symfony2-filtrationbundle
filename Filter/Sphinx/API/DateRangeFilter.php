@@ -1,9 +1,9 @@
 <?php
 
-namespace Axioma\FiltrationBundle\Filter\MongoDB;
+namespace Axioma\FiltrationBundle\Filter\Sphinx\API;
 
 use Axioma\FiltrationBundle\Filter\AbstractDateRangeFilter;
-use Doctrine\MongoDB\Query\Builder;
+use \SphinxClient as SphinxClient;
 
 /**
  * Class DateRangeFilter
@@ -14,52 +14,71 @@ class DateRangeFilter extends AbstractDateRangeFilter
     /**
      * {@inheritDoc}
      */
-    public function applyFilter($queryBuilder)
+    public function applyFilter($sphinxClient)
     {
-        if (!($queryBuilder instanceof Builder)) {
+        if (!($sphinxClient instanceof SphinxClient)) {
             throw new \Exception();
         }
 
-        if (!$this->datetime) {
-            if ($this->getFromValue()) {
-                $this->getFromValue()->setTime(0, 0, 0);
-            }
+        if ($this->getFromValue()) {
+            $this->getFromValue()->setTime(0, 0, 0);
+        }
 
-            if ($this->getToValue()) {
-                $this->getToValue()->setTime(23, 59, 59);
-            }
+        if ($this->getToValue()) {
+            $this->getToValue()->setTime(23, 59, 59);
         }
 
         if ($this->getFromValue() && !$this->getToValue()) {
-            $queryBuilder
-                ->field($this->getName() . $this->getFromPostfix())->gte($this->getFromValue())
-                ->field($this->getName() . $this->getToPostfix())->gte($this->getFromValue());
+            $sphinxClient->SetFilterRange(
+                $this->getName() . '_from',
+                $this->getFromValue()->format('U'),
+                \DateTime::createFromFormat('Y-m-d', '2020-01-01')->format('U')
+            );
+
+            $sphinxClient->SetFilterRange(
+                $this->getName() . '_to',
+                $this->getFromValue()->format('U'),
+                \DateTime::createFromFormat('Y-m-d', '2020-01-01')->format('U')
+            );
         } elseif ($this->getFromValue() && $this->getToValue() && (
                 $this->getToValue() > $this->getFromValue()
                 || $this->getToValue() == $this->getFromValue()
             )
         ) {
-            $queryBuilder
-                ->addAnd(
-                    $queryBuilder->expr(
-                        $queryBuilder
-                            ->field($this->getName() . $this->getFromPostfix())->gte($this->getFromValue())
-                            ->field($this->getName() . $this->getFromPostfix())->lte($this->getToValue())
-                    )
-                )
-                ->addAnd(
-                    $queryBuilder->expr(
-                        $queryBuilder
-                            ->field($this->getName() . $this->getToPostfix())->gte($this->getFromValue())
-                            ->field($this->getName() . $this->getToPostfix())->lte($this->getToValue())
-                    )
-                );
+            $sphinxClient->SetFilterRange(
+                $this->getName() . '_from',
+                $this->getFromValue()->format('U'),
+                $this->getToValue()->format('U')
+            );
+
+            $sphinxClient->SetFilterRange(
+                $this->getName() . '_to',
+                $this->getFromValue()->format('U'),
+                $this->getToValue()->format('U')
+            );
         } elseif (!$this->getFromValue() && $this->getToValue()) {
-            $queryBuilder
-                ->field($this->getName() . $this->getFromPostfix())->lte($this->getToValue())
-                ->field($this->getName() . $this->getToPostfix())->lte($this->getToValue());
+            $sphinxClient->SetFilterRange(
+                $this->getName() . '_from',
+                1,
+                $this->getToValue()->format('U')
+            );
+
+            $sphinxClient->SetFilterRange(
+                $this->getName() . '_to',
+                1,
+                $this->getToValue()->format('U')
+            );
         }
 
         return $this;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function setInheritedData(AbstractDateRangeFilter $item)
+    {
+        $this->setFromValue($item->getFromValue());
+        $this->setToValue($item->getToValue());
     }
 }

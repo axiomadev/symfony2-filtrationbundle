@@ -3,12 +3,12 @@
 namespace Axioma\FiltrationBundle\Filter;
 
 /**
- * Class AbstractBaseDateFilter
+ * Class AbstractDateFilter
  * @package Axioma\FiltrationBundle\Filter
  *
  * @abstract
  */
-abstract class AbstractBaseDateFilter extends AbstractFilter
+abstract class AbstractDateFilter extends AbstractFilter
 {
     /**
      * @var \DateTime $value

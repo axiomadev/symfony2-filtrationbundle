@@ -1,0 +1,74 @@
+<?php
+
+namespace Axioma\FiltrationBundle\Filter;
+
+/**
+ * Class AbstractNumberFilter
+ * @package Axioma\FiltrationBundle\Filter
+ *
+ * @abstract
+ */
+abstract class AbstractNumberFilter extends AbstractFilter
+{
+    /**
+     * @var string $value
+     *
+     * @Assert\Type(type="integer")
+     */
+    private $fromValue;
+
+    /**
+     * @var string $toValue
+     *
+     * @Assert\Type(type="integer")
+     */
+    private $toValue;
+
+    /**
+     * Get fromValue
+     *
+     * @return string
+     */
+    public function getFromValue()
+    {
+        return $this->fromValue;
+    }
+
+    /**
+     * Set fromValue
+     *
+     * @param string $fromValue
+     *
+     * @return self
+     */
+    public function setFromValue($fromValue)
+    {
+        $this->fromValue = $fromValue;
+
+        return $this;
+    }
+
+    /**
+     * Get toValue
+     *
+     * @return string
+     */
+    public function getToValue()
+    {
+        return $this->toValue;
+    }
+
+    /**
+     * Set toValue
+     *
+     * @param string $toValue
+     *
+     * @return self
+     */
+    public function setToValue($toValue)
+    {
+        $this->toValue = $toValue;
+
+        return $this;
+    }
+}

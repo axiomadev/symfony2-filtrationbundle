@@ -1,15 +1,15 @@
 <?php
 
-namespace Axioma\FiltrationBundle\Filter\MongoDB;
+namespace Axioma\FiltrationBundle\Filter\Doctrine\MongoDB;
 
-use Axioma\FiltrationBundle\Filter\AbstractNumberFilter;
+use Axioma\FiltrationBundle\Filter\Doctrine\AbstractNumberFilter as DoctrineNumberFilter;
 use Doctrine\MongoDB\Query\Builder;
 
 /**
  * Class NumberFilter
- * @package Axioma\FiltrationBundle\Filter\MongoDB
+ * @package Axioma\FiltrationBundle\Filter\Doctrine\MongoDB
  */
-class NumberFilter extends AbstractNumberFilter
+class NumberFilter extends DoctrineNumberFilter
 {
     /**
      * {@inheritDoc}

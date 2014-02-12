@@ -1,87 +1,18 @@
 <?php
 
-namespace Axioma\FiltrationBundle\Filter;
+namespace Axioma\FiltrationBundle\Filter\Doctrine;
 
 use Symfony\Component\Form\FormInterface;
+use Axioma\FiltrationBundle\Filter\AbstractMultipleChoiceFilter as BaseMultipleChoiceFilter;
 
 /**
  * Class AbstractMultipleChoiceFilter
- * @package Axioma\FiltrationBundle\Filter
+ * @package Axioma\FiltrationBundle\Filter\Doctrine
  *
  * @abstract
  */
-abstract class AbstractMultipleChoiceFilter extends AbstractFilter
+abstract class AbstractMultipleChoiceFilter extends BaseMultipleChoiceFilter
 {
-    /**
-     * @var array $values
-     */
-    protected $values = array();
-
-    /**
-     * @var array $choices
-     */
-    protected $choices = array();
-
-    /**
-     * Get choices
-     *
-     * @return array
-     */
-    public function getChoices()
-    {
-        return $this->choices;
-    }
-
-    /**
-     * Set choices
-     *
-     * @param array $choices
-     *
-     * @return MultipleChoiceFilter
-     */
-    public function setChoices(array $choices)
-    {
-        $this->choices = $choices;
-
-        return $this;
-    }
-
-    /**
-     * Add choice
-     *
-     * @param array $choice
-     *
-     * @return MultipleChoiceFilter
-     */
-    public function addChoice(array $choice)
-    {
-        $this->choices = array_merge($this->choices, $choice);
-    }
-
-    /**
-     * Get values
-     *
-     * @return array
-     */
-    public function getValues()
-    {
-        return $this->values;
-    }
-
-    /**
-     * Set values
-     *
-     * @param array $values
-     *
-     * @return MultipleChoiceFilter
-     */
-    public function setValues(array $values)
-    {
-        $this->values = $values;
-
-        return $this;
-    }
-
     /**
      * {@inheritDoc}
      */

@@ -2,91 +2,19 @@
 
 namespace Axioma\FiltrationBundle\Form\Type;
 
+use Axioma\FiltrationBundle\Sorting\SortingItemCollection;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolverInterface;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\Form\FormEvent;
 
+/**
+ * Class SortingType
+ * @package Axioma\FiltrationBundle\Form\Type
+ */
 class SortingType extends AbstractType
 {
-
-    /**
-     * Sets linked items.
-     *
-     * @param array $linkedItems
-     *
-     * @throws \Exception
-     * @return static
-     */
-    public function setLinkedItems(array $linkedItems = array())
-    {
-        foreach ($linkedItems as $k => $linkedItem) {
-            if (!($linkedItem instanceof AbstractBaseSortingItem)) {
-                throw new \Exception();
-            }
-
-            $linkedItems[$k] = $this->prepareLinkedItem($linkedItem);
-        }
-
-        $this->linkedItems = $linkedItems;
-
-        return $this;
-    }
-
-    /**
-     * Gets linked items.
-     *
-     * @return array
-     */
-    public function getLinkedItems()
-    {
-        return $this->linkedItems;
-    }
-
-    /**
-     * Adds linked item.
-     *
-     * @param AbstractBaseSortingItem $item
-     *
-     * @return static
-     */
-    public function addLinkedItem(AbstractBaseSortingItem $item)
-    {
-        $this->linkedItems[] = $this->prepareLinkedItem($item);
-
-        return $this;
-    }
-
-    /**
-     * Checks if the sorting item has any linked items.
-     *
-     * @return bool
-     */
-    public function hasLinkedItems()
-    {
-        return count($this->linkedItems) > 0;
-    }
-
-    /**
-     * Prepares linked item with default values.
-     *
-     * @param AbstractBaseSortingItem $item
-     *
-     * @return AbstractBaseSortingItem
-     */
-    private function prepareLinkedItem(AbstractBaseSortingItem $item)
-    {
-        if ($item->getDirection() === null) {
-            $item->setDirection($this->getDirection());
-        }
-
-        if ($item->getName() === null) {
-            $item->setName($this->getName());
-        }
-
-        return $item;
-    }
     /**
      * {@inheritDoc}
      */
@@ -97,11 +25,12 @@ class SortingType extends AbstractType
             $sortingItemCollection = $event->getData();
             $form = $event->getForm();
 
-            if (!$sortingItemCollection) {
+            if (!$sortingItemCollection || !($sortingItemCollection instanceof SortingItemCollection)) {
                 return;
             }
 
             $choices = array();
+
             foreach ($sortingItemCollection->getItems() as $item) {
                 $choices[$item->getName()] = $item->getTitle();
             }

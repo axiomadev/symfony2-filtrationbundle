@@ -1,81 +1,22 @@
 <?php
 
-namespace Axioma\FiltrationBundle\Filter;
+namespace Axioma\FiltrationBundle\Filter\Doctrine;
 
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Validator\ExecutionContextInterface;
+use Axioma\FiltrationBundle\Filter\AbstractNumberFilter as BaseNumberFilter;
 
 /**
- * @Assert\Callback({"validate"})
+ * Class AbstractNumberFilter
+ * @package Axioma\FiltrationBundle\Filter\Doctrine
  *
  * @abstract
+ *
+ * @Assert\Callback({"validate"})
  */
-abstract class AbstractNumberFilter extends AbstractFilter
+abstract class AbstractNumberFilter extends BaseNumberFilter
 {
-    /**
-     * @var string $value
-     *
-     * @Assert\Type(type="integer")
-     */
-    private $fromValue;
-
-    /**
-     * @var string $toValue
-     *
-     * @Assert\Type(type="integer")
-     */
-    private $toValue;
-
-
-    /**
-     * Get fromValue
-     *
-     * @return string
-     */
-    public function getFromValue()
-    {
-        return $this->fromValue;
-    }
-
-    /**
-     * Set fromValue
-     *
-     * @param string $fromValue
-     *
-     * @return self
-     */
-    public function setFromValue($fromValue)
-    {
-        $this->fromValue = $fromValue;
-
-        return $this;
-    }
-
-    /**
-     * Get toValue
-     *
-     * @return string
-     */
-    public function getToValue()
-    {
-        return $this->toValue;
-    }
-
-    /**
-     * Set toValue
-     *
-     * @param string $toValue
-     *
-     * @return self
-     */
-    public function setToValue($toValue)
-    {
-        $this->toValue = $toValue;
-
-        return $this;
-    }
-
     /**
      * {@inheritDoc}
      */

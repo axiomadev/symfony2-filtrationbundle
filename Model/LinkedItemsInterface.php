@@ -2,8 +2,6 @@
 
 namespace Axioma\FiltrationBundle\Model;
 
-use Axioma\FiltrationBundle\Sorting\AbstractBaseSortingItem;
-
 /**
  * Interface LinkedItemsInterface
  * @package Axioma\FiltrationBundle\Model

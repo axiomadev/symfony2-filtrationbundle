@@ -5,7 +5,7 @@ namespace Axioma\FiltrationBundle\Manager;
 use Axioma\FiltrationBundle\Filter\AbstractFilter;
 use Axioma\FiltrationBundle\Filter\FilterCollection;
 use Axioma\FiltrationBundle\Form\Type\FilterCollectionType;
-use Axioma\FiltrationBundle\Model\FilterModel;
+use Axioma\FiltrationBundle\Model\FiltrationModel;
 
 /**
  * Class FilterManager
@@ -52,7 +52,7 @@ class FilterManager extends BaseManager
     public function createItem($type, $dbDriver = null)
     {
         $namespace = $this->getDefaultNamespace('filter', $dbDriver);
-        $filterType = FilterModel::getFilterTypeAsText($type);
+        $filterType = FiltrationModel::getFilterTypeAsText($type);
 
         if (is_null($filterType)) {
             throw new \Exception(sprintf('Given filter type "%s" does not exist.', $filterType));

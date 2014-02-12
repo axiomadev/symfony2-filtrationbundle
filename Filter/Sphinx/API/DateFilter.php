@@ -1,9 +1,9 @@
 <?php
 
-namespace Axioma\FiltrationBundle\Filter\MongoDB;
+namespace Axioma\FiltrationBundle\Filter\Sphinx\API;
 
 use Axioma\FiltrationBundle\Filter\AbstractDateFilter;
-use Doctrine\MongoDB\Query\Builder;
+use \SphinxClient as SphinxClient;
 
 /**
  * Class DateFilter
@@ -14,9 +14,9 @@ class DateFilter extends AbstractDateFilter
     /**
      * {@inheritDoc}
      */
-    public function applyFilter($queryBuilder)
+    public function applyFilter($sphinxClient)
     {
-        if (!($queryBuilder instanceof Builder)) {
+        if (!($sphinxClient instanceof SphinxClient)) {
             throw new \Exception();
         }
 
@@ -29,27 +29,37 @@ class DateFilter extends AbstractDateFilter
         }
 
         if ($this->getFromValue() && !$this->getToValue()) {
-            $queryBuilder
-                ->field($this->getName())->gte($this->getFromValue());
+            $sphinxClient->SetFilterRange(
+                $this->getName(),
+                $this->getFromValue()->format('U'),
+                \DateTime::createFromFormat('Y-m-d', '2020-01-01')->format('U')
+            );
         } elseif ($this->getFromValue() && $this->getToValue() && (
                 $this->getToValue() > $this->getFromValue()
                 || $this->getToValue() == $this->getFromValue()
-            )
-        ) {
-            $queryBuilder
-                ->addOr(
-                    $queryBuilder->expr()
-                        ->field($this->getName())->gte($this->getFromValue())
-                )
-                ->addOr(
-                    $queryBuilder->expr()
-                        ->field($this->getName())->lte($this->getToValue())
-                );
+            )) {
+            $sphinxClient->SetFilterRange(
+                $this->getName(),
+                $this->getFromValue()->format('U'),
+                $this->getToValue()->format('U')
+            );
         } elseif (!$this->getFromValue() && $this->getToValue()) {
-            $queryBuilder
-                ->field($this->getName())->lte($this->getToValue());
+            $sphinxClient->SetFilterRange(
+                $this->getName(),
+                1,
+                $this->getToValue()->format('U')
+            );
         }
 
         return $this;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function setInheritedData(AbstractDateFilter $item)
+    {
+        $this->setFromValue($item->getFromValue());
+        $this->setToValue($item->getToValue());
     }
 }

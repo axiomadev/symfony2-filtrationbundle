@@ -3,7 +3,8 @@
 namespace Axioma\FiltrationBundle\Manager;
 
 use Axioma\FiltrationBundle\Form\Type\SortingType;
-use Axioma\FiltrationBundle\Model\FilterModel;
+use Axioma\FiltrationBundle\Model\FiltrationModel;
+use Axioma\FiltrationBundle\Model\ItemModel;
 use Axioma\FiltrationBundle\Sorting\AbstractBaseSortingItem;
 use Axioma\FiltrationBundle\Sorting\Doctrine\AbstractSortingItem;
 use Axioma\FiltrationBundle\Sorting\Doctrine\SortingItemCollection;
@@ -55,7 +56,7 @@ class SortingManager extends BaseManager
 
         /** @var AbstractBaseSortingItem $sortingItem */
         $sortingItem = new $sortingItem();
-        $sortingItem->setType(FilterModel::getItemTypeByDBType($dbDriver));
+        $sortingItem->setType(ItemModel::getItemTypeByDBType($dbDriver));
 
         return $sortingItem;
     }

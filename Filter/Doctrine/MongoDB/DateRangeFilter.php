@@ -1,15 +1,15 @@
 <?php
 
-namespace Axioma\FiltrationBundle\Filter\MongoDB;
+namespace Axioma\FiltrationBundle\Filter\Doctrine\MongoDB;
 
-use Axioma\FiltrationBundle\Filter\AbstractDateRangeFilter;
+use Axioma\FiltrationBundle\Filter\AbstractDateRangeFilter as BaseDateRangeFilter;
 use Doctrine\MongoDB\Query\Builder;
 
 /**
  * Class DateRangeFilter
- * @package Axioma\FiltrationBundle\Filter\MongoDB
+ * @package Axioma\FiltrationBundle\Filter\Doctrine\MongoDB
  */
-class DateRangeFilter extends AbstractDateRangeFilter
+class DateRangeFilter extends BaseDateRangeFilter
 {
     /**
      * {@inheritDoc}

@@ -2,7 +2,7 @@
 
 namespace Axioma\FiltrationBundle\Sorting;
 
-use Axioma\FiltrationBundle\Model\FilterModel;
+use Axioma\FiltrationBundle\Model\FiltrationModel;
 use Axioma\FiltrationBundle\Model\ItemInterface;
 
 /**
@@ -51,7 +51,7 @@ abstract class AbstractBaseSortingItem implements ItemInterface
     public function __construct()
     {
         $this->direction = static::DIRECTION_ASC;
-        $this->type = FilterModel::TYPE_DOCTRINE_ITEM;
+        $this->type = FiltrationModel::TYPE_DOCTRINE_ITEM;
     }
 
     /**
@@ -170,6 +170,18 @@ abstract class AbstractBaseSortingItem implements ItemInterface
     public function getType()
     {
         return $this->type;
+    }
+
+    /**
+     * Sets inherited data from parent object.
+     *
+     * @param AbstractBaseSortingItem $item
+     *
+     * @throws \Exception
+     */
+    public function setInheritedData(AbstractBaseSortingItem $item)
+    {
+        throw new \Exception('You must implement this method in your child classes.');
     }
 
     /**

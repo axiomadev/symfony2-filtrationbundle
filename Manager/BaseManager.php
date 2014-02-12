@@ -2,7 +2,7 @@
 
 namespace Axioma\FiltrationBundle\Manager;
 
-use Axioma\FiltrationBundle\Model\FilterModel;
+use Axioma\FiltrationBundle\Model\FiltrationModel;
 
 /**
  * Class BaseManager
@@ -36,7 +36,7 @@ class BaseManager
             throw new \Exception('You must define the DB driver.');
         }
 
-        if (!array_key_exists($dbDriver, FilterModel::getDBTypes())) {
+        if (!array_key_exists($dbDriver, FiltrationModel::getDBTypes())) {
             throw new \Exception(sprintf('Given DB driver "%s" is not supported.', $dbDriver));
         }
 
@@ -59,7 +59,7 @@ class BaseManager
             $dbDriver = $this->dbDriver;
         }
 
-        return FilterModel::getDefaultNamespace($type, $dbDriver);
+        return FiltrationModel::getDefaultNamespace($type, $dbDriver);
     }
 
     /**

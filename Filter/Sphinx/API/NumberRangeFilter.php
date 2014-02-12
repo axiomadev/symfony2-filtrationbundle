@@ -1,9 +1,9 @@
 <?php
 
-namespace Axioma\FiltrationBundle\Filter\MongoDB;
+namespace Axioma\FiltrationBundle\Filter\Sphinx\API;
 
 use Axioma\FiltrationBundle\Filter\AbstractNumberRangeFilter;
-use Doctrine\MongoDB\Query\Builder;
+use \SphinxClient as SphinxClient;
 
 /**
  * Class NumberRangeFilter
@@ -14,32 +14,49 @@ class NumberRangeFilter extends AbstractNumberRangeFilter
     /**
      * {@inheritDoc}
      */
-    public function applyFilter($queryBuilder)
+    public function applyFilter($sphinxClient)
     {
-        if (!($queryBuilder instanceof Builder)) {
+        if (!($sphinxClient instanceof SphinxClient)) {
             throw new \Exception();
         }
 
         if ($this->getFromValue() && !$this->getToValue()) {
-            $queryBuilder
-                ->field($this->getName() . $this->getFromPostfix())
-                ->gte($this->getFromValue());
+            $sphinxClient->SetFilterRange(
+                $this->getName() . '_from',
+                $this->getFromValue(),
+                PHP_INT_MAX
+            );
         } elseif ($this->getFromValue() && $this->getToValue() && (
                 $this->getToValue() > $this->getFromValue()
                 || $this->getToValue() == $this->getFromValue()
-            )
-        ) {
-            $queryBuilder
-                ->field($this->getName() . $this->getFromPostfix())->gte($this->getFromValue())
-                ->field($this->getName() . $this->getFromPostfix())->lte($this->getToValue())
-                ->field($this->getName() . $this->getToPostfix())->gte($this->getFromValue())
-                ->field($this->getName() . $this->getToPostfix())->lte($this->getToValue());
+            )) {
+            $sphinxClient->SetFilterRange(
+                $this->getName() . '_from',
+                $this->getFromValue(),
+                $this->getToValue()
+            );
+            $sphinxClient->SetFilterRange(
+                $this->getName() . '_to',
+                $this->getFromValue(),
+                $this->getToValue()
+            );
         } elseif (!$this->getFromValue() && $this->getToValue()) {
-            $queryBuilder
-                ->field($this->getName() . $this->getToPostfix())
-                ->lte($this->getToValue());
+            $sphinxClient->SetFilterRange(
+                $this->getName() . '_to',
+                1,
+                $this->getToValue()
+            );
         }
 
         return $this;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function setInheritedData(AbstractNumberRangeFilter $item)
+    {
+        $this->setFromValue($item->getFromValue());
+        $this->setToValue($item->getToValue());
     }
 }

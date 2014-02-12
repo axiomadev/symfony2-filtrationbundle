@@ -1,49 +1,18 @@
 <?php
 
-namespace Axioma\FiltrationBundle\Filter;
+namespace Axioma\FiltrationBundle\Filter\Doctrine;
 
 use Symfony\Component\Form\FormInterface;
-use Symfony\Component\Validator\Constraints as Assert;
+use Axioma\FiltrationBundle\Filter\AbstractToggleFilter as BaseToggleFilter;
 
 /**
  * Class AbstractToggleFilter
- * @package Axioma\FiltrationBundle\Filter
+ * @package Axioma\FiltrationBundle\Filter\Doctrine
  *
  * @abstract
  */
-abstract class AbstractToggleFilter extends AbstractFilter
+abstract class AbstractToggleFilter extends BaseToggleFilter
 {
-    /**
-     * @var string $value
-     *
-     * @Assert\Length(max=255)
-     */
-    protected $value;
-
-    /**
-     * Get value
-     *
-     * @return string
-     */
-    public function getValue()
-    {
-        return $this->value;
-    }
-
-    /**
-     * Set value
-     *
-     * @param string $value
-     *
-     * @return TextFilter
-     */
-    public function setValue($value)
-    {
-        $this->value = $value;
-
-        return $this;
-    }
-
     /**
      * {@inheritDoc}
      */

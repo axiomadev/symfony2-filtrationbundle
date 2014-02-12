@@ -1,6 +1,6 @@
 <?php
 
-namespace Axioma\FiltrationBundle\Sorting\Doctrine;
+namespace Axioma\FiltrationBundle\Sorting;
 
 use Axioma\FiltrationBundle\Sorting\AbstractBaseSortingItem;
 use Axioma\FiltrationBundle\Sorting\Doctrine\AbstractSortingItem;
@@ -178,6 +178,7 @@ class SortingItemCollection
                             throw new \Exception();
                         }
 
+                        $linkedItem->setInheritedData($selectedItem);
                         $linkedItem->applySorting($linkedSortableObjects[$type]);
                     }
                 }

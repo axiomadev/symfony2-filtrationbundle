@@ -1,15 +1,15 @@
 <?php
 
-namespace Axioma\FiltrationBundle\Filter\MongoDB;
+namespace Axioma\FiltrationBundle\Filter\Doctrine\MongoDB;
 
-use Axioma\FiltrationBundle\Filter\AbstractNumberRangeFilter;
+use Axioma\FiltrationBundle\Filter\AbstractNumberRangeFilter as BaseNumberRangeFilter;
 use Doctrine\MongoDB\Query\Builder;
 
 /**
  * Class NumberRangeFilter
- * @package Axioma\FiltrationBundle\Filter\MongoDB
+ * @package Axioma\FiltrationBundle\Filter\Doctrine\MongoDB
  */
-class NumberRangeFilter extends AbstractNumberRangeFilter
+class NumberRangeFilter extends BaseNumberRangeFilter
 {
     /**
      * {@inheritDoc}

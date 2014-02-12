@@ -5,8 +5,11 @@ namespace Axioma\FiltrationBundle\Form\Type;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolverInterface;
-use Axioma\FiltrationBundle\Form\Type\FilterType;
 
+/**
+ * Class FilterCollectionType
+ * @package Axioma\FiltrationBundle\Form\Type
+ */
 class FilterCollectionType extends AbstractType
 {
     /**
@@ -31,7 +34,7 @@ class FilterCollectionType extends AbstractType
             'method'             => 'get',
             'csrf_protection'    => false,
             'attr'               => array(
-                'class'      => 'keep-custom-parameters clearfix',
+                'class' => 'keep-custom-parameters clearfix',
             ),
         ));
     }

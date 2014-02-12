@@ -17,7 +17,6 @@ class FilterCollection
      */
     protected $filters;
 
-
     /**
      * Constructor
      */
@@ -72,8 +71,9 @@ class FilterCollection
             throw new \Exception();
         }
 
-        foreach ($this->filters as $filter) {
+        foreach ($this->getFilters() as $filter) {
             /** @var AbstractFilter $filter */
+
             $filter->applyFilter($queryBuilder);
 
             if ($filter->hasLinkedItems()) {
@@ -82,7 +82,7 @@ class FilterCollection
                 }
 
                 foreach ($filter->getLinkedItems() as $linkedItem) {
-                    /** @var AbstractBaseSortingItem $linkedItem */
+                    /** @var AbstractFilter $linkedItem */
 
                     $type = $linkedItem->getType();
 
@@ -90,7 +90,8 @@ class FilterCollection
                         throw new \Exception();
                     }
 
-                    $linkedItem->applySorting($linkedSortableObjects[$type]);
+                    $linkedItem->setInheritedData($filter);
+                    $linkedItem->applyFilter($linkedSortableObjects[$type]);
                 }
             }
         }

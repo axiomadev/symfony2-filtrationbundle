@@ -1,16 +1,17 @@
 <?php
 
-namespace Axioma\FiltrationBundle\Filter;
+namespace Axioma\FiltrationBundle\Filter\Doctrine;
 
 use Symfony\Component\Form\FormInterface;
+use Axioma\FiltrationBundle\Filter\AbstractDateFilter as BaseDateFilter;
 
 /**
  * Class AbstractDateFilter
- * @package Axioma\FiltrationBundle\Filter
+ * @package Axioma\FiltrationBundle\Filter\Doctrine
  *
  * @abstract
  */
-abstract class AbstractDateFilter extends AbstractBaseDateFilter
+abstract class AbstractDateFilter extends BaseDateFilter
 {
     /**
      * {@inheritDoc}

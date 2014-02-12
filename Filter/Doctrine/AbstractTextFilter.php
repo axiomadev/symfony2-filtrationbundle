@@ -1,49 +1,18 @@
 <?php
 
-namespace Axioma\FiltrationBundle\Filter;
+namespace Axioma\FiltrationBundle\Filter\Doctrine;
 
 use Symfony\Component\Form\FormInterface;
-use Symfony\Component\Validator\Constraints as Assert;
+use Axioma\FiltrationBundle\Filter\AbstractTextFilter as BaseTextFilter;
 
 /**
  * Class AbstractTextFilter
- * @package Axioma\FiltrationBundle\Filter
+ * @package Axioma\FiltrationBundle\Filter\Doctrine
  *
  * @abstract
  */
-abstract class AbstractTextFilter extends AbstractFilter
+abstract class AbstractTextFilter extends BaseTextFilter
 {
-    /**
-     * @var string $value
-     *
-     * @Assert\Length(max=255)
-     */
-    protected $value;
-
-    /**
-     * Get value
-     *
-     * @return string
-     */
-    public function getValue()
-    {
-        return $this->value;
-    }
-
-    /**
-     * Set value
-     *
-     * @param string $value
-     *
-     * @return TextFilter
-     */
-    public function setValue($value)
-    {
-        $this->value = $value;
-
-        return $this;
-    }
-
     /**
      * {@inheritDoc}
      */
