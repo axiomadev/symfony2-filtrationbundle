@@ -2,7 +2,6 @@
 
 namespace Axioma\FiltrationBundle\Sorting;
 
-use Axioma\FiltrationBundle\Sorting\AbstractBaseSortingItem;
 use Axioma\FiltrationBundle\Sorting\Doctrine\AbstractSortingItem;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\MongoDB\Query\Builder as MongoDBQueryBuilder;

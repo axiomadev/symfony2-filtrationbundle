@@ -10,54 +10,25 @@ namespace Axioma\FiltrationBundle\Model;
  */
 class FiltrationModel
 {
-    /**
-     * The name of the "Doctrine ORM" DB driver.
-     *
-     * @const
-     */
+    // Names of the supported DB types
     const DB_TYPE_DOCTRINE_ORM = 'doctrine_orm';
-
-    /**
-     * The name of the "Doctrine MongoDB ODM" DB driver.
-     *
-     * @const
-     */
     const DB_TYPE_DOCTRINE_MONGODB = 'doctrine_mongodb';
-
-    /**
-     * Additional DB source - Sphinx (using Sphinx API).
-     *
-     * @const
-     */
     const DB_TYPE_SPHINX_API = 'sphinx_api';
 
-    /**
-     * Sorting item namespace - Doctrine.
-     *
-     * @const
-     */
+    // Supported DB types namespaces
     const DOCTRINE_SORTING_NAMESPACE = '\\Axioma\\FiltrationBundle\\Sorting\\Doctrine\\%s\\';
-
-    /**
-     * Sorting item namespace - Sphinx.
-     *
-     * @const
-     */
+    const DOCTRINE_FILTER_NAMESPACE = '\\Axioma\\FiltrationBundle\\Filter\\Doctrine\\%s\\';
     const SPHINX_SORTING_NAMESPACE = '\\Axioma\\FiltrationBundle\\Sorting\\Sphinx\\%s\\';
+    const SPHINX_FILTER_NAMESPACE = '\\Axioma\\FiltrationBundle\\Filter\\Sphinx\\%s\\';
 
-    /**
-     * Filter item namespace - Doctrine.
-     *
-     * @const
-     */
-    const DOCTRINE_FILTER_NAMESPACE = '\\Axioma\\Filtration\\Filter\\Doctrine\\%s\\';
+    // Item namespaces
+    const ITEM_DOCTRINE_ORM_NAMESPACE = 'ORM';
+    const ITEM_DOCTRINE_MONGODB_NAMESPACE = 'MongoDB';
+    const ITEM_SPHINX_API_NAMESPACE = 'API';
 
-    /**
-     * Filter item namespace - Sphinx.
-     *
-     * @const
-     */
-    const SPHINX_FILTER_NAMESPACE = '\\Axioma\\Filtration\\Filter\\Sphinx\\%s\\';
+    // Item types
+    const TYPE_DOCTRINE_ITEM = 10;
+    const TYPE_SPHINX_API_ITEM = 20;
 
     /**
      * Gets available DB types.
@@ -92,18 +63,62 @@ class FiltrationModel
 
         switch ($dbDriver) {
             case self::DB_TYPE_DOCTRINE_ORM:
-                $ns = sprintf($ns, ItemModel::DOCTRINE_ORM_NAMESPACE);
+                $ns = sprintf($ns, self::ITEM_DOCTRINE_ORM_NAMESPACE);
                 break;
             case self::DB_TYPE_DOCTRINE_MONGODB:
-                $ns = sprintf($ns, ItemModel::DOCTRINE_MONGODB_NAMESPACE);
+                $ns = sprintf($ns, self::ITEM_DOCTRINE_MONGODB_NAMESPACE);
                 break;
             case self::DB_TYPE_SPHINX_API:
-                $ns = sprintf($ns, ItemModel::SPHINX_API_NAMESPACE);
+                if ($type == 'sorting') {
+                    $ns = self::SPHINX_SORTING_NAMESPACE;
+                } else {
+                    $ns = self::SPHINX_FILTER_NAMESPACE;
+                }
+
+                $ns = sprintf($ns, self::ITEM_SPHINX_API_NAMESPACE);
                 break;
             default:
                 throw new \Exception(sprintf('The DB driver "%s" is not supported.', $dbDriver));
         }
 
         return $ns;
+    }
+
+    /**
+     * Gets available item types.
+     *
+     * @return array
+     */
+    public static function getItemTypes()
+    {
+        return array(
+            self::DB_TYPE_DOCTRINE_ORM     => self::TYPE_DOCTRINE_ITEM,
+            self::DB_TYPE_DOCTRINE_MONGODB => self::TYPE_DOCTRINE_ITEM,
+            self::DB_TYPE_SPHINX_API       => self::TYPE_SPHINX_API_ITEM,
+        );
+    }
+
+    /**
+     * Gets default item type.
+     *
+     * @return int
+     */
+    public static function getDefaultItemType()
+    {
+        return self::TYPE_DOCTRINE_ITEM;
+    }
+
+    /**
+     * Gets item type by DB type.
+     *
+     * @param int $dbType
+     *
+     * @return int
+     */
+    public static function getItemTypeByDBType($dbType)
+    {
+        $itemTypes = self::getItemTypes();
+
+        return array_key_exists($dbType, $itemTypes) ? $itemTypes[$dbType] : self::getDefaultItemType();
     }
 }

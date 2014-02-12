@@ -2,13 +2,12 @@
 
 namespace Axioma\FiltrationBundle\Filter\Sphinx\API;
 
-use Axioma\FiltrationBundle\Filter\AbstractFilter;
 use Axioma\FiltrationBundle\Filter\AbstractNumberFilter;
 use \SphinxClient as SphinxClient;
 
 /**
  * Class NumberFilter
- * @package Axioma\FiltrationBundle\Filter\MongoDB
+ * @package Axioma\FiltrationBundle\Filter\Sphinx\API
  */
 class NumberFilter extends AbstractNumberFilter
 {
@@ -51,7 +50,7 @@ class NumberFilter extends AbstractNumberFilter
     /**
      * {@inheritDoc}
      */
-    public function setInheritedData(AbstractNumberFilter $item)
+    public function setInheritedData($item)
     {
         $this->setFromValue($item->getFromValue());
         $this->setToValue($item->getToValue());

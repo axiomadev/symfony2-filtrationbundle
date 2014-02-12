@@ -33,7 +33,7 @@ class ToggleFilter extends AbstractToggleFilter
     /**
      * {@inheritDoc}
      */
-    public function setInheritedData(AbstractToggleFilter $item)
+    public function setInheritedData($item)
     {
         $this->setValue($item->getValue());
     }

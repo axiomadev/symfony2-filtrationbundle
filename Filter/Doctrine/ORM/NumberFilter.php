@@ -1,13 +1,13 @@
 <?php
 
-namespace Axioma\FiltrationBundle\Filter\ORM;
+namespace Axioma\FiltrationBundle\Filter\Doctrine\ORM;
 
-use Axioma\FiltrationBundle\Filter\AbstractNumberFilter;
+use Axioma\FiltrationBundle\Filter\Doctrine\AbstractNumberFilter;
 use Doctrine\ORM\QueryBuilder as Builder;
 
 /**
  * Class NumberFilter
- * @package Axioma\FiltrationBundle\Filter\ORM
+ * @package Axioma\FiltrationBundle\Filter\Doctrine\ORM
  */
 class NumberFilter extends AbstractNumberFilter
 {

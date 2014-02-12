@@ -2,14 +2,14 @@
 
 namespace Axioma\FiltrationBundle\Filter\Doctrine\MongoDB;
 
-use Axioma\FiltrationBundle\Filter\Doctrine\AbstractNumberFilter as DoctrineNumberFilter;
+use Axioma\FiltrationBundle\Filter\Doctrine\AbstractNumberFilter;
 use Doctrine\MongoDB\Query\Builder;
 
 /**
  * Class NumberFilter
  * @package Axioma\FiltrationBundle\Filter\Doctrine\MongoDB
  */
-class NumberFilter extends DoctrineNumberFilter
+class NumberFilter extends AbstractNumberFilter
 {
     /**
      * {@inheritDoc}

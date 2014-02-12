@@ -7,7 +7,7 @@ use \SphinxClient as SphinxClient;
 
 /**
  * Class MultipleChoiceFilter
- * @package Axioma\FiltrationBundle\Filter\MongoDB
+ * @package Axioma\FiltrationBundle\Filter\Sphinx\API
  */
 class MultipleChoiceFilter extends AbstractMultipleChoiceFilter
 {
@@ -30,7 +30,7 @@ class MultipleChoiceFilter extends AbstractMultipleChoiceFilter
     /**
      * {@inheritDoc}
      */
-    public function setInheritedData(AbstractMultipleChoiceFilter $item)
+    public function setInheritedData($item)
     {
         $this->setChoices($item->getChoices());
         $this->setValues($item->getValues());

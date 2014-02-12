@@ -2,14 +2,14 @@
 
 namespace Axioma\FiltrationBundle\Filter\Doctrine\MongoDB;
 
-use Axioma\FiltrationBundle\Filter\Doctrine\View\AbstractPresentableTextFilter;
+use Axioma\FiltrationBundle\Filter\Doctrine\AbstractTextFilter;
 use Doctrine\MongoDB\Query\Builder;
 
 /**
  * Class TextFilter
  * @package Axioma\FiltrationBundle\Filter\Doctrine\MongoDB
  */
-class TextFilter extends AbstractPresentableTextFilter
+class TextFilter extends AbstractTextFilter
 {
     /**
      * {@inheritDoc}
@@ -23,6 +23,8 @@ class TextFilter extends AbstractPresentableTextFilter
         $text = preg_replace('/[^a-zа-я1-9\s]/iu', '', (string)$this->getValue());
 
         if (!empty($text)) {
+            $text = '/' . $text . '/i';
+
             $queryBuilder
                 ->field($this->getName())
                 ->equals(new \MongoRegex($text));

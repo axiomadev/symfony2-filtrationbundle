@@ -242,7 +242,7 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
         }
 
         foreach ($linkedItems as $k => $linkedItem) {
-            if (!($linkedItem instanceof AbstractBaseSortingItem)) {
+            if (!($linkedItem instanceof AbstractFilter)) {
                 throw new \Exception();
             }
 
@@ -354,8 +354,8 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
      */
     private function prepareLinkedItem(AbstractFilter $item)
     {
-        $item->setIsFilterLinked(true);
         $item->setIsFilterPresentable(false);
+        $item->setIsFilterLinked(true);
 
         if ($item->getName() === null) {
             $item->setName($this->getName());
@@ -390,7 +390,7 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
      *
      * @throws \Exception
      */
-    public function setInheritedData(AbstractFilter $item)
+    public function setInheritedData($item)
     {
         throw new \Exception('You must implement this method in your child classes.');
     }

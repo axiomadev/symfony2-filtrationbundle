@@ -1,13 +1,13 @@
 <?php
 
-namespace Axioma\FiltrationBundle\Filter\ORM;
+namespace Axioma\FiltrationBundle\Filter\Doctrine\ORM;
 
-use Axioma\FiltrationBundle\Filter\AbstractMultipleChoiceFilter;
+use Axioma\FiltrationBundle\Filter\Doctrine\AbstractMultipleChoiceFilter;
 use Doctrine\ORM\QueryBuilder as Builder;
 
 /**
  * Class MultipleChoiceFilter
- * @package Axioma\FiltrationBundle\Filter\ORM
+ * @package Axioma\FiltrationBundle\Filter\Doctrine\ORM
  */
 class MultipleChoiceFilter extends AbstractMultipleChoiceFilter
 {

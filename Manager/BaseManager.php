@@ -3,6 +3,9 @@
 namespace Axioma\FiltrationBundle\Manager;
 
 use Axioma\FiltrationBundle\Model\FiltrationModel;
+use Symfony\Component\DependencyInjection\Container;
+use Symfony\Component\Form\Form;
+use Symfony\Component\Form\FormTypeInterface;
 
 /**
  * Class BaseManager
@@ -25,18 +28,18 @@ class BaseManager
     protected $container = null;
 
     /**
-     * @param null           $dbDriver
-     * @param ContainerAware $container
+     * @param null      $dbDriver
+     * @param Container $container
      *
      * @throws \Exception
      */
-    public function __construct($dbDriver = null, ContainerAware $container)
+    public function __construct($dbDriver = null, Container $container)
     {
         if (is_null($dbDriver)) {
             throw new \Exception('You must define the DB driver.');
         }
 
-        if (!array_key_exists($dbDriver, FiltrationModel::getDBTypes())) {
+        if (!in_array($dbDriver, FiltrationModel::getDBTypes())) {
             throw new \Exception(sprintf('Given DB driver "%s" is not supported.', $dbDriver));
         }
 
@@ -71,13 +74,13 @@ class BaseManager
      *
      * @return Form
      */
-    public function createForm($type, $data = null, array $options = array())
+    protected function createForm($type, $data = null, array $options = array())
     {
         return $this->container->get('form.factory')->create($type, $data, $options);
     }
 
     /**
-     * @param ContainerAware $container
+     * @param Container $container
      *
      * @return static
      */
@@ -89,7 +92,7 @@ class BaseManager
     }
 
     /**
-     * @return ContainerAware
+     * @return Container
      */
     public function getContainer()
     {

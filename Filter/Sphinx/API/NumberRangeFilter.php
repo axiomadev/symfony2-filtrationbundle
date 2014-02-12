@@ -7,7 +7,7 @@ use \SphinxClient as SphinxClient;
 
 /**
  * Class NumberRangeFilter
- * @package Axioma\FiltrationBundle\Filter\MongoDB
+ * @package Axioma\FiltrationBundle\Filter\Sphinx\API
  */
 class NumberRangeFilter extends AbstractNumberRangeFilter
 {
@@ -54,7 +54,7 @@ class NumberRangeFilter extends AbstractNumberRangeFilter
     /**
      * {@inheritDoc}
      */
-    public function setInheritedData(AbstractNumberRangeFilter $item)
+    public function setInheritedData($item)
     {
         $this->setFromValue($item->getFromValue());
         $this->setToValue($item->getToValue());

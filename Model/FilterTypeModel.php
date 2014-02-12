@@ -3,59 +3,19 @@
 namespace Axioma\FiltrationBundle\Model;
 
 /**
- * Class FilterModel
+ * Class FilterTypeModel
  * @package Axioma\FiltrationBundle\Model
  */
-class FilterModel
+class FilterTypeModel
 {
-    /**
-     * Filter type - text.
-     *
-     * @const
-     */
-    const TYPE_TEXT = 10;
-
-    /**
-     * Filter type - toggle.
-     *
-     * @const
-     */
-    const TYPE_TOGGLE = 20;
-
-    /**
-     * Filter type - number range.
-     *
-     * @const
-     */
-    const TYPE_NUMBER_RANGE = 30;
-
-    /**
-     * Filter type - number.
-     *
-     * @const
-     */
-    const TYPE_NUMBER = 40;
-
-    /**
-     * Filter type - multiple choice.
-     *
-     * @const
-     */
-    const TYPE_MULTIPLE_CHOICE = 50;
-
-    /**
-     * Filter type - date.
-     *
-     * @const
-     */
-    const TYPE_DATE = 60;
-
-    /**
-     * Filter type - date range.
-     *
-     * @const
-     */
-    const TYPE_DATE_RANGE = 70;
+    // Filter types
+    const TYPE_TEXT = 'text';
+    const TYPE_TOGGLE = 'toggle';
+    const TYPE_NUMBER_RANGE = 'numberrange';
+    const TYPE_NUMBER = 'number';
+    const TYPE_MULTIPLE_CHOICE = 'multiplechoice';
+    const TYPE_DATE = 'date';
+    const TYPE_DATE_RANGE = 'daterange';
 
     /**
      * Gets filter types.

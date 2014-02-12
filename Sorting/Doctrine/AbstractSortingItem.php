@@ -9,6 +9,8 @@ use Axioma\FiltrationBundle\Sorting\AbstractBaseSortingItem;
 /**
  * Class AbstractSortingItem
  * @package Axioma\FiltrationBundle\Sorting\Doctrine
+ *
+ * @abstract
  */
 abstract class AbstractSortingItem extends AbstractBaseSortingItem implements LinkedItemsInterface
 {

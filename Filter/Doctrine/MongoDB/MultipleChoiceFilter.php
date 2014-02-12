@@ -2,14 +2,14 @@
 
 namespace Axioma\FiltrationBundle\Filter\Doctrine\MongoDB;
 
-use Axioma\FiltrationBundle\Filter\AbstractMultipleChoiceFilter as DoctrineMultipleChoiceFilter;
+use Axioma\FiltrationBundle\Filter\AbstractMultipleChoiceFilter;
 use Doctrine\MongoDB\Query\Builder;
 
 /**
  * Class MultipleChoiceFilter
  * @package Axioma\FiltrationBundle\Filter\Doctrine\MongoDB
  */
-class MultipleChoiceFilter extends DoctrineMultipleChoiceFilter
+class MultipleChoiceFilter extends AbstractMultipleChoiceFilter
 {
     /**
      * {@inheritDoc}

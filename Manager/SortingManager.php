@@ -4,10 +4,9 @@ namespace Axioma\FiltrationBundle\Manager;
 
 use Axioma\FiltrationBundle\Form\Type\SortingType;
 use Axioma\FiltrationBundle\Model\FiltrationModel;
-use Axioma\FiltrationBundle\Model\ItemModel;
 use Axioma\FiltrationBundle\Sorting\AbstractBaseSortingItem;
-use Axioma\FiltrationBundle\Sorting\Doctrine\AbstractSortingItem;
-use Axioma\FiltrationBundle\Sorting\Doctrine\SortingItemCollection;
+use Axioma\FiltrationBundle\Sorting\SortingItemCollection;
+use Symfony\Component\Form\Form;
 
 /**
  * Class SortingManager
@@ -31,11 +30,11 @@ class SortingManager extends BaseManager
      * Creates and returns sorting form.
      *
      * @param SortingType $sorting
-     * @param mixed|null  $options
+     * @param array       $options
      *
      * @return Form
      */
-    public function createForm(SortingType $sorting, $options)
+    public function createSortingForm(SortingType $sorting, array $options = array())
     {
         $form = parent::createForm(new SortingType(), $sorting, $options);
 
@@ -47,17 +46,34 @@ class SortingManager extends BaseManager
      *
      * @param null|string $dbDriver
      *
-     * @return AbstractSortingItem
+     * @return AbstractBaseSortingItem
+     * @throws \Exception
      */
     public function createItem($dbDriver = null)
     {
         $namespace = $this->getDefaultNamespace('sorting', $dbDriver);
         $sortingItem = sprintf('%sSortingItem', $namespace);
 
+        if (!class_exists($sortingItem)) {
+            throw new \Exception(sprintf('Class "%s" does not exist.', $sortingItem));
+        }
+
         /** @var AbstractBaseSortingItem $sortingItem */
         $sortingItem = new $sortingItem();
-        $sortingItem->setType(ItemModel::getItemTypeByDBType($dbDriver));
+        $sortingItem->setType(FiltrationModel::getItemTypeByDBType($dbDriver));
 
         return $sortingItem;
+    }
+
+    /**
+     * Creates Sphinx API item.
+     *
+     * @param string|null $type
+     *
+     * @return AbstractBaseSortingItem
+     */
+    public function createSphinxApiItem($type)
+    {
+        return $this->createItem($type, FiltrationModel::DB_TYPE_SPHINX_API);
     }
 }

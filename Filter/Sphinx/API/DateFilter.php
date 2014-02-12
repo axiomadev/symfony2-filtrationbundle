@@ -7,7 +7,7 @@ use \SphinxClient as SphinxClient;
 
 /**
  * Class DateFilter
- * @package Axioma\FiltrationBundle\Filter\MongoDB
+ * @package Axioma\FiltrationBundle\Filter\Sphinx\API
  */
 class DateFilter extends AbstractDateFilter
 {
@@ -57,7 +57,7 @@ class DateFilter extends AbstractDateFilter
     /**
      * {@inheritDoc}
      */
-    public function setInheritedData(AbstractDateFilter $item)
+    public function setInheritedData($item)
     {
         $this->setFromValue($item->getFromValue());
         $this->setToValue($item->getToValue());

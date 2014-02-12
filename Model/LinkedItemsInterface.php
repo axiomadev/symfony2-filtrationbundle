@@ -5,6 +5,8 @@ namespace Axioma\FiltrationBundle\Model;
 /**
  * Interface LinkedItemsInterface
  * @package Axioma\FiltrationBundle\Model
+ *
+ * @interface
  */
 interface LinkedItemsInterface
 {
@@ -14,7 +16,7 @@ interface LinkedItemsInterface
      * @param array $linkedItems
      *
      * @throws \Exception
-     * @return static
+     * @return mixed
      */
     public function setLinkedItems(array $linkedItems = array());
 
@@ -30,7 +32,7 @@ interface LinkedItemsInterface
      *
      * @param ItemInterface $item
      *
-     * @return static
+     * @return mixed
      */
     public function addLinkedItem(ItemInterface $item);
 

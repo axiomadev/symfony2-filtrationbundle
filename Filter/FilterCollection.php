@@ -3,7 +3,7 @@
 namespace Axioma\FiltrationBundle\Filter;
 
 use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\MongoDB\Query\Builder as MongoDBQueryBuilder;
+use Doctrine\ODM\MongoDB\Query\Builder as MongoDBQueryBuilder;
 use Doctrine\ORM\QueryBuilder as ORMQueryBuilder;
 
 /**
@@ -66,9 +66,9 @@ class FilterCollection
     {
         if (
             !($queryBuilder instanceof ORMQueryBuilder)
-            || !($queryBuilder instanceof MongoDBQueryBuilder)
+            && !($queryBuilder instanceof MongoDBQueryBuilder)
         ) {
-            throw new \Exception();
+            throw new \Exception('Passed query builder is invalid.');
         }
 
         foreach ($this->getFilters() as $filter) {

@@ -2,14 +2,14 @@
 
 namespace Axioma\FiltrationBundle\Filter\Doctrine\MongoDB;
 
-use Axioma\FiltrationBundle\Filter\AbstractDateRangeFilter as BaseDateRangeFilter;
+use Axioma\FiltrationBundle\Filter\AbstractDateRangeFilter;
 use Doctrine\MongoDB\Query\Builder;
 
 /**
  * Class DateRangeFilter
  * @package Axioma\FiltrationBundle\Filter\Doctrine\MongoDB
  */
-class DateRangeFilter extends BaseDateRangeFilter
+class DateRangeFilter extends AbstractDateRangeFilter
 {
     /**
      * {@inheritDoc}

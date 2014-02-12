@@ -2,7 +2,6 @@
 
 namespace Axioma\FiltrationBundle\Filter\Sphinx\API;
 
-use Axioma\FiltrationBundle\Filter\AbstractFilter;
 use Axioma\FiltrationBundle\Filter\AbstractTextFilter;
 use \SphinxClient as SphinxClient;
 
@@ -24,7 +23,7 @@ class TextFilter extends AbstractTextFilter
         $text = preg_replace('/[^a-zа-я1-9\s]/iu', '', (string)$this->getValue());
 
         if (!empty($text)) {
-            $sphinxClient->Query($text, $this->getName());
+            $sphinxClient->AddQuery($text);
         }
 
         return $this;
@@ -33,7 +32,7 @@ class TextFilter extends AbstractTextFilter
     /**
      * {@inheritDoc}
      */
-    public function setInheritedData(AbstractTextFilter $item)
+    public function setInheritedData($item)
     {
         $this->setValue($item->getValue());
     }

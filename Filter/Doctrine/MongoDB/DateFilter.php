@@ -2,14 +2,14 @@
 
 namespace Axioma\FiltrationBundle\Filter\Doctrine\MongoDB;
 
-use Axioma\FiltrationBundle\Filter\AbstractDateFilter as DoctrineDateFilter;
+use Axioma\FiltrationBundle\Filter\AbstractDateFilter;
 use Doctrine\MongoDB\Query\Builder;
 
 /**
  * Class DateFilter
  * @package Axioma\FiltrationBundle\Filter\Doctrine\MongoDB
  */
-class DateFilter extends DoctrineDateFilter
+class DateFilter extends AbstractDateFilter
 {
     /**
      * {@inheritDoc}

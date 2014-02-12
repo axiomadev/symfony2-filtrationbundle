@@ -2,6 +2,8 @@
 
 namespace Axioma\FiltrationBundle\Filter;
 
+use Symfony\Component\Validator\Constraints as Assert;
+
 /**
  * Class AbstractTextFilter
  * @package Axioma\FiltrationBundle\Filter
