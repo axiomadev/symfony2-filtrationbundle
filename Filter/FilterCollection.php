@@ -91,7 +91,7 @@ class FilterCollection
                 throw new \Exception('No registered handler for type: ' . $filter->getType());
             }
 
-            $handler = $this->registeredHandlers[$filter->getType()];
+            $handler = $this->registeredHandlers->get($filter->getType());
 
             $filter->applyFilter($handler);
 
