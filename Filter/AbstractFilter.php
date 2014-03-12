@@ -27,7 +27,6 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
     /**
      * Defines the type of the item.
      *
-     * @var int
      */
     protected $type;
 

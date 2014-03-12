@@ -18,11 +18,17 @@ class FilterCollection
     protected $filters;
 
     /**
+     * @var ArrayCollection $registeredHandlers
+     */
+    protected $registeredHandlers;
+
+    /**
      * Constructor
      */
     public function __construct()
     {
         $this->filters = new ArrayCollection();
+        $this->registeredHandlers = new ArrayCollection();
     }
 
     /**
@@ -53,28 +59,41 @@ class FilterCollection
         return $this;
     }
 
+    public function registerHandlers($handlers)
+    {
+        $this->registeredHandlers = $handlers;
+
+        return $this;
+    }
+
+    public function registerHandler($type, $handler)
+    {
+        $this->registeredHandlers[$type] = $handler;
+
+        return $this;
+    }
+
     /**
      * Applies filters to the QueryBuilder object.
      *
-     * @param ORMQueryBuilder|MongoDBQueryBuilder $queryBuilder
-     * @param array                               $linkedSortableObjects
+     * @param array $linkedSortableObjects
      *
      * @return self
      * @throws \Exception
      */
-    public function applyFilters($queryBuilder, array $linkedSortableObjects = array())
+    public function applyFilters(array $linkedSortableObjects = array())
     {
-        if (
-            !($queryBuilder instanceof ORMQueryBuilder)
-            && !($queryBuilder instanceof MongoDBQueryBuilder)
-        ) {
-            throw new \Exception('Passed query builder is invalid.');
-        }
 
         foreach ($this->getFilters() as $filter) {
             /** @var AbstractFilter $filter */
 
-            $filter->applyFilter($queryBuilder);
+            if (!$this->registeredHandlers->containsKey($filter->getType())) {
+                throw new \Exception('No registered handler for type: ' . $filter->getType());
+            }
+
+            $handler = $this->registeredHandlers[$filter->getType()];
+
+            $filter->applyFilter($handler);
 
             if ($filter->hasLinkedItems()) {
                 if (count($linkedSortableObjects) == 0) {
@@ -85,6 +104,7 @@ class FilterCollection
                     /** @var AbstractFilter $linkedItem */
 
                     $type = $linkedItem->getType();
+
 
                     if (!array_key_exists($type, $linkedSortableObjects)) {
                         throw new \Exception();

@@ -1,35 +1,49 @@
 services:
     axioma.filtration.manager.filter.sphinx_boolean_filter:
         class: Axioma\FiltrationBundle\Filter\Sphinx\API\BooleanFilter
+        calls:
+          - [ setType, ['sphinx']]
         tags:
             - { name:  axioma.filtration.manager.filter, alias: sphinx_boolean_filter }
 
     axioma.filtration.manager.filter.sphinx_date_filter:
         class: Axioma\FiltrationBundle\Filter\Sphinx\API\DateFilter
+        calls:
+          - [ setType, ['sphinx']]
         tags:
             - { name:  axioma.filtration.manager.filter, alias: sphinx_date_filter }
 
     axioma.filtration.manager.filter.sphinx_daterange_filter:
         class: Axioma\FiltrationBundle\Filter\Sphinx\API\DateRangeFilter
+        calls:
+          - [ setType, ['sphinx']]
         tags:
             - { name:  axioma.filtration.manager.filter, alias: sphinx_daterange_filter }
 
     axioma.filtration.manager.filter.sphinx_multiplechoice_filter:
         class: Axioma\FiltrationBundle\Filter\Sphinx\API\MultipleChoiceFilter
+        calls:
+          - [ setType, ['sphinx']]
         tags:
             - { name:  axioma.filtration.manager.filter, alias: sphinx_multiplechoice_filter }
 
     axioma.filtration.manager.filter.sphinx_number_filter:
         class: Axioma\FiltrationBundle\Filter\Sphinx\API\NumberFilter
+        calls:
+          - [ setType, ['sphinx']]
         tags:
             - { name:  axioma.filtration.manager.filter, alias: sphinx_number_filter }
 
     axioma.filtration.manager.filter.sphinx_numberrange_filter:
         class: Axioma\FiltrationBundle\Filter\Sphinx\API\NumberRangeFilter
+        calls:
+          - [ setType, ['sphinx']]
         tags:
             - { name:  axioma.filtration.manager.filter, alias: sphinx_numberrange_filter }
 
     axioma.filtration.manager.filter.sphinx_text_filter:
         class: Axioma\FiltrationBundle\Filter\Sphinx\API\TextFilter
+        calls:
+          - [ setType, ['sphinx']]
         tags:
             - { name:  axioma.filtration.manager.filter, alias: sphinx_text_filter }
