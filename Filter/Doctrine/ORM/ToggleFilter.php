@@ -2,14 +2,14 @@
 
 namespace Axioma\FiltrationBundle\Filter\Doctrine\ORM;
 
-use Axioma\FiltrationBundle\Filter\Doctrine\AbstractToggleFilter;
+use Axioma\FiltrationBundle\Filter\Doctrine\AbstractBooleanFilter;
 use Doctrine\ORM\QueryBuilder as Builder;
 
 /**
- * Class ToggleFilter
+ * Class BooleanFilter
  * @package Axioma\FiltrationBundle\Filter\Doctrine\ORM
  */
-class ToggleFilter extends AbstractToggleFilter
+class BooleanFilter extends AbstractBooleanFilter
 {
     /**
      * {@inheritDoc}
@@ -22,8 +22,8 @@ class ToggleFilter extends AbstractToggleFilter
 
         if (null !== $this->getValue()) {
             $queryBuilder
-                ->where(sprintf('%s = :toggle', $this->getName()))
-                ->setParameter('toggle', $this->getValue(), \PDO::PARAM_BOOL);
+                ->where(sprintf('%s = :boolean', $this->getName()))
+                ->setParameter('boolean', $this->getValue(), \PDO::PARAM_BOOL);
         }
 
         return $this;

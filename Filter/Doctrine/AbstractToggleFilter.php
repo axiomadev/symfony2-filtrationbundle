@@ -3,15 +3,15 @@
 namespace Axioma\FiltrationBundle\Filter\Doctrine;
 
 use Symfony\Component\Form\FormInterface;
-use Axioma\FiltrationBundle\Filter\AbstractToggleFilter as BaseToggleFilter;
+use Axioma\FiltrationBundle\Filter\AbstractBooleanFilter as BaseBooleanFilter;
 
 /**
- * Class AbstractToggleFilter
+ * Class AbstractBooleanFilter
  * @package Axioma\FiltrationBundle\Filter\Doctrine
  *
  * @abstract
  */
-abstract class AbstractToggleFilter extends BaseToggleFilter
+abstract class AbstractBooleanFilter extends BaseBooleanFilter
 {
     /**
      * {@inheritDoc}

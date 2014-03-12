@@ -2,14 +2,14 @@
 
 namespace Axioma\FiltrationBundle\Filter\Sphinx\API;
 
-use Axioma\FiltrationBundle\Filter\AbstractToggleFilter;
+use Axioma\FiltrationBundle\Filter\AbstractBooleanFilter;
 use \SphinxClient as SphinxClient;
 
 /**
- * Class ToggleFilter
+ * Class BooleanFilter
  * @package Axioma\FiltrationBundle\Filter\Sphinx\API
  */
-class ToggleFilter extends AbstractToggleFilter
+class BooleanFilter extends AbstractBooleanFilter
 {
     /**
      * {@inheritDoc}

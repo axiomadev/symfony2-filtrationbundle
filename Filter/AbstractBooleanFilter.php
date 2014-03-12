@@ -5,12 +5,12 @@ namespace Axioma\FiltrationBundle\Filter;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
- * Class AbstractToggleFilter
+ * Class AbstractBooleanFilter
  * @package Axioma\FiltrationBundle\Filter
  *
  * @abstract
  */
-abstract class AbstractToggleFilter extends AbstractFilter
+abstract class AbstractBooleanFilter extends AbstractFilter
 {
     /**
      * @var string $value

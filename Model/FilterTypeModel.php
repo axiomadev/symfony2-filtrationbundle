@@ -10,7 +10,7 @@ class FilterTypeModel
 {
     // Filter types
     const TYPE_TEXT = 'text';
-    const TYPE_TOGGLE = 'toggle';
+    const TYPE_BOOLEAN = 'boolean';
     const TYPE_NUMBER_RANGE = 'numberrange';
     const TYPE_NUMBER = 'number';
     const TYPE_MULTIPLE_CHOICE = 'multiplechoice';
@@ -27,7 +27,7 @@ class FilterTypeModel
     {
         return array(
             self::TYPE_TEXT            => 'Text',
-            self::TYPE_TOGGLE          => 'Toggle',
+            self::TYPE_BOOLEAN          => 'Boolean',
             self::TYPE_NUMBER          => 'Number',
             self::TYPE_NUMBER_RANGE    => 'NumberRange',
             self::TYPE_MULTIPLE_CHOICE => 'MultipleChoice',

@@ -2,14 +2,14 @@
 
 namespace Axioma\FiltrationBundle\Filter\MongoDB;
 
-use Axioma\FiltrationBundle\Filter\Doctrine\AbstractToggleFilter;
+use Axioma\FiltrationBundle\Filter\Doctrine\AbstractBooleanFilter;
 use Doctrine\MongoDB\Query\Builder;
 
 /**
- * Class ToggleFilter
+ * Class BooleanFilter
  * @package Axioma\FiltrationBundle\Filter\Doctrine\MongoDB
  */
-class ToggleFilter extends AbstractToggleFilter
+class BooleanFilter extends AbstractBooleanFilter
 {
     /**
      * {@inheritDoc}
