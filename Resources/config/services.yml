@@ -1,11 +1,17 @@
+imports:
+    - { resource: mongodb_filters.yml }
+    - { resource: orm_filters.yml }
+    - { resource: sphinx_filters.yml }
+
 parameters:
     axioma.filtration.db_driver: 'doctrine_orm'
 
 services:
     axioma.filtration.manager.filter_manager:
-        class: 'Axioma\FiltrationBundle\Manager\FilterManager'
+        class: Axioma\FiltrationBundle\Manager\FilterManager
         arguments: [ %axioma.filtration.db_driver%, @service_container ]
 
     axioma.filtration.manager.sorting_manager:
-        class: 'Axioma\FiltrationBundle\Manager\SortingManager'
+        class: Axioma\FiltrationBundle\Manager\SortingManager
         arguments: [ %axioma.filtration.db_driver%, @service_container ]
+

@@ -1,6 +1,6 @@
 <?php
 
-namespace Axioma\FiltrationBundle\Filter\MongoDB;
+namespace Axioma\FiltrationBundle\Filter\Doctrine\MongoDB;
 
 use Axioma\FiltrationBundle\Filter\Doctrine\AbstractBooleanFilter;
 use Doctrine\MongoDB\Query\Builder;

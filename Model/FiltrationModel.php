@@ -19,12 +19,12 @@ class FiltrationModel
     const DOCTRINE_SORTING_NAMESPACE = '\\Axioma\\FiltrationBundle\\Sorting\\Doctrine\\%s\\';
     const DOCTRINE_FILTER_NAMESPACE = '\\Axioma\\FiltrationBundle\\Filter\\Doctrine\\%s\\';
     const SPHINX_SORTING_NAMESPACE = '\\Axioma\\FiltrationBundle\\Sorting\\Sphinx\\%s\\';
-    const SPHINX_FILTER_NAMESPACE = '\\Axioma\\FiltrationBundle\\Filter\\Sphinx\\%s\\';
+    const SPHINX_FILTER_NAMESPACE = '\\Axioma\\FiltrationBundle\\Filter\\%s\\';
 
     // Item namespaces
     const ITEM_DOCTRINE_ORM_NAMESPACE = 'ORM';
     const ITEM_DOCTRINE_MONGODB_NAMESPACE = 'MongoDB';
-    const ITEM_SPHINX_API_NAMESPACE = 'API';
+    const ITEM_SPHINX_API_NAMESPACE = 'Sphinx\\API';
 
     // Item types
     const TYPE_DOCTRINE_ITEM = 10;

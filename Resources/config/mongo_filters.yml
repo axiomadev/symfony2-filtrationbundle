@@ -1,0 +1,34 @@
+    axioma.filtration.manager.filter.mongo_boolean_filter:
+        class: Axioma\FiltrationBundle\Filter\Doctrine\MongoDB
+        tags:
+            - { name:  axioma.filtration.manager.filter, alias: mongo_boolean_filter }
+
+    axioma.filtration.manager.filter.mongo_date_filter:
+        class: Axioma\FiltrationBundle\Filter\Doctrine\MongoDB\DateFilter
+        tags:
+            - { name:  axioma.filtration.manager.filter, alias: mongo_date_filter }
+
+    axioma.filtration.manager.filter.mongo_daterange_filter:
+        class: Axioma\FiltrationBundle\Filter\Doctrine\MongoDB\DateRangeFilter
+        tags:
+            - { name:  axioma.filtration.manager.filter, alias: mongo_daterange_filter }
+
+    axioma.filtration.manager.filter.mongo_multiplechoice_filter:
+        class: Axioma\FiltrationBundle\Filter\Doctrine\MongoDB\MultipleChoiceFilter
+        tags:
+            - { name:  axioma.filtration.manager.filter, alias: mongo_multiplechoice_filter }
+
+    axioma.filtration.manager.filter.mongo_number_filter:
+        class: Axioma\FiltrationBundle\Filter\Doctrine\MongoDB\NumberFilter
+        tags:
+            - { name:  axioma.filtration.manager.filter, alias: mongo_number_filter }
+
+    axioma.filtration.manager.filter.mongo_numberrange_filter:
+        class: Axioma\FiltrationBundle\Filter\Doctrine\MongoDB\NumberRangeFilter
+        tags:
+            - { name:  axioma.filtration.manager.filter, alias: mongo_numberrange_filter }
+
+    axioma.filtration.manager.filter.mongo_text_filter:
+        class: Axioma\FiltrationBundle\Filter\Doctrine\MongoDB\TextFilter
+        tags:
+            - { name:  axioma.filtration.manager.filter, alias: mongo_text_filter }
