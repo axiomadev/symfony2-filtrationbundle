@@ -26,7 +26,7 @@ class TextFilter extends AbstractTextFilter
             $text = '/' . $text . '/i';
 
             $queryBuilder
-                ->field($this->getName())
+                ->field($this->getFieldName())
                 ->equals(new \MongoRegex($text));
         }
 

@@ -22,7 +22,7 @@ class BooleanFilter extends AbstractBooleanFilter
 
         if (null !== $this->getValue()) {
             $queryBuilder
-                ->where(sprintf('%s = :boolean', $this->getName()))
+                ->where(sprintf('%s = :boolean', $this->getFieldName()))
                 ->setParameter('boolean', $this->getValue(), \PDO::PARAM_BOOL);
         }
 

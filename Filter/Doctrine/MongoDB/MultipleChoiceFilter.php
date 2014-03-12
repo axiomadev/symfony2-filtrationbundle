@@ -21,7 +21,7 @@ class MultipleChoiceFilter extends AbstractMultipleChoiceFilter
         }
 
         if (count($this->getValues()) > 0) {
-            $queryBuilder->field($this->getName())->in($this->getValues());
+            $queryBuilder->field($this->getFieldName())->in($this->getValues());
         }
 
         return $this;

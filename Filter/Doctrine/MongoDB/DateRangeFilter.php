@@ -32,8 +32,8 @@ class DateRangeFilter extends AbstractDateRangeFilter
 
         if ($this->getFromValue() && !$this->getToValue()) {
             $queryBuilder
-                ->field($this->getName() . $this->getFromPostfix())->gte($this->getFromValue())
-                ->field($this->getName() . $this->getToPostfix())->gte($this->getFromValue());
+                ->field($this->getFieldName() . $this->getFromPostfix())->gte($this->getFromValue())
+                ->field($this->getFieldName() . $this->getToPostfix())->gte($this->getFromValue());
         } elseif ($this->getFromValue() && $this->getToValue() && (
                 $this->getToValue() > $this->getFromValue()
                 || $this->getToValue() == $this->getFromValue()
@@ -43,21 +43,21 @@ class DateRangeFilter extends AbstractDateRangeFilter
                 ->addAnd(
                     $queryBuilder->expr(
                         $queryBuilder
-                            ->field($this->getName() . $this->getFromPostfix())->gte($this->getFromValue())
-                            ->field($this->getName() . $this->getFromPostfix())->lte($this->getToValue())
+                            ->field($this->getFieldName() . $this->getFromPostfix())->gte($this->getFromValue())
+                            ->field($this->getFieldName() . $this->getFromPostfix())->lte($this->getToValue())
                     )
                 )
                 ->addAnd(
                     $queryBuilder->expr(
                         $queryBuilder
-                            ->field($this->getName() . $this->getToPostfix())->gte($this->getFromValue())
-                            ->field($this->getName() . $this->getToPostfix())->lte($this->getToValue())
+                            ->field($this->getFieldName() . $this->getToPostfix())->gte($this->getFromValue())
+                            ->field($this->getFieldName() . $this->getToPostfix())->lte($this->getToValue())
                     )
                 );
         } elseif (!$this->getFromValue() && $this->getToValue()) {
             $queryBuilder
-                ->field($this->getName() . $this->getFromPostfix())->lte($this->getToValue())
-                ->field($this->getName() . $this->getToPostfix())->lte($this->getToValue());
+                ->field($this->getFieldName() . $this->getFromPostfix())->lte($this->getToValue())
+                ->field($this->getFieldName() . $this->getToPostfix())->lte($this->getToValue());
         }
 
         return $this;

@@ -22,7 +22,7 @@ class BooleanFilter extends AbstractBooleanFilter
 
         if (null !== $this->getValue()) {
             $queryBuilder
-                ->field($this->getName())
+                ->field($this->getFieldName())
                 ->equals($this->getValue());
         }
 

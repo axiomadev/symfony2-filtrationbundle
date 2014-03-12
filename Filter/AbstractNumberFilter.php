@@ -1,6 +1,7 @@
 <?php
 
 namespace Axioma\FiltrationBundle\Filter;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Class AbstractNumberFilter

@@ -6,7 +6,6 @@ namespace Axioma\FiltrationBundle\Model;
  * Interface LinkedItemsInterface
  * @package Axioma\FiltrationBundle\Model
  *
- * @interface
  */
 interface LinkedItemsInterface
 {

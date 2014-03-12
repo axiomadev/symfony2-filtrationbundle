@@ -30,7 +30,7 @@ class DateFilter extends AbstractDateFilter
 
         if ($this->getFromValue() && !$this->getToValue()) {
             $queryBuilder
-                ->field($this->getName())->gte($this->getFromValue());
+                ->field($this->getFieldName())->gte($this->getFromValue());
         } elseif ($this->getFromValue() && $this->getToValue() && (
                 $this->getToValue() > $this->getFromValue()
                 || $this->getToValue() == $this->getFromValue()
@@ -39,15 +39,15 @@ class DateFilter extends AbstractDateFilter
             $queryBuilder
                 ->addOr(
                     $queryBuilder->expr()
-                        ->field($this->getName())->gte($this->getFromValue())
+                        ->field($this->getFieldName())->gte($this->getFromValue())
                 )
                 ->addOr(
                     $queryBuilder->expr()
-                        ->field($this->getName())->lte($this->getToValue())
+                        ->field($this->getFieldName())->lte($this->getToValue())
                 );
         } elseif (!$this->getFromValue() && $this->getToValue()) {
             $queryBuilder
-                ->field($this->getName())->lte($this->getToValue());
+                ->field($this->getFieldName())->lte($this->getToValue());
         }
 
         return $this;

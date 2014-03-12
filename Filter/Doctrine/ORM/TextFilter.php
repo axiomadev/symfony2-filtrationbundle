@@ -20,13 +20,9 @@ class TextFilter extends AbstractTextFilter
             throw new \Exception();
         }
 
-        $text = preg_replace('/[^a-zа-я1-9\s]/iu', '', (string)$this->getValue());
-
-        if (!empty($text)) {
-            $queryBuilder
-                ->where(sprintf('%s = :text', $this->getName()))
-                ->setParameter('text', $this->getValue(), \PDO::PARAM_STR);
-        }
+        $queryBuilder
+            ->where(sprintf('%s = :text', $this->getFieldName()))
+            ->setParameter('text', $this->getValue(), \PDO::PARAM_STR);
 
         return $this;
     }
