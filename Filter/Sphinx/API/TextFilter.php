@@ -4,6 +4,7 @@ namespace Axioma\FiltrationBundle\Filter\Sphinx\API;
 
 use Axioma\FiltrationBundle\Filter\AbstractTextFilter;
 use \SphinxClient as SphinxClient;
+use Symfony\Component\Form\FormInterface;
 
 /**
  * Class TextFilter
@@ -20,8 +21,6 @@ class TextFilter extends AbstractTextFilter
             throw new \Exception();
         }
 
-        $text = preg_replace('/[^a-zа-я1-9\s]/iu', '', (string)$this->getValue());
-
         if (!empty($text)) {
             $sphinxClient->AddQuery($text);
         }
@@ -35,5 +34,16 @@ class TextFilter extends AbstractTextFilter
     public function setInheritedData($item)
     {
         $this->setValue($item->getValue());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function appendFormFieldsToForm(FormInterface $form)
+    {
+        $form->add('value', 'text', array(
+            'label'    => $this->getTitle(),
+            'required' => false,
+        ));
     }
 }

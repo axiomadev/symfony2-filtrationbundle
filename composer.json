@@ -6,6 +6,10 @@
     "license": "MIT",
     "authors": [
         {
+            "name": "Vladislav Krupenkin",
+            "email": "krupenkins@gmail.com"
+        },
+        {
             "name": "Vadim Ashikhmah",
             "email": "v.ashikhman@gmail.com"
         },

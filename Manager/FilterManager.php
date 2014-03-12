@@ -5,8 +5,6 @@ namespace Axioma\FiltrationBundle\Manager;
 use Axioma\FiltrationBundle\Filter\AbstractFilter;
 use Axioma\FiltrationBundle\Filter\FilterCollection;
 use Axioma\FiltrationBundle\Form\Type\FilterCollectionType;
-use Axioma\FiltrationBundle\Model\FilterTypeModel;
-use Axioma\FiltrationBundle\Model\FiltrationModel;
 use Symfony\Component\Form\Form;
 
 /**
@@ -31,7 +29,7 @@ class FilterManager extends BaseManager
      * Creates and returns filter form.
      *
      * @param FilterCollection $filters
-     * @param array            $options
+     * @param array $options
      *
      * @return Form
      */
@@ -45,44 +43,19 @@ class FilterManager extends BaseManager
     /**
      * Creates and returns filter item.
      *
-     * @param string      $type Filter type
-     * @param null|string $dbDriver
+     * @param string $alias Filter alias
      *
      * @throws \Exception
      * @return AbstractFilter
      */
-    public function createItem($type, $dbDriver = null)
+    public function createItem($alias)
     {
-        $type = strtolower($type);
-        $namespace = $this->getDefaultNamespace('filter', $dbDriver);
-        $filterType = FilterTypeModel::getFilterTypeAsText($type);
+        $alias = strtolower($alias);
 
-        if (is_null($filterType)) {
-            throw new \Exception(sprintf('Given filter type "%s" does not exist.', $filterType));
+        if (!$this->filterChain->hasType($alias)) {
+            throw new \Exception(sprintf('Given filter type "%s" does not exist.', $alias));
         }
 
-        $filterItem = sprintf('%s%sFilter', $namespace, $filterType);
-
-        if (!class_exists($filterItem)) {
-            throw new \Exception(sprintf('Class "%s" does not exist.', $filterItem));
-        }
-
-        /** @var AbstractFilter $filterItem */
-        $filterItem = new $filterItem();
-        $filterItem->setType(FiltrationModel::getItemTypeByDBType($dbDriver));
-
-        return $filterItem;
-    }
-
-    /**
-     * Creates Sphinx API item.
-     *
-     * @param string|null $type
-     *
-     * @return AbstractFilter
-     */
-    public function createSphinxApiItem($type)
-    {
-        return $this->createItem($type, FiltrationModel::DB_TYPE_SPHINX_API);
+        return $this->filterChain->getType($alias);
     }
 }

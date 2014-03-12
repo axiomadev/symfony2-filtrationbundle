@@ -1,3 +1,4 @@
+services:
     axioma.filtration.manager.filter.sphinx_boolean_filter:
         class: Axioma\FiltrationBundle\Filter\Sphinx\API\BooleanFilter
         tags:

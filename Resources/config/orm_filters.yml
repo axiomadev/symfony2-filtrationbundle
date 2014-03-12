@@ -1,5 +1,6 @@
+services:
     axioma.filtration.manager.filter.orm_boolean_filter:
-        class: Axioma\FiltrationBundle\Filter\Doctrine\ormDB
+        class: Axioma\FiltrationBundle\Filter\Doctrine\ORM\BooleanFilter
         tags:
             - { name:  axioma.filtration.manager.filter, alias: orm_boolean_filter }
 
