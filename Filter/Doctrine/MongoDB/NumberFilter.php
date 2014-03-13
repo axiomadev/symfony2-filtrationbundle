@@ -2,8 +2,9 @@
 
 namespace Axioma\FiltrationBundle\Filter\Doctrine\MongoDB;
 
-use Axioma\FiltrationBundle\Filter\Doctrine\AbstractNumberFilter;
+use Axioma\FiltrationBundle\Filter\AbstractNumberFilter;
 use Doctrine\MongoDB\Query\Builder;
+use Symfony\Component\Form\FormInterface;
 
 /**
  * Class NumberFilter
@@ -37,5 +38,38 @@ class NumberFilter extends AbstractNumberFilter
         }
 
         return $this;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function appendFormFieldsToForm(FormInterface $form)
+    {
+        $form->add('fromValue', 'integer', array(
+            'label'    => 'от',
+            'required' => false,
+            'attr'     => array(
+                'class' => 'number-range',
+            ),
+        ));
+        $form->add('toValue', 'integer', array(
+            'label'    => 'до',
+            'required' => false,
+            'attr'     => array(
+                'class' => 'number-range',
+            ),
+        ));
+    }
+
+    /**
+     * Validate values
+     *
+     * @param ExecutionContextInterface $context
+     */
+    public function validate(ExecutionContextInterface $context)
+    {
+        if ($this->getFromValue() && $this->getToValue() && $this->getFromValue() > $this->getToValue()) {
+            $context->addViolationAt('fromValue', 'Начальное значение не может быть больше конечного');
+        }
     }
 }

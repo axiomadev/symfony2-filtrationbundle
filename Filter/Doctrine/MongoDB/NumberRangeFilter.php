@@ -4,6 +4,7 @@ namespace Axioma\FiltrationBundle\Filter\Doctrine\MongoDB;
 
 use Axioma\FiltrationBundle\Filter\AbstractNumberRangeFilter;
 use Doctrine\MongoDB\Query\Builder;
+use Symfony\Component\Form\FormInterface;
 
 /**
  * Class NumberRangeFilter

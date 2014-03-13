@@ -1,6 +1,7 @@
 <?php
 
 namespace Axioma\FiltrationBundle\Filter;
+
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
@@ -11,6 +12,49 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 abstract class AbstractNumberFilter extends AbstractFilter
 {
+
+    /**
+     * @var string
+     */
+    protected $fromPostfix = '_from';
+
+    /**
+     * @var string
+     */
+    protected $toPostfix = '_to';
+
+    /**
+     * @param string $fromPostfix
+     */
+    public function setFromPostfix($fromPostfix)
+    {
+        $this->fromPostfix = $fromPostfix;
+    }
+
+    /**
+     * @return string
+     */
+    public function getFromPostfix()
+    {
+        return $this->fromPostfix;
+    }
+
+    /**
+     * @param string $toPostfix
+     */
+    public function setToPostfix($toPostfix)
+    {
+        $this->toPostfix = $toPostfix;
+    }
+
+    /**
+     * @return string
+     */
+    public function getToPostfix()
+    {
+        return $this->toPostfix;
+    }
+    
     /**
      * @var string $value
      *

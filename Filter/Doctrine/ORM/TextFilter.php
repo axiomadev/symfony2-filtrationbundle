@@ -2,8 +2,9 @@
 
 namespace Axioma\FiltrationBundle\Filter\Doctrine\ORM;
 
-use Axioma\FiltrationBundle\Filter\Doctrine\AbstractTextFilter;
+use Axioma\FiltrationBundle\Filter\AbstractTextFilter;
 use Doctrine\ORM\QueryBuilder as Builder;
+use Symfony\Component\Form\FormInterface;
 
 /**
  * Class TextFilter
@@ -25,5 +26,16 @@ class TextFilter extends AbstractTextFilter
             ->setParameter('text', $this->getValue(), \PDO::PARAM_STR);
 
         return $this;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function appendFormFieldsToForm(FormInterface $form)
+    {
+        $form->add('value', 'text', array(
+            'label' => $this->getTitle(),
+            'required' => false,
+        ));
     }
 }

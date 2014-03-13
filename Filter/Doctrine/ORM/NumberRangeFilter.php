@@ -4,6 +4,7 @@ namespace Axioma\FiltrationBundle\Filter\Doctrine\ORM;
 
 use Axioma\FiltrationBundle\Filter\AbstractNumberRangeFilter;
 use Doctrine\ORM\QueryBuilder as Builder;
+use Symfony\Component\Form\FormInterface;
 
 /**
  * Class NumberRangeFilter

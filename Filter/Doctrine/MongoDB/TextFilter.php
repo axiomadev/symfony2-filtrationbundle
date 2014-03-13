@@ -2,8 +2,10 @@
 
 namespace Axioma\FiltrationBundle\Filter\Doctrine\MongoDB;
 
-use Axioma\FiltrationBundle\Filter\Doctrine\AbstractTextFilter;
+
+use Axioma\FiltrationBundle\Filter\AbstractTextFilter;
 use Doctrine\MongoDB\Query\Builder;
+use Symfony\Component\Form\FormInterface;
 
 /**
  * Class TextFilter
@@ -31,5 +33,16 @@ class TextFilter extends AbstractTextFilter
         }
 
         return $this;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function appendFormFieldsToForm(FormInterface $form)
+    {
+        $form->add('value', 'text', array(
+            'label' => $this->getTitle(),
+            'required' => false,
+        ));
     }
 }

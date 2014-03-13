@@ -25,7 +25,7 @@ class FilterType extends AbstractType
             $filter = $event->getData();
             $form = $event->getForm();
 
-            if ($filter instanceof AbstractFilter && $filter->getIsFilterPresentable()) {
+            if ($filter instanceof AbstractFilter && $filter->getHasForm()) {
                 $form->add('title', 'hidden', array(
                     'disabled' => true,
                     'label'    => $filter->getTitle(),

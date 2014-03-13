@@ -2,8 +2,9 @@
 
 namespace Axioma\FiltrationBundle\Filter\Doctrine\ORM;
 
-use Axioma\FiltrationBundle\Filter\Doctrine\AbstractBooleanFilter;
+use Axioma\FiltrationBundle\Filter\AbstractBooleanFilter;
 use Doctrine\ORM\QueryBuilder as Builder;
+use Symfony\Component\Form\FormInterface;
 
 /**
  * Class BooleanFilter
@@ -27,5 +28,32 @@ class BooleanFilter extends AbstractBooleanFilter
         }
 
         return $this;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function appendFormFieldsToForm(FormInterface $form)
+    {
+        $form->add('value', 'choice', array(
+            'label' => $this->getTitle(),
+            'expanded' => true,
+            'required' => false,
+            'empty_value' => false,
+            'choices' => array(
+                1 => 'Да',
+                0 => 'Нет',
+            ),
+        ));
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function getFormViewOptions()
+    {
+        return array(
+            'inline' => true,
+        );
     }
 }

@@ -66,7 +66,7 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
      *
      * @var bool
      */
-    private $isFilterPresentable;
+    private $hasForm = true;
 
     /**
      * Constructor
@@ -78,7 +78,6 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
         $this->setFormOptions($formOptions);
 
         $this->setIsFilterLinked(false);
-        $this->setIsFilterPresentable(true);
     }
 
     /**
@@ -312,36 +311,36 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
     }
 
     /**
-     * Sets "is filter presentable" value.
+     * Sets "hasForm" value.
      *
-     * @param boolean $isFilterPresentable
+     * @param boolean $hasForm
      *
      * @return static
      * @throws \Exception
      */
-    public function setIsFilterPresentable($isFilterPresentable)
+    public function setHasForm($hasForm)
     {
         if ($this->getIsFilterLinked()) {
             throw new \Exception('Sorry, but you are not allowed to access this method on linked filter.');
         }
 
-        $this->isFilterPresentable = $isFilterPresentable;
+        $this->hasForm = $hasForm;
 
         return $this;
     }
 
     /**
-     * Gets "is filter presentable" value.
+     * Gets "hasForm" value.
      *
      * @return boolean
      */
-    public function getIsFilterPresentable()
+    public function getHasForm()
     {
         if ($this->getIsFilterLinked()) {
             return false;
         }
 
-        return $this->isFilterPresentable;
+        return $this->hasForm;
     }
 
     /**
@@ -353,7 +352,7 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
      */
     private function prepareLinkedItem(AbstractFilter $item)
     {
-        $item->setIsFilterPresentable(false);
+        $item->setHasForm(false);
         $item->setIsFilterLinked(true);
 
         if ($item->getName() === null) {
