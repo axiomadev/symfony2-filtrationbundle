@@ -22,7 +22,7 @@ class NumberFilter extends AbstractNumberFilter
 
         if ($this->getFromValue() && !$this->getToValue()) {
             $sphinxClient->SetFilterRange(
-                $this->getName(),
+                $this->getFieldName(),
                 $this->getFromValue(),
                 PHP_INT_MAX
             );
@@ -32,13 +32,13 @@ class NumberFilter extends AbstractNumberFilter
             )
         ) {
             $sphinxClient->SetFilterRange(
-                $this->getName(),
+                $this->getFieldName(),
                 $this->getFromValue(),
                 $this->getToValue()
             );
         } elseif (!$this->getFromValue() && $this->getToValue()) {
             $sphinxClient->SetFilterRange(
-                $this->getName(),
+                $this->getFieldName(),
                 0,
                 $this->getToValue()
             );

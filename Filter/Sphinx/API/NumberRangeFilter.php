@@ -22,27 +22,28 @@ class NumberRangeFilter extends AbstractNumberRangeFilter
 
         if ($this->getFromValue() && !$this->getToValue()) {
             $sphinxClient->SetFilterRange(
-                $this->getName() . '_from',
+                $this->getFieldName() . $this->getFromPostfix(),
                 $this->getFromValue(),
                 PHP_INT_MAX
             );
         } elseif ($this->getFromValue() && $this->getToValue() && (
                 $this->getToValue() > $this->getFromValue()
                 || $this->getToValue() == $this->getFromValue()
-            )) {
+            )
+        ) {
             $sphinxClient->SetFilterRange(
-                $this->getName() . '_from',
+                $this->getFieldName() . $this->getFromPostfix(),
                 $this->getFromValue(),
                 $this->getToValue()
             );
             $sphinxClient->SetFilterRange(
-                $this->getName() . '_to',
+                $this->getFieldName() . $this->getToPostfix(),
                 $this->getFromValue(),
                 $this->getToValue()
             );
         } elseif (!$this->getFromValue() && $this->getToValue()) {
             $sphinxClient->SetFilterRange(
-                $this->getName() . '_to',
+                $this->getFieldName() . $this->getToPostfix(),
                 1,
                 $this->getToValue()
             );

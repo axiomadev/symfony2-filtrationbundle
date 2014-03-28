@@ -22,7 +22,7 @@ class BooleanFilter extends AbstractBooleanFilter
 
         if (null !== $this->getValue()) {
             $sphinxClient->SetFilter(
-                $this->getName(),
+                $this->getFieldName(),
                 array($this->value)
             );
         }

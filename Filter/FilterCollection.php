@@ -59,6 +59,13 @@ class FilterCollection
         return $this;
     }
 
+    /**
+     * Registers filtration handlers.
+     *
+     * @param array $handlers
+     *
+     * @return $this
+     */
     public function registerHandlers($handlers)
     {
         $this->registeredHandlers = $handlers;
@@ -66,6 +73,14 @@ class FilterCollection
         return $this;
     }
 
+    /**
+     * Register filtration handler.
+     *
+     * @param string $type Name of the handler (it have to be equal to filter "type")
+     * @param object $handler
+     *
+     * @return $this
+     */
     public function registerHandler($type, $handler)
     {
         $this->registeredHandlers[$type] = $handler;
@@ -74,16 +89,16 @@ class FilterCollection
     }
 
     /**
-     * Applies filters to the QueryBuilder object.
+     * Applies filters to filter items.
      *
-     * @param array $linkedSortableObjects
+     * @param array $linkedObjects
      *
      * @return self
      * @throws \Exception
      */
-    public function applyFilters(array $linkedSortableObjects = array())
+    public function applyFilters(array $linkedObjects = array())
     {
-
+        // todo: decide whether to keep "linked objects" or not
         foreach ($this->getFilters() as $filter) {
             /** @var AbstractFilter $filter */
 
@@ -96,7 +111,7 @@ class FilterCollection
             $filter->applyFilter($handler);
 
             if ($filter->hasLinkedItems()) {
-                if (count($linkedSortableObjects) == 0) {
+                if (count($linkedObjects) == 0) {
                     throw new \Exception();
                 }
 
@@ -105,13 +120,12 @@ class FilterCollection
 
                     $type = $linkedItem->getType();
 
-
-                    if (!array_key_exists($type, $linkedSortableObjects)) {
+                    if (!array_key_exists($type, $linkedObjects)) {
                         throw new \Exception();
                     }
 
                     $linkedItem->setInheritedData($filter);
-                    $linkedItem->applyFilter($linkedSortableObjects[$type]);
+                    $linkedItem->applyFilter($linkedObjects[$type]);
                 }
             }
         }

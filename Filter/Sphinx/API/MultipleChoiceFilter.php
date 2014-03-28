@@ -12,6 +12,13 @@ use \SphinxClient as SphinxClient;
 class MultipleChoiceFilter extends AbstractMultipleChoiceFilter
 {
     /**
+     * Defines whether to exclude values or include.
+     *
+     * @var bool
+     */
+    protected $exclude = false;
+
+    /**
      * {@inheritDoc}
      */
     public function applyFilter($sphinxClient)
@@ -21,7 +28,7 @@ class MultipleChoiceFilter extends AbstractMultipleChoiceFilter
         }
 
         if (count($this->getValues()) > 0) {
-            $sphinxClient->setFilter($this->getName(), $this->getValues());
+            $sphinxClient->setFilter($this->getFieldName(), $this->getValues(), $this->getExclude());
         }
 
         return $this;
@@ -34,5 +41,25 @@ class MultipleChoiceFilter extends AbstractMultipleChoiceFilter
     {
         $this->setChoices($item->getChoices());
         $this->setValues($item->getValues());
+    }
+
+    /**
+     * Sets exclude flag.
+     *
+     * @param boolean $exclude
+     */
+    public function setExclude($exclude)
+    {
+        $this->exclude = $exclude;
+    }
+
+    /**
+     * Gets exclude flag.
+     *
+     * @return boolean
+     */
+    public function getExclude()
+    {
+        return $this->exclude;
     }
 }

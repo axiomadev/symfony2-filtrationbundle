@@ -30,7 +30,7 @@ class DateFilter extends AbstractDateFilter
 
         if ($this->getFromValue() && !$this->getToValue()) {
             $sphinxClient->SetFilterRange(
-                $this->getName(),
+                $this->getFieldName(),
                 $this->getFromValue()->format('U'),
                 \DateTime::createFromFormat('Y-m-d', '2020-01-01')->format('U')
             );
@@ -39,13 +39,13 @@ class DateFilter extends AbstractDateFilter
                 || $this->getToValue() == $this->getFromValue()
             )) {
             $sphinxClient->SetFilterRange(
-                $this->getName(),
+                $this->getFieldName(),
                 $this->getFromValue()->format('U'),
                 $this->getToValue()->format('U')
             );
         } elseif (!$this->getFromValue() && $this->getToValue()) {
             $sphinxClient->SetFilterRange(
-                $this->getName(),
+                $this->getFieldName(),
                 1,
                 $this->getToValue()->format('U')
             );

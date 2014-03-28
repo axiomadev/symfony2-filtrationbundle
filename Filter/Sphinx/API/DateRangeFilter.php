@@ -30,13 +30,13 @@ class DateRangeFilter extends AbstractDateRangeFilter
 
         if ($this->getFromValue() && !$this->getToValue()) {
             $sphinxClient->SetFilterRange(
-                $this->getName() . '_from',
+                $this->getFieldName() . $this->getFromPostfix(),
                 $this->getFromValue()->format('U'),
                 \DateTime::createFromFormat('Y-m-d', '2020-01-01')->format('U')
             );
 
             $sphinxClient->SetFilterRange(
-                $this->getName() . '_to',
+                $this->getFieldName() . $this->getToPostfix(),
                 $this->getFromValue()->format('U'),
                 \DateTime::createFromFormat('Y-m-d', '2020-01-01')->format('U')
             );
@@ -46,25 +46,25 @@ class DateRangeFilter extends AbstractDateRangeFilter
             )
         ) {
             $sphinxClient->SetFilterRange(
-                $this->getName() . '_from',
+                $this->getFieldName() . $this->getFromPostfix(),
                 $this->getFromValue()->format('U'),
                 $this->getToValue()->format('U')
             );
 
             $sphinxClient->SetFilterRange(
-                $this->getName() . '_to',
+                $this->getFieldName() . $this->getToPostfix(),
                 $this->getFromValue()->format('U'),
                 $this->getToValue()->format('U')
             );
         } elseif (!$this->getFromValue() && $this->getToValue()) {
             $sphinxClient->SetFilterRange(
-                $this->getName() . '_from',
+                $this->getFieldName() . $this->getFromPostfix(),
                 1,
                 $this->getToValue()->format('U')
             );
 
             $sphinxClient->SetFilterRange(
-                $this->getName() . '_to',
+                $this->getFieldName() . $this->getToPostfix(),
                 1,
                 $this->getToValue()->format('U')
             );
