@@ -4,7 +4,6 @@ namespace Axioma\FiltrationBundle\Filter\Doctrine\ORM;
 
 use Axioma\FiltrationBundle\Filter\AbstractMultipleChoiceFilter;
 use Doctrine\ORM\QueryBuilder as Builder;
-use Symfony\Component\Form\FormInterface;
 
 /**
  * Class MultipleChoiceFilter
@@ -24,38 +23,5 @@ class MultipleChoiceFilter extends AbstractMultipleChoiceFilter
         // todo: implement orm filtration
 
         return $this;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function appendFormFieldsToForm(FormInterface $form)
-    {
-        $form->add('values', 'choice', array_merge(array(
-            'choices' => $this->getChoices(),
-            'expanded' => true,
-            'multiple' => true,
-            'label' => $this->getTitle(),
-            'required' => false,
-        ), $this->getFormOptions()));
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function getFormWidgetAbstractHeight()
-    {
-        $formOptions = array_merge(array(
-            'expanded' => true,
-            'multiple' => true,
-        ), $this->getFormOptions());
-
-        if (!$formOptions['multiple']) {
-            return 1;
-        } elseif (!$formOptions['expanded']) {
-            return 5;
-        }
-
-        return sizeof($this->choices);
     }
 }

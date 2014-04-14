@@ -1,6 +1,7 @@
 <?php
 
 namespace Axioma\FiltrationBundle\Filter;
+use Symfony\Component\Form\FormInterface;
 
 /**
  * Class AbstractMultipleChoiceFilter
@@ -78,5 +79,19 @@ abstract class AbstractMultipleChoiceFilter extends AbstractFilter
         $this->values = $values;
 
         return $this;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function appendFormFieldsToForm(FormInterface $form)
+    {
+        $form->add('values', 'choice', array_merge(array(
+            'choices' => $this->getChoices(),
+            'expanded' => true,
+            'multiple' => true,
+            'label' => $this->getTitle(),
+            'required' => false,
+        ), $this->getFormOptions()));
     }
 }

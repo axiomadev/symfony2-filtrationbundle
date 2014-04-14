@@ -2,6 +2,7 @@
 
 namespace Axioma\FiltrationBundle\Filter;
 
+use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
@@ -115,5 +116,26 @@ abstract class AbstractNumberFilter extends AbstractFilter
         $this->toValue = $toValue;
 
         return $this;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function appendFormFieldsToForm(FormInterface $form)
+    {
+        $form->add('fromValue', 'integer', array(
+            'label'    => 'от',
+            'required' => false,
+            'attr'     => array(
+                'class' => 'number-range',
+            ),
+        ));
+        $form->add('toValue', 'integer', array(
+            'label'    => 'до',
+            'required' => false,
+            'attr'     => array(
+                'class' => 'number-range',
+            ),
+        ));
     }
 }

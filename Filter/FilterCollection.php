@@ -109,7 +109,22 @@ class FilterCollection
 
             $handler = $this->registeredHandlers->get($filter->getType());
 
-            $filter->applyFilter($handler);
+            if (is_callable($filter->getFilterFunction())) {
+                $reflectionParams = new \ReflectionFunction($filter->getFilterFunction());
+                $reflectionParams = $reflectionParams->getParameters();
+
+                if (count($reflectionParams) != 2) {
+                    throw new \Exception('You must pass two arguments: $abstractFilter (AbstractFilter), $handler (object).');
+                }
+
+                if ($reflectionParams[0]->getClass()->getName() != 'Axioma\FiltrationBundle\Filter\AbstractFilter') {
+                    throw new \Exception('First argument must be instance of "Axioma\FiltrationBundle\Filter\AbstractFilter".');
+                }
+
+                call_user_func($filter->getFilterFunction(), $filter, $handler);
+            } else {
+                $filter->applyFilter($handler);
+            }
 
             if ($filter->hasLinkedItems()) {
                 if (count($linkedObjects) == 0) {

@@ -29,7 +29,7 @@ class FilterManager extends BaseManager
      * Creates and returns filter form.
      *
      * @param FilterCollection $filters
-     * @param array $options
+     * @param array            $options
      *
      * @return Form
      */

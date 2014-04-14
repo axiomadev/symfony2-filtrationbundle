@@ -21,33 +21,32 @@ class DateFilter extends AbstractDateFilter
             throw new \Exception();
         }
 
-        // todo: implement orm filtration
+        if ($this->getTreatAsRangedFilter()) {
+            $this->applyRangedDateFilter();
+        }
+
+        $this->applyExactDateFilter();
 
         return $this;
     }
 
     /**
-     * {@inheritDoc}
+     * Applies ranged date filter.
+     *
+     * @return $this
      */
-    public function appendFormFieldsToForm(FormInterface $form)
+    protected function applyRangedDateFilter()
     {
-        $form->add('fromValue', 'date', array(
-            'label'    => 'от',
-            'widget'   => 'single_text',
-            'format'   => 'dd/MM/yyyy',
-            'required' => false,
-            'attr'     => array(
-                'class' => 'date-from',
-            ),
-        ));
-        $form->add('toValue', 'date', array(
-            'label'    => 'до',
-            'widget'   => 'single_text',
-            'format'   => 'dd/MM/yyyy',
-            'required' => false,
-            'attr'     => array(
-                'class' => 'date-till',
-            ),
-        ));
+        return $this;
+    }
+
+    /**
+     * Applies exact date filter.
+     *
+     * @return $this
+     */
+    protected function applyExactDateFilter()
+    {
+        return $this;
     }
 }

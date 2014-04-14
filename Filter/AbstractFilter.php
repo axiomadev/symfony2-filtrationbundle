@@ -44,7 +44,7 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
      *
      * @var array $formOptions
      */
-    private $formOptions = array();
+    protected $formOptions = array();
 
     /**
      * Contains an linked items to the filter item (e.g. Sphinx).
@@ -67,6 +67,14 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
      * @var bool
      */
     private $hasForm = true;
+
+    /**
+     * Custom filter function. You can use it in applyFilter() method of any specific filter.
+     * It should be the type of "callable".
+     *
+     * @var null
+     */
+    protected $filterFunction = null;
 
     /**
      * Constructor
@@ -204,7 +212,7 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
      *
      * @param array $options
      *
-     * @return AbstractFilter
+     * @return static
      * @throws \Exception
      */
     public function setFormOptions(array $options)
@@ -214,6 +222,8 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
         }
 
         $this->formOptions = $options;
+
+        return $this;
     }
 
     /**
@@ -308,6 +318,26 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
     public function getIsFilterLinked()
     {
         return $this->isFilterLinked;
+    }
+
+    /**
+     * @param callable $filterFunction
+     *
+     * @return static
+     */
+    public function setFilterFunction(callable $filterFunction)
+    {
+        $this->filterFunction = $filterFunction;
+
+        return $this;
+    }
+
+    /**
+     * @return null
+     */
+    public function getFilterFunction()
+    {
+        return $this->filterFunction;
     }
 
     /**

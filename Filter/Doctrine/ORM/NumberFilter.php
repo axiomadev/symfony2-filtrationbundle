@@ -4,7 +4,7 @@ namespace Axioma\FiltrationBundle\Filter\Doctrine\ORM;
 
 use Axioma\FiltrationBundle\Filter\AbstractNumberFilter;
 use Doctrine\ORM\QueryBuilder as Builder;
-use Symfony\Component\Form\FormInterface;
+use Symfony\Component\Validator\ExecutionContextInterface;
 
 /**
  * Class NumberFilter
@@ -24,27 +24,6 @@ class NumberFilter extends AbstractNumberFilter
         // todo: implement orm filtration
 
         return $this;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function appendFormFieldsToForm(FormInterface $form)
-    {
-        $form->add('fromValue', 'integer', array(
-            'label'    => 'от',
-            'required' => false,
-            'attr'     => array(
-                'class' => 'number-range',
-            ),
-        ));
-        $form->add('toValue', 'integer', array(
-            'label'    => 'до',
-            'required' => false,
-            'attr'     => array(
-                'class' => 'number-range',
-            ),
-        ));
     }
 
     /**
