@@ -56,6 +56,10 @@ class FilterManager extends BaseManager
             throw new \Exception(sprintf('Given filter type "%s" does not exist.', $alias));
         }
 
-        return $this->filterChain->getType($alias);
+        /** @var AbstractFilter $item */
+        $item = clone $this->filterChain->getType($alias);
+        $item->setName(sprintf('%s_%d', $alias, rand(0, 10000)));
+
+        return $item;
     }
 }

@@ -46,15 +46,16 @@ class FilterCollection
      *
      * @param AbstractFilter $filter
      *
-     * @return self|null
+     * @return self
+     * @throws \Exception
      */
     public function addFilter(AbstractFilter $filter)
     {
-        if ($this->filters->contains($filter)) {
-            return null;
+        if ($this->filters->containsKey($filter->getName())) {
+            throw new \Exception(sprintf('Collection already contains key "%s".', $filter->getName()));
         }
 
-        $this->filters[] = $filter;
+        $this->filters->set($filter->getName(), $filter);
 
         return $this;
     }
@@ -142,11 +143,8 @@ class FilterCollection
      */
     public function removeFilterByName($name)
     {
-        foreach ($this->filters as $filter) {
-            /** @var AbstractFilter $filter */
-            if ($filter->getName() == $name) {
-                $this->filters->removeElement($filter);
-            }
+        if ($this->filters->containsKey($name)) {
+            $this->filters->remove($name);
         }
 
         return $this;
