@@ -23,6 +23,15 @@ class FilterCollection
     protected $registeredHandlers;
 
     /**
+     * Sorting string.
+     *
+     * TODO: this is temporary, and it should be fully reviewed and redone
+     *
+     * @var string
+     */
+    public $_sorting;
+
+    /**
      * Constructor
      */
     public function __construct()

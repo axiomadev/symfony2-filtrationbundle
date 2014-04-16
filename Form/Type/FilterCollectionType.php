@@ -34,7 +34,7 @@ class FilterCollectionType extends AbstractType
             'method'             => 'get',
             'csrf_protection'    => false,
             'attr'               => array(
-                'class' => 'keep-custom-parameters clearfix',
+                'class' => 'axioma-filtration-form',
             ),
         ));
     }
