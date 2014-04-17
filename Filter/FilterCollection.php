@@ -22,13 +22,6 @@ class FilterCollection
      */
     protected $registeredHandlers;
 
-    /**
-     * Sorting string.
-     *
-     * TODO: this is temporary, and it should be fully reviewed and redone
-     *
-     * @var string
-     */
     public $_sorting;
 
     /**
@@ -117,23 +110,7 @@ class FilterCollection
             }
 
             $handler = $this->registeredHandlers->get($filter->getType());
-
-            if (is_callable($filter->getFilterFunction())) {
-                $reflectionParams = new \ReflectionFunction($filter->getFilterFunction());
-                $reflectionParams = $reflectionParams->getParameters();
-
-                if (count($reflectionParams) != 2) {
-                    throw new \Exception('You must pass two arguments: $abstractFilter (AbstractFilter), $handler (object).');
-                }
-
-                if ($reflectionParams[0]->getClass()->getName() != 'Axioma\FiltrationBundle\Filter\AbstractFilter') {
-                    throw new \Exception('First argument must be instance of "Axioma\FiltrationBundle\Filter\AbstractFilter".');
-                }
-
-                call_user_func($filter->getFilterFunction(), $filter, $handler);
-            } else {
-                $filter->applyFilter($handler);
-            }
+            $this->doApplyFilters($filter, $handler);
 
             if ($filter->hasLinkedItems()) {
                 if (count($linkedObjects) == 0) {
@@ -156,6 +133,37 @@ class FilterCollection
         }
 
         return $this;
+    }
+
+    /**
+     * Applies correct applyFilter() function.
+     *
+     * @param AbstractFilter $filter
+     * @param object         $handler
+     *
+     * @return AbstractFilter
+     * @throws \Exception
+     */
+    protected function doApplyFilters(AbstractFilter $filter, $handler)
+    {
+        if (is_callable($filter->getApplyFilterFunction())) {
+            $reflectionParams = new \ReflectionFunction($filter->getApplyFilterFunction());
+            $reflectionParams = $reflectionParams->getParameters();
+
+            if (count($reflectionParams) != 2) {
+                throw new \Exception('You must pass two arguments: $abstractFilter (AbstractFilter), $handler (object).');
+            }
+
+            if ($reflectionParams[0]->getClass()->getName() != 'Axioma\FiltrationBundle\Filter\AbstractFilter') {
+                throw new \Exception('First argument must be instance of "Axioma\FiltrationBundle\Filter\AbstractFilter".');
+            }
+
+            call_user_func($filter->getApplyFilterFunction(), $filter, $handler);
+        } else {
+            $filter->applyFilter($handler);
+        }
+
+        return $filter;
     }
 
     /**

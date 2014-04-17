@@ -13,6 +13,19 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 abstract class AbstractNumberFilter extends AbstractFilter
 {
+    /**
+     * @var string $value
+     *
+     * @Assert\Type(type="integer")
+     */
+    private $fromValue;
+
+    /**
+     * @var string $toValue
+     *
+     * @Assert\Type(type="integer")
+     */
+    private $toValue;
 
     /**
      * @var string
@@ -55,20 +68,6 @@ abstract class AbstractNumberFilter extends AbstractFilter
     {
         return $this->toPostfix;
     }
-    
-    /**
-     * @var string $value
-     *
-     * @Assert\Type(type="integer")
-     */
-    private $fromValue;
-
-    /**
-     * @var string $toValue
-     *
-     * @Assert\Type(type="integer")
-     */
-    private $toValue;
 
     /**
      * Get fromValue

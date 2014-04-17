@@ -30,6 +30,13 @@ abstract class AbstractDateFilter extends AbstractFilter
     protected $treatAsRangedFilter = false;
 
     /**
+     * Defines if filter values need to be excluded.
+     *
+     * @var bool
+     */
+    protected $exclude;
+
+    /**
      * Get fromValue
      *
      * @return \DateTime
@@ -92,10 +99,7 @@ abstract class AbstractDateFilter extends AbstractFilter
             'label_exact'      => 'дата',
             'widget'           => 'single_text',
             'format'           => 'dd/MM/yyyy',
-            'required'         => false,
-            'attr'             => array(
-                'class' => 'date'
-            )
+            'required'         => false
         ), $options);
 
         return $this;
@@ -124,6 +128,25 @@ abstract class AbstractDateFilter extends AbstractFilter
             'format'   => $this->formOptions['format'],
             'required' => $this->formOptions['required'],
             'attr'     => $this->formOptions['attr']
+        ));
+
+        return $this;
+    }
+
+    /**
+     * Applies exact date form fields.
+     *
+     * @var FormInterface $form
+     *
+     * @return $this
+     */
+    protected function appendExactDateFormFields(FormInterface $form)
+    {
+        $form->add('toValue', 'date', array(
+            'label'    => $this->formOptions['label_exact'],
+            'widget'   => $this->formOptions['widget'],
+            'format'   => $this->formOptions['format'],
+            'required' => $this->formOptions['required']
         ));
 
         return $this;
@@ -162,22 +185,22 @@ abstract class AbstractDateFilter extends AbstractFilter
     }
 
     /**
-     * Applies exact date form fields.
+     * @param boolean $exclude
      *
-     * @var FormInterface $form
-     *
-     * @return $this
+     * @return static
      */
-    protected function appendExactDateFormFields(FormInterface $form)
+    public function setExclude($exclude)
     {
-        $form->add('toValue', 'date', array(
-            'label'    => $this->formOptions['label_exact'],
-            'widget'   => $this->formOptions['widget'],
-            'format'   => $this->formOptions['format'],
-            'required' => $this->formOptions['required'],
-            'attr'     => $this->formOptions['attr'],
-        ));
+        $this->exclude = $exclude;
 
         return $this;
+    }
+
+    /**
+     * @return boolean
+     */
+    public function getExclude()
+    {
+        return $this->exclude;
     }
 }

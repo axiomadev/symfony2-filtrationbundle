@@ -1,6 +1,7 @@
 <?php
 
 namespace Axioma\FiltrationBundle\Filter;
+
 use Symfony\Component\Form\FormInterface;
 
 /**
@@ -37,16 +38,14 @@ abstract class AbstractDateRangeFilter extends AbstractDateFilter
             'label'    => $this->formOptions['label_range_from'],
             'widget'   => $this->formOptions['widget'],
             'format'   => $this->formOptions['format'],
-            'required' => $this->formOptions['required'],
-            'attr'     => $this->formOptions['attr']
+            'required' => $this->formOptions['required']
         ));
 
         $form->add('toValue', 'date', array(
             'label'    => $this->formOptions['label_range_to'],
             'widget'   => $this->formOptions['widget'],
             'format'   => $this->formOptions['format'],
-            'required' => $this->formOptions['required'],
-            'attr'     => $this->formOptions['attr']
+            'required' => $this->formOptions['required']
         ));
     }
 

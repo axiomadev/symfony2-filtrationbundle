@@ -12,7 +12,7 @@ use \SphinxClient as SphinxClient;
 class DateFilter extends AbstractDateFilter
 {
     /**
-     * {@inheritDoc}
+     * {@inheritdoc}
      */
     public function applyFilter($sphinxClient)
     {
@@ -20,6 +20,24 @@ class DateFilter extends AbstractDateFilter
             throw new \Exception();
         }
 
+        if ($this->getTreatAsRangedFilter()) {
+            $this->applyRangedDateFilter($sphinxClient);
+        }
+
+        $this->applyExactDateFilter($sphinxClient);
+
+        return $this;
+    }
+
+    /**
+     * Applies ranged date filter.
+     *
+     * @param \SphinxClient $sphinxClient
+     *
+     * @return $this
+     */
+    protected function applyRangedDateFilter($sphinxClient)
+    {
         if ($this->getFromValue()) {
             $this->getFromValue()->setTime(0, 0, 0);
         }
@@ -37,7 +55,8 @@ class DateFilter extends AbstractDateFilter
         } elseif ($this->getFromValue() && $this->getToValue() && (
                 $this->getToValue() > $this->getFromValue()
                 || $this->getToValue() == $this->getFromValue()
-            )) {
+            )
+        ) {
             $sphinxClient->SetFilterRange(
                 $this->getFieldName(),
                 $this->getFromValue()->format('U'),
@@ -49,6 +68,23 @@ class DateFilter extends AbstractDateFilter
                 1,
                 $this->getToValue()->format('U')
             );
+        }
+
+        return $this;
+    }
+
+    /**
+     * Applies exact date filter.
+     *
+     * @param \SphinxClient $sphinxClient
+     *
+     * @return $this
+     */
+    protected function applyExactDateFilter($sphinxClient)
+    {
+        if ($this->getToValue()) {
+            $timestamp = array($this->getToValue()->getTimestamp());
+            $sphinxClient->SetFilter($this->getFieldName(), $timestamp, $this->getExclude());
         }
 
         return $this;

@@ -5,6 +5,7 @@ namespace Axioma\FiltrationBundle\Form\Type;
 use Axioma\FiltrationBundle\Filter\AbstractFilter;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Form\FormInterface;
 use Symfony\Component\OptionsResolver\OptionsResolverInterface;
 use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
@@ -31,7 +32,7 @@ class FilterType extends AbstractType
                     'label'    => $filter->getTitle(),
                 ));
 
-                $filter->appendFormFieldsToForm($form);
+                $this->doAppendFormFields($filter, $form);
             }
         });
     }
@@ -52,5 +53,36 @@ class FilterType extends AbstractType
     public function getName()
     {
         return 'axioma_flr';
+    }
+
+    /**
+     * Applies correct appendFormFields() function.
+     *
+     * @param AbstractFilter $filter
+     * @param FormInterface  $form
+     *
+     * @return AbstractFilter
+     * @throws \Exception
+     */
+    protected function doAppendFormFields(AbstractFilter $filter, FormInterface $form)
+    {
+        if (is_callable($filter->getAppendFormFieldsFunction())) {
+            $reflectionParams = new \ReflectionFunction($filter->getAppendFormFieldsFunction());
+            $reflectionParams = $reflectionParams->getParameters();
+
+            if (count($reflectionParams) != 2) {
+                throw new \Exception('You must pass two arguments: $abstractFilter (AbstractFilter), $form (FormInterface).');
+            }
+
+            if ($reflectionParams[0]->getClass()->getName() != 'Axioma\FiltrationBundle\Filter\AbstractFilter') {
+                throw new \Exception('First argument must be instance of "Axioma\FiltrationBundle\Filter\AbstractFilter".');
+            }
+
+            call_user_func($filter->getAppendFormFieldsFunction(), $filter, $form);
+        } else {
+            $filter->appendFormFieldsToForm($form);
+        }
+
+        return $filter;
     }
 }

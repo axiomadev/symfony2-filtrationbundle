@@ -69,12 +69,27 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
     private $hasForm = true;
 
     /**
-     * Custom filter function. You can use it in applyFilter() method of any specific filter.
+     * Custom applyFilter() function.
      * It should be the type of "callable".
      *
      * @var null
      */
-    protected $filterFunction = null;
+    protected $applyFilterFunction = null;
+
+    /**
+     * Custom appendFormFields() function.
+     * It should be the type of "callable".
+     *
+     * @var null
+     */
+    protected $appendFormFieldsFunction = null;
+
+    /**
+     * Default values to the specific filter.
+     *
+     * @var mixed
+     */
+    protected $defaultValues = null;
 
     /**
      * Constructor
@@ -321,23 +336,43 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
     }
 
     /**
-     * @param callable $filterFunction
+     * @param callable $function
      *
      * @return static
      */
-    public function setFilterFunction(callable $filterFunction)
+    public function setApplyFilterFunction(callable $function)
     {
-        $this->filterFunction = $filterFunction;
+        $this->applyFilterFunction = $function;
 
         return $this;
     }
 
     /**
-     * @return null
+     * @return null|callable
      */
-    public function getFilterFunction()
+    public function getApplyFilterFunction()
     {
-        return $this->filterFunction;
+        return $this->applyFilterFunction;
+    }
+
+    /**
+     * @param callable $function
+     *
+     * @return static
+     */
+    public function setAppendFormFieldsFunction(callable $function)
+    {
+        $this->appendFormFieldsFunction = $function;
+
+        return $this;
+    }
+
+    /**
+     * @return null|callable
+     */
+    public function getAppendFormFieldsFunction()
+    {
+        return $this->appendFormFieldsFunction;
     }
 
     /**
@@ -421,6 +456,30 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
     public function setInheritedData($item)
     {
         throw new \Exception('You must implement this method in your child classes.');
+    }
+
+    /**
+     * Sets default values.
+     *
+     * @param mixed $values
+     *
+     * @return static
+     */
+    public function setDefaultValues($values)
+    {
+        $this->defaultValues = $values;
+
+        return $this;
+    }
+
+    /**
+     * Gets default values.
+     *
+     * @return mixed
+     */
+    public function getDefaultValues()
+    {
+        return $this->defaultValues;
     }
 
     /**
