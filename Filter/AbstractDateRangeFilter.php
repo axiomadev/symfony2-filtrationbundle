@@ -47,14 +47,20 @@ abstract class AbstractDateRangeFilter extends AbstractDateFilter
             'format'   => $this->formOptions['format'],
             'required' => $this->formOptions['required']
         ));
+
+        return $this;
     }
 
     /**
      * @param boolean $datetime
+     *
+     * @return static
      */
     public function setDatetime($datetime)
     {
         $this->datetime = $datetime;
+
+        return $this;
     }
 
     /**
@@ -67,10 +73,14 @@ abstract class AbstractDateRangeFilter extends AbstractDateFilter
 
     /**
      * @param string $fromPostfix
+     *
+     * @return static
      */
     public function setFromPostfix($fromPostfix)
     {
         $this->fromPostfix = $fromPostfix;
+
+        return $this;
     }
 
     /**
@@ -83,10 +93,14 @@ abstract class AbstractDateRangeFilter extends AbstractDateFilter
 
     /**
      * @param string $toPostfix
+     *
+     * @return static
      */
     public function setToPostfix($toPostfix)
     {
         $this->toPostfix = $toPostfix;
+
+        return $this;
     }
 
     /**

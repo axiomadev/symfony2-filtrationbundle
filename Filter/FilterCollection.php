@@ -167,6 +167,22 @@ class FilterCollection
     }
 
     /**
+     * Gets filter by name.
+     *
+     * @param string $name
+     *
+     * @return AbstractFilter|null
+     */
+    public function getFilterByName($name)
+    {
+        if ($this->filters->containsKey($name)) {
+            return $this->filters[$name];
+        }
+
+        return null;
+    }
+
+    /**
      * Removes filter from collection by name.
      *
      * @param string $name
