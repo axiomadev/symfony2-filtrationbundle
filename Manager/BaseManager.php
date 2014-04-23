@@ -24,7 +24,21 @@ class BaseManager
     protected $filterChain;
 
     /**
-     * @param FormFactory $formFactory
+     * The name of the collection form widget.
+     *
+     * @var string
+     */
+    protected $collectionFormName = 'axioma_flr_col';
+
+    /**
+     * The name of the filter widgets.
+     *
+     * @var string
+     */
+    protected $filterFormName = 'filters';
+
+    /**
+     * @param FormFactory     $formFactory
      * @param FilterTypeChain $filterChain
      *
      * @throws \Exception
@@ -36,11 +50,49 @@ class BaseManager
     }
 
     /**
+     * Generates query path.
+     *
+     * @param string|array $name Widget name
+     *
+     * @return string
+     */
+    public function generateQueryPath($name)
+    {
+        if (!is_array($name)) {
+            $name = array($name => '');
+        }
+
+        $path = array(
+            $this->getCollectionFormName() => array(
+                $this->getFilterFormName() => $name
+            )
+        );
+
+        return http_build_query($path);
+    }
+
+    /**
+     * @return string
+     */
+    public function getCollectionFormName()
+    {
+        return $this->collectionFormName;
+    }
+
+    /**
+     * @return string
+     */
+    public function getFilterFormName()
+    {
+        return $this->filterFormName;
+    }
+
+    /**
      * Creates and returns a Form instance from the type of the form.
      *
      * @param string|FormTypeInterface $type The built type of the form
-     * @param mixed $data The initial data for the form
-     * @param array $options Options for the form
+     * @param mixed                    $data The initial data for the form
+     * @param array                    $options Options for the form
      *
      * @return Form
      */

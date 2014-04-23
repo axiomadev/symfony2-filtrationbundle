@@ -17,3 +17,10 @@ services:
     axioma.filtration.manager.sorting_manager:
         class: Axioma\FiltrationBundle\Manager\SortingManager
         arguments: [ 'doctrine_orm', @service_container ]
+
+    axioma.filtration.twig.filtration_extension:
+        class: Axioma\FiltrationBundle\Twig\FiltrationExtension
+        tags:
+            - { name: twig.extension }
+        arguments:
+            - @axioma.filtration.manager.filter_manager
