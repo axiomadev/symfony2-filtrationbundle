@@ -110,6 +110,8 @@ class FilterCollection
             }
 
             $handler = $this->registeredHandlers->get($filter->getType());
+
+            $this->transformValues($filter);
             $this->doApplyFilters($filter, $handler);
 
             if ($filter->hasLinkedItems()) {
@@ -136,12 +138,40 @@ class FilterCollection
     }
 
     /**
+     * Transforms filter values if a custom function is defined.
+     *
+     * @param AbstractFilter $filter
+     *
+     * @return $this
+     * @throws \Exception
+     */
+    protected function transformValues(AbstractFilter $filter)
+    {
+        if (is_callable($filter->getTransformValuesFunction())) {
+            $reflectionParams = new \ReflectionFunction($filter->getTransformValuesFunction());
+            $reflectionParams = $reflectionParams->getParameters();
+
+            if (count($reflectionParams) != 1) {
+                throw new \Exception('You must pass one argument: $abstractFilter (AbstractFilter).');
+            }
+
+            if ($reflectionParams[0]->getClass()->getName() != 'Axioma\FiltrationBundle\Filter\AbstractFilter') {
+                throw new \Exception('First argument must be instance of "Axioma\FiltrationBundle\Filter\AbstractFilter".');
+            }
+
+            call_user_func($filter->getTransformValuesFunction(), $filter);
+        }
+
+        return $this;
+    }
+
+    /**
      * Applies correct applyFilter() function.
      *
      * @param AbstractFilter $filter
      * @param object         $handler
      *
-     * @return AbstractFilter
+     * @return static
      * @throws \Exception
      */
     protected function doApplyFilters(AbstractFilter $filter, $handler)
@@ -163,7 +193,7 @@ class FilterCollection
             $filter->applyFilter($handler);
         }
 
-        return $filter;
+        return $this;
     }
 
     /**

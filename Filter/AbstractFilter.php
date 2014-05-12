@@ -85,6 +85,13 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
     protected $appendFormFieldsFunction = null;
 
     /**
+     * Custom function for value transformation.
+     *
+     * @var null
+     */
+    protected $transformValuesFunction = null;
+
+    /**
      * Default values to the specific filter.
      *
      * @var mixed
@@ -333,6 +340,30 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
     public function getIsFilterLinked()
     {
         return $this->isFilterLinked;
+    }
+
+    /**
+     * Sets custom function for value transformation.
+     *
+     * @param callable $function
+     *
+     * @return $this
+     */
+    public function transformValues(callable $function)
+    {
+        $this->transformValuesFunction = $function;
+
+        return $this;
+    }
+
+    /**
+     * Gets transformValuesFunction.
+     *
+     * @return null
+     */
+    public function getTransformValuesFunction()
+    {
+        return $this->transformValuesFunction;
     }
 
     /**
