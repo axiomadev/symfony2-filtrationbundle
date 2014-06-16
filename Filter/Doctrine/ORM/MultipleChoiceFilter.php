@@ -20,7 +20,18 @@ class MultipleChoiceFilter extends AbstractMultipleChoiceFilter
             throw new \Exception();
         }
 
-        // todo: implement orm filtration
+        $values = $this->getValues();
+        if (!empty($values)) {
+            if (is_array($values)) {
+                $queryBuilder
+                    ->andWhere(sprintf('%s IN (:%s)', $this->getFieldName(), $this->getName()))
+                    ->setParameter($this->getName(), $this->getValues());
+            } else {
+                $queryBuilder
+                    ->andWhere(sprintf('%s = :%s', $this->getFieldName(), $this->getName()))
+                    ->setParameter($this->getName(), $this->getValues());
+            }
+        }
 
         return $this;
     }
