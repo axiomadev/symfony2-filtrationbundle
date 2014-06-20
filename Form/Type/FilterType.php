@@ -2,6 +2,7 @@
 
 namespace Axioma\FiltrationBundle\Form\Type;
 
+use Axioma\FiltrationBundle\CallableFunction\Validator\AppendFormFieldsFunctionValidator;
 use Axioma\FiltrationBundle\Filter\AbstractFilter;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -66,22 +67,20 @@ class FilterType extends AbstractType
      */
     protected function doAppendFormFields(AbstractFilter $filter, FormInterface $form)
     {
-        if (is_callable($filter->getAppendFormFieldsFunction())) {
-            $reflectionParams = new \ReflectionFunction($filter->getAppendFormFieldsFunction());
-            $reflectionParams = $reflectionParams->getParameters();
-
-            if (count($reflectionParams) != 2) {
-                throw new \Exception('You must pass two arguments: $abstractFilter (AbstractFilter), $form (FormInterface).');
-            }
-
-            if ($reflectionParams[0]->getClass()->getName() != 'Axioma\FiltrationBundle\Filter\AbstractFilter') {
-                throw new \Exception('First argument must be instance of "Axioma\FiltrationBundle\Filter\AbstractFilter".');
-            }
-
-            call_user_func($filter->getAppendFormFieldsFunction(), $filter, $form);
-        } else {
+        if (!is_callable($filter->getAppendFormFieldsFunction())) {
             $filter->appendFormFieldsToForm($form);
+
+            return $filter;
         }
+
+        $callableFunction = $filter->getAppendFormFieldsFunction();
+        $validator = new AppendFormFieldsFunctionValidator($callableFunction);
+
+        if (!$validator->isValid()) {
+            throw $validator->getException();
+        }
+
+        call_user_func($callableFunction, $filter, $form);
 
         return $filter;
     }

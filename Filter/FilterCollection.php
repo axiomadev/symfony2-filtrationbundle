@@ -2,9 +2,9 @@
 
 namespace Axioma\FiltrationBundle\Filter;
 
+use Axioma\FiltrationBundle\CallableFunction\Validator\ApplyFiltersFunctionValidator;
+use Axioma\FiltrationBundle\CallableFunction\Validator\TransformValuesFunctionValidator;
 use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\ODM\MongoDB\Query\Builder as MongoDBQueryBuilder;
-use Doctrine\ORM\QueryBuilder as ORMQueryBuilder;
 
 /**
  * Class FilterCollection
@@ -22,6 +22,9 @@ class FilterCollection
      */
     protected $registeredHandlers;
 
+    /**
+     * todo: decide how to handle sorting in this bundle
+     */
     public $_sorting;
 
     /**
@@ -147,19 +150,16 @@ class FilterCollection
      */
     protected function transformValues(AbstractFilter $filter)
     {
-        if (is_callable($filter->getTransformValuesFunction())) {
-            $reflectionParams = new \ReflectionFunction($filter->getTransformValuesFunction());
-            $reflectionParams = $reflectionParams->getParameters();
+        $callableFunction = $filter->getTransformValuesFunction();
 
-            if (count($reflectionParams) != 1) {
-                throw new \Exception('You must pass one argument: $abstractFilter (AbstractFilter).');
+        if (is_callable($callableFunction)) {
+            $validator = new TransformValuesFunctionValidator($callableFunction);
+
+            if (!$validator->isValid()) {
+                throw $validator->getException();
             }
 
-            if ($reflectionParams[0]->getClass()->getName() != 'Axioma\FiltrationBundle\Filter\AbstractFilter') {
-                throw new \Exception('First argument must be instance of "Axioma\FiltrationBundle\Filter\AbstractFilter".');
-            }
-
-            call_user_func($filter->getTransformValuesFunction(), $filter);
+            call_user_func($callableFunction, $filter);
         }
 
         return $this;
@@ -176,22 +176,20 @@ class FilterCollection
      */
     protected function doApplyFilters(AbstractFilter $filter, $handler)
     {
-        if (is_callable($filter->getApplyFilterFunction())) {
-            $reflectionParams = new \ReflectionFunction($filter->getApplyFilterFunction());
-            $reflectionParams = $reflectionParams->getParameters();
-
-            if (count($reflectionParams) != 2) {
-                throw new \Exception('You must pass two arguments: $abstractFilter (AbstractFilter), $handler (object).');
-            }
-
-            if ($reflectionParams[0]->getClass()->getName() != 'Axioma\FiltrationBundle\Filter\AbstractFilter') {
-                throw new \Exception('First argument must be instance of "Axioma\FiltrationBundle\Filter\AbstractFilter".');
-            }
-
-            call_user_func($filter->getApplyFilterFunction(), $filter, $handler);
-        } else {
+        if (!is_callable($filter->getApplyFilterFunction())) {
             $filter->applyFilter($handler);
+
+            return $this;
         }
+
+        $callableFunction = $filter->getApplyFilterFunction();
+        $validator = new ApplyFiltersFunctionValidator($callableFunction);
+
+        if (!$validator->isValid()) {
+            throw $validator->getException();
+        }
+
+        call_user_func($callableFunction, $filter, $handler);
 
         return $this;
     }
