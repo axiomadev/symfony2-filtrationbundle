@@ -20,7 +20,7 @@ abstract class AbstractTextFilter extends AbstractFilter
     protected $value;
 
     /**
-     * Get value
+     * Gets value.
      *
      * @return string
      */
@@ -30,7 +30,7 @@ abstract class AbstractTextFilter extends AbstractFilter
     }
 
     /**
-     * Set value
+     * Sets value.
      *
      * @param string $value
      *

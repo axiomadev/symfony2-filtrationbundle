@@ -1,0 +1,58 @@
+parameters:
+    axioma.filtration.filter.doctrine.orm.boolean_class: Axioma\FiltrationBundle\Filter\Doctrine\ORM\BooleanFilter
+    axioma.filtration.filter.doctrine.orm.date_class: Axioma\FiltrationBundle\Filter\Doctrine\ORM\DateFilter
+    axioma.filtration.filter.doctrine.orm.daterange_class: Axioma\FiltrationBundle\Filter\Doctrine\ORM\DateRangeFilter
+    axioma.filtration.filter.doctrine.orm.multiplechoice_class: Axioma\FiltrationBundle\Filter\Doctrine\ORM\MultipleChoiceFilter
+    axioma.filtration.filter.doctrine.orm.number_class: Axioma\FiltrationBundle\Filter\Doctrine\ORM\NumberFilter
+    axioma.filtration.filter.doctrine.orm.numberrange_class: Axioma\FiltrationBundle\Filter\Doctrine\ORM\NumberRangeFilter
+    axioma.filtration.filter.doctrine.orm.text_class: Axioma\FiltrationBundle\Filter\Doctrine\ORM\TextFilter
+
+services:
+    axioma.filtration.manager.filter.orm_boolean:
+        class: %axioma.filtration.filter.doctrine.orm.boolean_class%
+        calls:
+            - [ setType, ['orm'] ]
+        tags:
+            - { name:  axioma.filtration.manager.filter, alias: orm_boolean_filter }
+
+    axioma.filtration.manager.filter.orm_date:
+        class: %axioma.filtration.filter.doctrine.orm.date_class%
+        calls:
+            - [ setType, ['orm'] ]
+        tags:
+            - { name:  axioma.filtration.manager.filter, alias: orm_date_filter }
+
+    axioma.filtration.manager.filter.orm_daterange:
+        class: %axioma.filtration.filter.doctrine.orm.daterange_class%
+        calls:
+            - [ setType, ['orm'] ]
+        tags:
+            - { name:  axioma.filtration.manager.filter, alias: orm_daterange_filter }
+
+    axioma.filtration.manager.filter.orm_multiplechoice:
+        class: %axioma.filtration.filter.doctrine.orm.multiplechoice_class%
+        calls:
+            - [ setType, ['orm'] ]
+        tags:
+            - { name:  axioma.filtration.manager.filter, alias: orm_multiplechoice_filter }
+
+    axioma.filtration.manager.filter.orm_number:
+        class: %axioma.filtration.filter.doctrine.orm.number_class%
+        calls:
+            - [ setType, ['orm'] ]
+        tags:
+            - { name:  axioma.filtration.manager.filter, alias: orm_number_filter }
+
+    axioma.filtration.manager.filter.orm_numberrange:
+        class: %axioma.filtration.filter.doctrine.orm.numberrange_class%
+        calls:
+            - [ setType, ['orm'] ]
+        tags:
+            - { name:  axioma.filtration.manager.filter, alias: orm_numberrange_filter }
+
+    axioma.filtration.manager.filter.orm_text:
+        class: %axioma.filtration.filter.doctrine.orm.text_class%
+        calls:
+            - [ setType, ['orm'] ]
+        tags:
+            - { name:  axioma.filtration.manager.filter, alias: orm_text_filter }

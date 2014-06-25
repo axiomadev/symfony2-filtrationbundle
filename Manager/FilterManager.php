@@ -4,8 +4,9 @@ namespace Axioma\FiltrationBundle\Manager;
 
 use Axioma\FiltrationBundle\Filter\AbstractFilter;
 use Axioma\FiltrationBundle\Filter\FilterCollection;
-use Axioma\FiltrationBundle\Form\Type\FilterCollectionType;
 use Symfony\Component\Form\Form;
+use Symfony\Component\Form\FormFactory;
+use Symfony\Component\OptionsResolver\Exception\MissingOptionsException;
 
 /**
  * Class FilterManager
@@ -14,13 +15,33 @@ use Symfony\Component\Form\Form;
 class FilterManager extends BaseManager
 {
     /**
+     * Configuration of filters.
+     *
+     * @var array
+     */
+    protected $filtersConfig = array();
+
+    /**
+     * @param FormFactory     $formFactory
+     * @param FilterTypeChain $filterChain
+     * @param array           $filtersConfig
+     */
+    public function __construct(FormFactory $formFactory, FilterTypeChain $filterChain, $filtersConfig)
+    {
+        parent::__construct($formFactory, $filterChain);
+
+        $this->validateFiltersConfig($filtersConfig);
+        $this->filtersConfig = $filtersConfig;
+    }
+
+    /**
      * Creates and returns new filter item collection.
      *
      * @return FilterCollection
      */
     public function createItemCollection()
     {
-        $collection = new FilterCollection();
+        $collection = new $this->filtersConfig['filter_collection'];
 
         return $collection;
     }
@@ -35,7 +56,14 @@ class FilterManager extends BaseManager
      */
     public function createFilterForm(FilterCollection $filters, array $options = array())
     {
-        $form = parent::createForm(new FilterCollectionType(), $filters, $options);
+        $filterType = new $this->filtersConfig['form_filter_type'];
+        $filterCollectionType = new $this->filtersConfig['form_filter_collection_type'];
+
+        $options = array_replace_recursive(array(
+            'form_type' => $filterType
+        ), $options);
+
+        $form = parent::createForm($filterCollectionType, $filters, $options);
         $form->add('_sorting', 'hidden', array(
             'attr' => array('class' => 'sorting-hidden-field')
         ));
@@ -64,5 +92,31 @@ class FilterManager extends BaseManager
         $item->setName(sprintf('%s_%d', $alias, rand(0, 10000)));
 
         return $item;
+    }
+
+    /**
+     * Validates filters configuration.
+     *
+     * @param array $filtersConfig
+     *
+     * @throws \Symfony\Component\OptionsResolver\Exception\MissingOptionsException
+     * @throws \Exception
+     */
+    protected function validateFiltersConfig(array $filtersConfig)
+    {
+        $requiredKeys = array('form_filter_type', 'form_filter_collection_type', 'filter_collection');
+
+        foreach ($requiredKeys as $key) {
+            if (!array_key_exists($key, $filtersConfig)) {
+                throw new MissingOptionsException(sprintf(
+                    'Key "%s" must be presented in the filters configuration.',
+                    $key
+                ));
+            }
+
+            if (!class_exists($filtersConfig[$key])) {
+                throw new \Exception(sprintf('Class "%s" is not found.', $filtersConfig[$key]));
+            }
+        }
     }
 }

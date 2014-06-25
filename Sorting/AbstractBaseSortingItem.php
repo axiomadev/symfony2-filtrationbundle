@@ -127,18 +127,6 @@ abstract class AbstractBaseSortingItem implements ItemInterface
     }
 
     /**
-     * Factory method for creation of SortingItem
-     *
-     * @static
-     *
-     * @return static
-     */
-    public static function create()
-    {
-        return new static();
-    }
-
-    /**
      * Gets transformed direction (asc/desc) depending on used Doctrine mapper (orm/odm).
      *
      * @return string

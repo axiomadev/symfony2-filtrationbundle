@@ -111,6 +111,18 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
     }
 
     /**
+     * Applies filters to the "filtering object".
+     *
+     * "Filtering object" could be either Doctrine Mapper class, Sphinx client
+     * or whatever-any object, which have functionality to filter.
+     *
+     * @param object $filteringObject
+     *
+     * @return static
+     */
+    abstract public function applyFilter($filteringObject);
+
+    /**
      * Get name
      *
      * @return string
@@ -156,20 +168,6 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
         $this->fieldName = $fieldName;
 
         return $this;
-    }
-
-    /**
-     * Factory method for creation of SortingItem
-     *
-     * @param string $name
-     *
-     * @static
-     *
-     * @return static
-     */
-    public static function create($name)
-    {
-        return new static($name);
     }
 
     /**
@@ -319,20 +317,6 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
     }
 
     /**
-     * Sets "is filter linked" value.
-     *
-     * @param boolean $isFilterLinked
-     *
-     * @return static
-     */
-    private function setIsFilterLinked($isFilterLinked)
-    {
-        $this->isFilterLinked = $isFilterLinked;
-
-        return $this;
-    }
-
-    /**
      * Gets "is filter linked" value.
      *
      * @return boolean
@@ -343,13 +327,13 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
     }
 
     /**
-     * Sets custom function for value transformation.
+     * Sets "transform values" function.
      *
      * @param callable $function
      *
-     * @return $this
+     * @return static
      */
-    public function transformValues(callable $function)
+    public function setTransformValuesFunction(callable $function)
     {
         $this->transformValuesFunction = $function;
 
@@ -357,9 +341,9 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
     }
 
     /**
-     * Gets transformValuesFunction.
+     * Gets "transform values" function.
      *
-     * @return null
+     * @return null|callable
      */
     public function getTransformValuesFunction()
     {
@@ -367,6 +351,8 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
     }
 
     /**
+     * Sets "apply filter" function.
+     *
      * @param callable $function
      *
      * @return static
@@ -379,6 +365,8 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
     }
 
     /**
+     * Gets "apply filter" function.
+     *
      * @return null|callable
      */
     public function getApplyFilterFunction()
@@ -387,6 +375,8 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
     }
 
     /**
+     * Sets "append form fields" function.
+     *
      * @param callable $function
      *
      * @return static
@@ -399,6 +389,8 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
     }
 
     /**
+     * Gets "append form fields" function.
+     *
      * @return null|callable
      */
     public function getAppendFormFieldsFunction()
@@ -440,28 +432,7 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
     }
 
     /**
-     * Prepares linked item with default values.
-     *
-     * @param AbstractFilter $item
-     *
-     * @return AbstractFilter
-     */
-    private function prepareLinkedItem(AbstractFilter $item)
-    {
-        $item->setHasForm(false);
-        $item->setIsFilterLinked(true);
-
-        if ($item->getName() === null) {
-            $item->setName($this->getName());
-        }
-
-        return $item;
-    }
-
-    /**
      * Append corresponding filter form fields to the form.
-     *
-     * @abstract
      *
      * @param FormInterface $form
      *
@@ -514,14 +485,35 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
     }
 
     /**
-     * Applies filters to the "filtering object".
+     * Sets "is filter linked" value.
      *
-     * "Filtering object" could be either Doctrine Mapper class, Sphinx client
-     * or whatever-any object, which have functionality to filter.
-     *
-     * @param object $filteringObject
+     * @param boolean $isFilterLinked
      *
      * @return static
      */
-    abstract public function applyFilter($filteringObject);
+    private function setIsFilterLinked($isFilterLinked)
+    {
+        $this->isFilterLinked = $isFilterLinked;
+
+        return $this;
+    }
+
+    /**
+     * Prepares linked item with default values.
+     *
+     * @param AbstractFilter $item
+     *
+     * @return AbstractFilter
+     */
+    private function prepareLinkedItem(AbstractFilter $item)
+    {
+        $item->setHasForm(false);
+        $item->setIsFilterLinked(true);
+
+        if ($item->getName() === null) {
+            $item->setName($this->getName());
+        }
+
+        return $item;
+    }
 }

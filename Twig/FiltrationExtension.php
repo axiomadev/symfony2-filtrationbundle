@@ -23,6 +23,9 @@ class FiltrationExtension extends \Twig_Extension
         $this->manager = $manager;
     }
 
+    /**
+     * {@inheritdoc}
+     */
     public function getFunctions()
     {
         return array(

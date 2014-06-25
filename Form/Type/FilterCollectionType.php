@@ -18,8 +18,8 @@ class FilterCollectionType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
         $builder->add('filters', 'collection', array(
-            'type'  => new FilterType(),
-            'label' => 'Фильтры',
+            'type'  => $options['form_type'],
+            'label' => $options['form_label'],
         ));
     }
 
@@ -28,6 +28,12 @@ class FilterCollectionType extends AbstractType
      */
     public function setDefaultOptions(OptionsResolverInterface $resolver)
     {
+        $resolver->setOptional(array('form_label', 'form_type'));
+        $resolver->setAllowedTypes(array(
+            'form_label' => 'scalar',
+            'form_type'  => '\Symfony\Component\Form\AbstractType'
+        ));
+
         $resolver->setDefaults(array(
             'data_class'         => 'Axioma\FiltrationBundle\Filter\FilterCollection',
             'cascade_validation' => true,
@@ -36,6 +42,10 @@ class FilterCollectionType extends AbstractType
             'attr'               => array(
                 'class' => 'axioma-filtration-form',
             ),
+
+            // Optional options
+            'form_label'         => 'Фильтры',
+            'form_type'          => new FilterType()
         ));
     }
 

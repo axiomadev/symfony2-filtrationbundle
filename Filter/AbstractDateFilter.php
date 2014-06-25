@@ -15,12 +15,12 @@ abstract class AbstractDateFilter extends AbstractFilter
     /**
      * @var \DateTime $value
      */
-    private $fromValue;
+    protected $fromValue;
 
     /**
      * @var \DateTime $toValue
      */
-    private $toValue;
+    protected $toValue;
 
     /**
      * Defines if filter must be treated as ranged filter.

@@ -36,5 +36,12 @@ class FiltrationExtension extends Extension
         // Loading additional configs.
         $loader = new Loader\YamlFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
         $loader->load('services.yml');
+
+        // Loading enabled filter services.
+        foreach ($config['filters'] as $type => $isEnabled) {
+            if ($isEnabled === true) {
+                $loader->load(sprintf('%s_filters.yml', $type));
+            }
+        }
     }
 }

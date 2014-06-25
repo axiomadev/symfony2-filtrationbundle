@@ -13,17 +13,21 @@ use Symfony\Component\Form\FormInterface;
 abstract class AbstractMultipleChoiceFilter extends AbstractFilter
 {
     /**
+     * Submitted values.
+     *
      * @var array $values
      */
     protected $values = array();
 
     /**
+     * Predefined choices.
+     *
      * @var array $choices
      */
     protected $choices = array();
 
     /**
-     * Get choices
+     * Gets choices.
      *
      * @return array
      */
@@ -33,7 +37,7 @@ abstract class AbstractMultipleChoiceFilter extends AbstractFilter
     }
 
     /**
-     * Set choices
+     * Sets choices.
      *
      * @param array $choices
      *
@@ -47,19 +51,21 @@ abstract class AbstractMultipleChoiceFilter extends AbstractFilter
     }
 
     /**
-     * Add choice
+     * Adds choice.
      *
-     * @param array $choice
+     * @param array $choice Array with structure ['choice_id' => 'choice_title']
      *
      * @return static
      */
     public function addChoice(array $choice)
     {
         $this->choices = array_merge($this->choices, $choice);
+
+        return $this;
     }
 
     /**
-     * Get values
+     * Gets values.
      *
      * @return array
      */
@@ -69,13 +75,13 @@ abstract class AbstractMultipleChoiceFilter extends AbstractFilter
     }
 
     /**
-     * Set values
+     * Sets values.
      *
      * @param array $values
      *
      * @return static
      */
-    public function setValues( $values)
+    public function setValues($values)
     {
         $this->values = $values;
 
@@ -95,5 +101,7 @@ abstract class AbstractMultipleChoiceFilter extends AbstractFilter
             'required' => false,
             'data'     => $this->defaultValues
         ), $this->getFormOptions()));
+
+        return $this;
     }
 }
