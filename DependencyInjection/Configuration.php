@@ -17,7 +17,13 @@ class Configuration implements ConfigurationInterface
     public function getConfigTreeBuilder()
     {
         $treeBuilder = new TreeBuilder();
-        $rootNode = $treeBuilder->root('axioma_filtration');
+
+        $treeBuilder->root('axioma_filtration')
+            ->children()
+                ->scalarNode('form_filters_theme')
+                    ->defaultValue('FiltrationBundle:Form:form_filters_theme.html.twig')
+                ->end()
+            ->end();
 
         return $treeBuilder;
     }

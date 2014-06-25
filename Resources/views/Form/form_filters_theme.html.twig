@@ -1,0 +1,83 @@
+{% block _axioma_flr_col_filters_row %}
+    <div class="column clearfix">
+        {% for i, child in form %}
+            {% if child.fromValue is defined %}
+                <div class="segment-box clearfix">
+                    {{ form_label(child.title) }}
+                    {{ form_errors(child.fromValue) }}
+                    {{ form_errors(child.toValue) }}
+                    <div class="fieldsend type-line">
+                        {{ form_label(child.fromValue) }}
+                        {{ form_widget(child.fromValue) }}
+                    </div>
+                    <div class="dash"></div>
+                    <div class="fieldsend type-line">
+                        {{ form_label(child.toValue) }}
+                        {{ form_widget(child.toValue) }}
+                    </div>
+                </div>
+            {% elseif child.values is defined %}
+                <div class="fieldsend">
+                    {{ form_label(child.values) }}
+                    {{ form_errors(child.values) }}
+                    <div class="group-radio">
+                        {% for option in child.values %}
+                            <label>
+                                {{ form_widget(option) }}
+                                {{ option.vars.label|trans }}
+                            </label>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% elseif child.toValue is defined %}
+                <div class="segment-box clearfix">
+                    {{ form_label(child.title) }}
+                    {{ form_errors(child.toValue) }}
+                    <div class="fieldsend type-line">
+                        {{ form_label(child.toValue) }}
+                        {{ form_widget(child.toValue) }}
+                    </div>
+                </div>
+            {% else %}
+                <div class="segment-box clearfix">
+                    {{ form_label(child.title) }}
+                    {{ form_errors(child.value) }}
+                    <div class="fieldsend type-line">
+                        {{ form_widget(child.value) }}
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+    <div class="clear"></div>
+{% endblock %}
+
+{% block date_widget %}
+    {% spaceless %}
+        {% if widget == 'single_text' %}
+            {{ block('form_widget_simple') }}
+        {% else %}
+            <div {{ block('widget_container_attributes') }}>
+                {{ date_pattern|replace({
+                '{{ year }}':  form_widget(form.year),
+                '{{ month }}': form_widget(form.month),
+                '{{ day }}':   form_widget(form.day),
+                })|raw }}
+            </div>
+        {% endif %}
+    {% endspaceless %}
+{% endblock %}
+
+{% block number_widget %}
+    {% spaceless %}
+        {% set type = 'text' %}
+        {{ block('form_widget_simple') }}
+    {% endspaceless %}
+{% endblock number_widget %}
+
+{% block integer_widget %}
+    {% spaceless %}
+        {% set type = 'text' %}
+        {{ block('form_widget_simple') }}
+    {% endspaceless %}
+{% endblock integer_widget %}
