@@ -27,8 +27,16 @@ class MultipleChoiceFilter extends AbstractMultipleChoiceFilter
             throw new \Exception();
         }
 
-        if (count($this->getValues()) > 0) {
-            $sphinxClient->setFilter($this->getFieldName(), $this->getValues(), $this->getExclude());
+        $values = array();
+
+        if (is_array($this->getValues())) {
+            $values = $this->getValues();
+        } else {
+            $values[] = $this->getValues();
+        }
+
+        if (count($values) > 0) {
+            $sphinxClient->setFilter($this->getFieldName(), $values, $this->getExclude());
         }
 
         return $this;
