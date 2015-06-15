@@ -31,7 +31,7 @@ class MultipleChoiceFilter extends AbstractMultipleChoiceFilter
 
         if (is_array($this->getValues())) {
             $values = $this->getValues();
-        } else {
+        } elseif ($this->getValues() != null) {
             $values[] = $this->getValues();
         }
 
