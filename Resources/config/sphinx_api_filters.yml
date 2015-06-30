@@ -6,6 +6,7 @@ parameters:
     axioma.filtration.filter.sphinx.api.number_class: Axioma\FiltrationBundle\Filter\Sphinx\API\NumberFilter
     axioma.filtration.filter.sphinx.api.numberrange_class: Axioma\FiltrationBundle\Filter\Sphinx\API\NumberRangeFilter
     axioma.filtration.filter.sphinx.api.text_class: Axioma\FiltrationBundle\Filter\Sphinx\API\TextFilter
+    axioma.filtration.filter.sphinx.api.entity_class: Axioma\FiltrationBundle\Filter\Sphinx\API\EntityFilter
 
 services:
     axioma.filtration.filter.sphinx.api.boolean:
@@ -56,3 +57,10 @@ services:
           - [ setType, ['sphinx'] ]
         tags:
             - { name:  axioma.filtration.manager.filter, alias: sphinx_text_filter }
+
+    axioma.filtration.filter.sphinx.api.entity:
+        class: %axioma.filtration.filter.sphinx.api.entity_class%
+        calls:
+          - [ setType, ['sphinx'] ]
+        tags:
+            - { name:  axioma.filtration.manager.filter, alias: sphinx_entity_filter }

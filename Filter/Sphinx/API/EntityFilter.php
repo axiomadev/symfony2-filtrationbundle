@@ -1,0 +1,69 @@
+<?php
+
+namespace Axioma\FiltrationBundle\Filter\Sphinx\API;
+
+use Axioma\FiltrationBundle\Filter\AbstractEntityFilter;
+use \SphinxClient as SphinxClient;
+
+/**
+ * Class EntityFilter
+ * @package Axioma\FiltrationBundle\Filter\Sphinx\API
+ */
+class EntityFilter extends AbstractEntityFilter
+{
+    /**
+     * Defines whether to exclude values or include.
+     *
+     * @var bool
+     */
+    protected $exclude = false;
+
+    /**
+     * {@inheritDoc}
+     */
+    public function applyFilter($sphinxClient)
+    {
+        if (!($sphinxClient instanceof SphinxClient)) {
+            throw new \Exception();
+        }
+
+        $values = array();
+
+        foreach ($this->getValues() as $value) {
+            $values[] = $value->getId();
+        }
+
+        if (count($values) > 0) {
+            $sphinxClient->setFilter($this->getFieldName(), $values, $this->getExclude());
+        }
+
+        return $this;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function setInheritedData($item)
+    {
+    }
+
+    /**
+     * Sets exclude flag.
+     *
+     * @param boolean $exclude
+     */
+    public function setExclude($exclude)
+    {
+        $this->exclude = $exclude;
+    }
+
+    /**
+     * Gets exclude flag.
+     *
+     * @return boolean
+     */
+    public function getExclude()
+    {
+        return $this->exclude;
+    }
+}
