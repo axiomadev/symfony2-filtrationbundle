@@ -20,26 +20,28 @@ class NumberFilter extends AbstractNumberFilter
             throw new \Exception();
         }
 
+        $methodName = $this->getFloat() === true ? 'SetFilterFloatRange' : 'SetFilterRange';
+
         if ($this->getFromValue() && !$this->getToValue()) {
-            $sphinxClient->SetFilterRange(
+            $sphinxClient->$methodName(
                 $this->getFieldName(),
                 $this->getFromValue(),
-                PHP_INT_MAX
+                $this->getFloat() === true ? (float)PHP_INT_MAX : PHP_INT_MAX
             );
         } elseif ($this->getFromValue() && $this->getToValue() && (
                 $this->getToValue() > $this->getFromValue()
                 || $this->getToValue() == $this->getFromValue()
             )
         ) {
-            $sphinxClient->SetFilterRange(
+            $sphinxClient->$methodName(
                 $this->getFieldName(),
                 $this->getFromValue(),
                 $this->getToValue()
             );
-        } elseif (!$this->getFromValue() && $this->getToValue()) {
-            $sphinxClient->SetFilterRange(
+        } elseif (!$this->getFromValue() && $this->getToValue() > 0) {
+            $sphinxClient->$methodName(
                 $this->getFieldName(),
-                0,
+                $this->getFloat() === true ? 0.00 : 0,
                 $this->getToValue()
             );
         }

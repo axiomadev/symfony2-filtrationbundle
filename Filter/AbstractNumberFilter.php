@@ -16,14 +16,14 @@ abstract class AbstractNumberFilter extends AbstractFilter
     /**
      * @var string $value
      *
-     * @Assert\Type(type="integer")
+     * @Assert\Type(type="numeric")
      */
     private $fromValue;
 
     /**
      * @var string $toValue
      *
-     * @Assert\Type(type="integer")
+     * @Assert\Type(type="numeric")
      */
     private $toValue;
 
@@ -36,6 +36,13 @@ abstract class AbstractNumberFilter extends AbstractFilter
      * @var string
      */
     protected $toPostfix = '_to';
+
+    /**
+     * Treat values like floats or integers.
+     *
+     * @var bool
+     */
+    protected $float = false;
 
     /**
      * @param string $fromPostfix
@@ -88,6 +95,12 @@ abstract class AbstractNumberFilter extends AbstractFilter
      */
     public function setFromValue($fromValue)
     {
+        if ($this->getFloat() === true) {
+            $fromValue = (float)$fromValue;
+        } else {
+            $fromValue = (int)$fromValue;
+        }
+
         $this->fromValue = $fromValue;
 
         return $this;
@@ -112,7 +125,37 @@ abstract class AbstractNumberFilter extends AbstractFilter
      */
     public function setToValue($toValue)
     {
+        if ($this->getFloat() === true) {
+            $toValue = (float)$toValue;
+        } else {
+            $toValue = (int)$toValue;
+        }
+
         $this->toValue = $toValue;
+
+        return $this;
+    }
+
+    /**
+     * Gets Float.
+     *
+     * @return boolean
+     */
+    public function getFloat()
+    {
+        return $this->float;
+    }
+
+    /**
+     * Sets Float.
+     *
+     * @param boolean $float
+     *
+     * @return static
+     */
+    public function setFloat($float)
+    {
+        $this->float = $float;
 
         return $this;
     }
@@ -122,19 +165,14 @@ abstract class AbstractNumberFilter extends AbstractFilter
      */
     public function appendFormFieldsToForm(FormInterface $form)
     {
-        $form->add('fromValue', 'integer', array(
+        $form->add('fromValue', 'text', array(
             'label'    => 'от',
             'required' => false,
-            'attr'     => array(
-                'class' => 'number-range',
-            ),
         ));
-        $form->add('toValue', 'integer', array(
+
+        $form->add('toValue', 'text', array(
             'label'    => 'до',
             'required' => false,
-            'attr'     => array(
-                'class' => 'number-range',
-            ),
         ));
     }
 }
