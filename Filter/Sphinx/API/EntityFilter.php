@@ -3,6 +3,7 @@
 namespace Axioma\FiltrationBundle\Filter\Sphinx\API;
 
 use Axioma\FiltrationBundle\Filter\AbstractEntityFilter;
+use Doctrine\Common\Collections\Collection;
 use \SphinxClient as SphinxClient;
 
 /**
@@ -29,8 +30,12 @@ class EntityFilter extends AbstractEntityFilter
 
         $values = array();
 
-        foreach ($this->getValues() as $value) {
-            $values[] = $value->getId();
+        if (($this->getValues() instanceof Collection) || is_array($this->getValues())) {
+            foreach ($this->getValues() as $value) {
+                $values[] = $value->getId();
+            }
+        } elseif (is_object($this->getValues())) {
+            $values[] = $this->getValues()->getId();
         }
 
         if (count($values) > 0) {
