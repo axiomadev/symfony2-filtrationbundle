@@ -22,28 +22,42 @@ class NumberFilter extends AbstractNumberFilter
 
         $methodName = $this->getFloat() === true ? 'SetFilterFloatRange' : 'SetFilterRange';
 
-        if ($this->getFromValue() && !$this->getToValue()) {
-            $sphinxClient->$methodName(
-                $this->getFieldName(),
-                $this->getFromValue(),
-                $this->getFloat() === true ? (float)PHP_INT_MAX : PHP_INT_MAX
-            );
-        } elseif ($this->getFromValue() && $this->getToValue() && (
-                $this->getToValue() > $this->getFromValue()
-                || $this->getToValue() == $this->getFromValue()
-            )
-        ) {
-            $sphinxClient->$methodName(
-                $this->getFieldName(),
-                $this->getFromValue(),
-                $this->getToValue()
-            );
-        } elseif (!$this->getFromValue() && $this->getToValue() > 0) {
-            $sphinxClient->$methodName(
-                $this->getFieldName(),
-                $this->getFloat() === true ? 0.00 : 0,
-                $this->getToValue()
-            );
+        $min = $this->getFromValue();
+        $max = $this->getToValue();
+
+        $hasMin = ((string) $min) !== '' && is_numeric((string) $min);
+        $hasMax = ((string) $max) !== '' && is_numeric((string) $max);
+
+        if ($this->getFloat() === true) {
+            $min = $hasMin ? (float) $min : null;
+            $max = $hasMax ? (float) $max : null;
+        } else {
+            $min = $hasMin ? (int) $min : null;
+            $max = $hasMax ? (int) $max : null;
+        }
+
+        if ($hasMin && $hasMax && ($max >= $min)) {
+            $sphinxClient->$methodName($this->getFieldName(), $min, $max);
+        } elseif (!$hasMin && $hasMax) {
+            $defaultMin = $this->defaultMin;
+
+            if ($this->getFloat() === true && !is_float($defaultMin)) {
+                $defaultMin = (float) $defaultMin;
+            } elseif ($this->getFloat() === false && !is_int($defaultMin)) {
+                $defaultMin = (int) $defaultMin;
+            }
+
+            $sphinxClient->$methodName($this->getFieldName(), $defaultMin, $max);
+        } elseif ($hasMin && !$hasMax) {
+            $defaultMax = $this->defaultMax;
+
+            if ($this->getFloat() === true && !is_float($defaultMax)) {
+                $defaultMax = (float) $defaultMax;
+            } elseif ($this->getFloat() === false && !is_int($defaultMax)) {
+                $defaultMax = (int) $defaultMax;
+            }
+
+            $sphinxClient->$methodName($this->getFieldName(), $min, $defaultMax);
         }
 
         return $this;

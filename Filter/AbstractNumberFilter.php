@@ -45,6 +45,16 @@ abstract class AbstractNumberFilter extends AbstractFilter
     protected $float = false;
 
     /**
+     * @var int
+     */
+    protected $defaultMin = 0;
+
+    /**
+     * @var int
+     */
+    protected $defaultMax = PHP_INT_MAX;
+
+    /**
      * @param string $fromPostfix
      */
     public function setFromPostfix($fromPostfix)
@@ -174,5 +184,29 @@ abstract class AbstractNumberFilter extends AbstractFilter
             'label'    => 'до',
             'required' => false,
         ));
+    }
+
+    /**
+     * @param int $defaultMin
+     *
+     * @return static
+     */
+    public function setDefaultMin($defaultMin)
+    {
+        $this->defaultMin = $defaultMin;
+
+        return $this;
+    }
+
+    /**
+     * @param int $defaultMax
+     *
+     * @return static
+     */
+    public function setDefaultMax($defaultMax)
+    {
+        $this->defaultMax = $defaultMax;
+
+        return $this;
     }
 }
