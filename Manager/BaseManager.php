@@ -93,11 +93,16 @@ class BaseManager
      * @param string|FormTypeInterface $type The built type of the form
      * @param mixed                    $data The initial data for the form
      * @param array                    $options Options for the form
+     * @param null|string              $name Name of the form for FormFactory::createNamed()
      *
      * @return Form
      */
-    protected function createForm($type, $data = null, array $options = array())
+    protected function createForm($type, $data = null, array $options = array(), $name = null)
     {
+        if ($name !== null) {
+            return $this->formFactory->createNamed($name, $type, $data, $options);
+        }
+
         return $this->formFactory->create($type, $data, $options);
     }
 }

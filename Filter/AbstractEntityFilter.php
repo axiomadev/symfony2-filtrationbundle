@@ -38,12 +38,13 @@ abstract class AbstractEntityFilter extends AbstractFilter
      */
     public function appendFormFieldsToForm(FormInterface $form)
     {
-        $form->add('values', 'entity', array_merge(array(
+        $form->add($this->valuePropName, 'entity', array_merge(array(
             'class'         => $this->class,
             'query_builder' => $this->queryBuilderCallable,
             'label'         => $this->getTitle(),
             'required'      => false,
-            'data'          => $this->defaultValues
+            'data'          => $this->defaultValues,
+            'property_path' => 'values',
         ), $this->getFormOptions()));
 
         return $this;

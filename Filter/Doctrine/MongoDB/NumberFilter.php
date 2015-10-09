@@ -45,19 +45,21 @@ class NumberFilter extends AbstractNumberFilter
      */
     public function appendFormFieldsToForm(FormInterface $form)
     {
-        $form->add('fromValue', 'integer', array(
-            'label'    => 'от',
-            'required' => false,
-            'attr'     => array(
+        $form->add($this->fromValuePropName, 'integer', array(
+            'label'         => 'от',
+            'required'      => false,
+            'attr'          => array(
                 'class' => 'number-range',
             ),
+            'property_path' => 'fromValue',
         ));
-        $form->add('toValue', 'integer', array(
-            'label'    => 'до',
-            'required' => false,
-            'attr'     => array(
+        $form->add($this->toValuePropName, 'integer', array(
+            'label'         => 'до',
+            'required'      => false,
+            'attr'          => array(
                 'class' => 'number-range',
             ),
+            'property_path' => 'toValue',
         ));
     }
 

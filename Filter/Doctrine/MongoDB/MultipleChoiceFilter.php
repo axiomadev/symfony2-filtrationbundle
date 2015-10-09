@@ -33,12 +33,13 @@ class MultipleChoiceFilter extends AbstractMultipleChoiceFilter
      */
     public function appendFormFieldsToForm(FormInterface $form)
     {
-        $form->add('values', 'choice', array_merge(array(
-            'choices' => $this->getChoices(),
-            'expanded' => true,
-            'multiple' => true,
-            'label' => $this->getTitle(),
-            'required' => false,
+        $form->add($this->valuePropName, 'choice', array_merge(array(
+            'choices'       => $this->getChoices(),
+            'expanded'      => true,
+            'multiple'      => true,
+            'label'         => $this->getTitle(),
+            'required'      => false,
+            'property_path' => 'values',
         ), $this->getFormOptions()));
     }
 

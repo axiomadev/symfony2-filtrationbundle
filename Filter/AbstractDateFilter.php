@@ -37,6 +37,16 @@ abstract class AbstractDateFilter extends AbstractFilter
     protected $exclude;
 
     /**
+     * @var string
+     */
+    protected $fromValuePropName = 'fromValue';
+
+    /**
+     * @var string
+     */
+    protected $toValuePropName = 'toValue';
+
+    /**
      * Get fromValue
      *
      * @return \DateTime
@@ -114,20 +124,22 @@ abstract class AbstractDateFilter extends AbstractFilter
      */
     protected function appendRangedDateFormFields(FormInterface $form)
     {
-        $form->add('fromValue', 'date', array(
-            'label'    => $this->formOptions['label_range_from'],
-            'widget'   => $this->formOptions['widget'],
-            'format'   => $this->formOptions['format'],
-            'required' => $this->formOptions['required'],
-            'attr'     => $this->formOptions['attr']
+        $form->add($this->fromValuePropName, 'date', array(
+            'label'         => $this->formOptions['label_range_from'],
+            'widget'        => $this->formOptions['widget'],
+            'format'        => $this->formOptions['format'],
+            'required'      => $this->formOptions['required'],
+            'attr'          => $this->formOptions['attr'],
+            'property_path' => 'fromValue',
         ));
 
-        $form->add('toValue', 'date', array(
-            'label'    => $this->formOptions['label_range_to'],
-            'widget'   => $this->formOptions['widget'],
-            'format'   => $this->formOptions['format'],
-            'required' => $this->formOptions['required'],
-            'attr'     => $this->formOptions['attr']
+        $form->add($this->toValuePropName, 'date', array(
+            'label'         => $this->formOptions['label_range_to'],
+            'widget'        => $this->formOptions['widget'],
+            'format'        => $this->formOptions['format'],
+            'required'      => $this->formOptions['required'],
+            'attr'          => $this->formOptions['attr'],
+            'property_path' => 'toValue',
         ));
 
         return $this;
@@ -142,11 +154,12 @@ abstract class AbstractDateFilter extends AbstractFilter
      */
     protected function appendExactDateFormFields(FormInterface $form)
     {
-        $form->add('toValue', 'date', array(
-            'label'    => $this->formOptions['label_exact'],
-            'widget'   => $this->formOptions['widget'],
-            'format'   => $this->formOptions['format'],
-            'required' => $this->formOptions['required']
+        $form->add($this->toValuePropName, 'date', array(
+            'label'         => $this->formOptions['label_exact'],
+            'widget'        => $this->formOptions['widget'],
+            'format'        => $this->formOptions['format'],
+            'required'      => $this->formOptions['required'],
+            'property_path' => 'toValue',
         ));
 
         return $this;
@@ -202,5 +215,29 @@ abstract class AbstractDateFilter extends AbstractFilter
     public function getExclude()
     {
         return $this->exclude;
+    }
+
+    /**
+     * @param string $fromValuePropName
+     *
+     * @return AbstractDateFilter
+     */
+    public function setFromValuePropName($fromValuePropName)
+    {
+        $this->fromValuePropName = $fromValuePropName;
+
+        return $this;
+    }
+
+    /**
+     * @param string $toValuePropName
+     *
+     * @return AbstractDateFilter
+     */
+    public function setToValuePropName($toValuePropName)
+    {
+        $this->toValuePropName = $toValuePropName;
+
+        return $this;
     }
 }

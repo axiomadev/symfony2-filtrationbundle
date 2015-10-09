@@ -22,7 +22,7 @@ class TextFilter extends AbstractTextFilter
             throw new \Exception();
         }
 
-        $text = preg_replace('/[^a-zа-я1-9\s]/iu', '', (string)$this->getValue());
+        $text = preg_replace('/[^a-zа-я1-9\s]/iu', '', (string) $this->getValue());
 
         if (!empty($text)) {
             $text = '/' . $text . '/i';
@@ -40,9 +40,10 @@ class TextFilter extends AbstractTextFilter
      */
     public function appendFormFieldsToForm(FormInterface $form)
     {
-        $form->add('value', 'text', array(
-            'label' => $this->getTitle(),
-            'required' => false,
+        $form->add($this->valuePropName, 'text', array(
+            'label'         => $this->getTitle(),
+            'required'      => false,
+            'property_path' => 'value',
         ));
     }
 }

@@ -59,23 +59,25 @@ class DateFilter extends AbstractDateFilter
      */
     public function appendFormFieldsToForm(FormInterface $form)
     {
-        $form->add('fromValue', 'date', array(
-            'label' => 'от',
-            'widget' => 'single_text',
-            'format' => 'dd/MM/yyyy',
-            'required' => false,
-            'attr' => array(
+        $form->add($this->fromValuePropName, 'date', array(
+            'label'         => 'от',
+            'widget'        => 'single_text',
+            'format'        => 'dd/MM/yyyy',
+            'required'      => false,
+            'attr'          => array(
                 'class' => 'date-from',
             ),
+            'property_path' => 'fromValue',
         ));
-        $form->add('toValue', 'date', array(
-            'label' => 'до',
-            'widget' => 'single_text',
-            'format' => 'dd/MM/yyyy',
-            'required' => false,
-            'attr' => array(
+        $form->add($this->toValuePropName, 'date', array(
+            'label'         => 'до',
+            'widget'        => 'single_text',
+            'format'        => 'dd/MM/yyyy',
+            'required'      => false,
+            'attr'          => array(
                 'class' => 'date-till',
             ),
+            'property_path' => 'toValue',
         ));
     }
 }
