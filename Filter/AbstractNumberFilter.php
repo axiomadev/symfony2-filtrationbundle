@@ -55,6 +55,16 @@ abstract class AbstractNumberFilter extends AbstractFilter
     protected $defaultMax = PHP_INT_MAX;
 
     /**
+     * @var string
+     */
+    protected $fromValuePropName = 'fromValue';
+
+    /**
+     * @var string
+     */
+    protected $toValuePropName = 'toValue';
+
+    /**
      * @param string $fromPostfix
      */
     public function setFromPostfix($fromPostfix)
@@ -106,9 +116,9 @@ abstract class AbstractNumberFilter extends AbstractFilter
     public function setFromValue($fromValue)
     {
         if ($this->getFloat() === true) {
-            $fromValue = (float)$fromValue;
+            $fromValue = (float) $fromValue;
         } else {
-            $fromValue = (int)$fromValue;
+            $fromValue = (int) $fromValue;
         }
 
         $this->fromValue = $fromValue;
@@ -136,9 +146,9 @@ abstract class AbstractNumberFilter extends AbstractFilter
     public function setToValue($toValue)
     {
         if ($this->getFloat() === true) {
-            $toValue = (float)$toValue;
+            $toValue = (float) $toValue;
         } else {
-            $toValue = (int)$toValue;
+            $toValue = (int) $toValue;
         }
 
         $this->toValue = $toValue;
@@ -175,14 +185,16 @@ abstract class AbstractNumberFilter extends AbstractFilter
      */
     public function appendFormFieldsToForm(FormInterface $form)
     {
-        $form->add('fromValue', 'text', array(
-            'label'    => 'от',
-            'required' => false,
+        $form->add($this->fromValuePropName, 'text', array(
+            'label'         => 'от',
+            'required'      => false,
+            'property_path' => 'fromValue',
         ));
 
-        $form->add('toValue', 'text', array(
-            'label'    => 'до',
-            'required' => false,
+        $form->add($this->toValuePropName, 'text', array(
+            'label'         => 'до',
+            'required'      => false,
+            'property_path' => 'toValue',
         ));
     }
 
@@ -206,6 +218,30 @@ abstract class AbstractNumberFilter extends AbstractFilter
     public function setDefaultMax($defaultMax)
     {
         $this->defaultMax = $defaultMax;
+
+        return $this;
+    }
+
+    /**
+     * @param string $fromValuePropName
+     *
+     * @return AbstractDateFilter
+     */
+    public function setFromValuePropName($fromValuePropName)
+    {
+        $this->fromValuePropName = $fromValuePropName;
+
+        return $this;
+    }
+
+    /**
+     * @param string $toValuePropName
+     *
+     * @return AbstractDateFilter
+     */
+    public function setToValuePropName($toValuePropName)
+    {
+        $this->toValuePropName = $toValuePropName;
 
         return $this;
     }

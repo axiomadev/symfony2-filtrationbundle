@@ -99,6 +99,13 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
     protected $defaultValues = null;
 
     /**
+     * WARNING: default value for this property must be overrided in each Filter!
+     *
+     * @var string
+     */
+    protected $valuePropName = 'values';
+
+    /**
      * Constructor
      */
     public function __construct($name = null, $title = null, array $formOptions = array())
@@ -482,6 +489,18 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
     public function getDefaultValues()
     {
         return $this->defaultValues;
+    }
+
+    /**
+     * @param string $valuePropName
+     *
+     * @return AbstractFilter
+     */
+    public function setValuePropName($valuePropName)
+    {
+        $this->valuePropName = $valuePropName;
+
+        return $this;
     }
 
     /**

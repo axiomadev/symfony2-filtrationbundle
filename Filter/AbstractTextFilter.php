@@ -20,6 +20,11 @@ abstract class AbstractTextFilter extends AbstractFilter
     protected $value;
 
     /**
+     * @var string
+     */
+    protected $valuePropName = 'value';
+
+    /**
      * Gets value.
      *
      * @return string

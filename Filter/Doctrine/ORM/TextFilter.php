@@ -33,9 +33,10 @@ class TextFilter extends AbstractTextFilter
      */
     public function appendFormFieldsToForm(FormInterface $form)
     {
-        $form->add('value', 'text', array(
-            'label' => $this->getTitle(),
-            'required' => false,
+        $form->add($this->valuePropName, 'text', array(
+            'label'         => $this->getTitle(),
+            'required'      => false,
+            'property_path' => 'value',
         ));
     }
 }

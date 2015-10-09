@@ -34,18 +34,20 @@ abstract class AbstractDateRangeFilter extends AbstractDateFilter
      */
     public function appendFormFieldsToForm(FormInterface $form)
     {
-        $form->add('fromValue', 'date', array(
-            'label'    => $this->formOptions['label_range_from'],
-            'widget'   => $this->formOptions['widget'],
-            'format'   => $this->formOptions['format'],
-            'required' => $this->formOptions['required']
+        $form->add($this->fromValuePropName, 'date', array(
+            'label'         => $this->formOptions['label_range_from'],
+            'widget'        => $this->formOptions['widget'],
+            'format'        => $this->formOptions['format'],
+            'required'      => $this->formOptions['required'],
+            'property_path' => 'fromValue',
         ));
 
-        $form->add('toValue', 'date', array(
-            'label'    => $this->formOptions['label_range_to'],
-            'widget'   => $this->formOptions['widget'],
-            'format'   => $this->formOptions['format'],
-            'required' => $this->formOptions['required']
+        $form->add($this->toValuePropName, 'date', array(
+            'label'         => $this->formOptions['label_range_to'],
+            'widget'        => $this->formOptions['widget'],
+            'format'        => $this->formOptions['format'],
+            'required'      => $this->formOptions['required'],
+            'property_path' => 'toValue',
         ));
 
         return $this;

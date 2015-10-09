@@ -51,10 +51,11 @@ class FilterManager extends BaseManager
      *
      * @param FilterCollection $filters
      * @param array            $options
+     * @param null|string      $name (Optional) Name of the form for FormFactory::createNamed()
      *
      * @return Form
      */
-    public function createFilterForm(FilterCollection $filters, array $options = array())
+    public function createFilterForm(FilterCollection $filters, array $options = array(), $name = null)
     {
         $filterType = new $this->filtersConfig['form_filter_type'];
         $filterCollectionType = new $this->filtersConfig['form_filter_collection_type'];
@@ -63,7 +64,7 @@ class FilterManager extends BaseManager
             'form_type' => $filterType
         ), $options);
 
-        $form = parent::createForm($filterCollectionType, $filters, $options);
+        $form = parent::createForm($filterCollectionType, $filters, $options, $name);
         $form->add('_sorting', 'hidden', array(
             'attr' => array('class' => 'sorting-hidden-field')
         ));
