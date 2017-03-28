@@ -1,7 +1,5 @@
 # Axioma Filtration Bundle
 
-[![Build Status](https://travis-ci.org/dmitrya2e/filtration-bundle.svg?branch=dev)](https://travis-ci.org/dmitrya2e/filtration-bundle)
-
 FiltrationBundle provides a convenient and easy way for creating filtration component/form on your website built with Symfony 2.
 Its purpose is to create a standard way and workflow for managing data filtration in Symfony 2 websites.
 
