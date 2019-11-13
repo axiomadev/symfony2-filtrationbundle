@@ -39,7 +39,7 @@ class BooleanFilter extends AbstractBooleanFilter
             'label' => $this->getTitle(),
             'expanded' => true,
             'required' => false,
-            'empty_value' => false,
+            'empty_data' => false,
             'choices' => array(
                 1 => 'Да',
                 0 => 'Нет',

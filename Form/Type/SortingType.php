@@ -5,6 +5,7 @@ namespace Axioma\FiltrationBundle\Form\Type;
 use Axioma\FiltrationBundle\Sorting\SortingItemCollection;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\OptionsResolver\OptionsResolverInterface;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\Form\FormEvent;
@@ -40,7 +41,7 @@ class SortingType extends AbstractType
                 'choices'      => $choices,
                 'by_reference' => false,
                 'required'     => false,
-                'empty_value'  => false,
+                'empty_data'  => false,
             ));
         });
     }
@@ -48,7 +49,7 @@ class SortingType extends AbstractType
     /**
      * {@inheritDoc}
      */
-    public function getName()
+    public function getBlockPrefix()
     {
         return 'axioma_sort';
     }
@@ -56,7 +57,7 @@ class SortingType extends AbstractType
     /**
      * {@inheritDoc}
      */
-    public function setDefaultOptions(OptionsResolverInterface $resolver)
+    public function configureOptions(OptionsResolver $resolver)
     {
         $resolver->setDefaults(array(
             'data_class'      => 'Axioma\FiltrationBundle\Sorting\SortingItemCollection',

@@ -57,8 +57,8 @@ class FilterManager extends BaseManager
      */
     public function createFilterForm(FilterCollection $filters, array $options = array(), $name = null)
     {
-        $filterType = new $this->filtersConfig['form_filter_type'];
-        $filterCollectionType = new $this->filtersConfig['form_filter_collection_type'];
+        $filterType = $this->filtersConfig['form_filter_type'];
+        $filterCollectionType = $this->filtersConfig['form_filter_collection_type'];
 
         $options = array_replace_recursive(array(
             'form_type' => $filterType

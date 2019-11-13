@@ -4,6 +4,7 @@ namespace Axioma\FiltrationBundle\Form\Type;
 
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\OptionsResolver\OptionsResolverInterface;
 
 /**
@@ -18,7 +19,7 @@ class FilterCollectionType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
         $builder->add($options['filter_collection_widget_name'], 'collection', array(
-            'type'          => $options['form_type'],
+            'entry_type'          => $options['form_type'],
             'label'         => $options['form_label'],
             'property_path' => 'filters',
         ));
@@ -27,14 +28,13 @@ class FilterCollectionType extends AbstractType
     /**
      * {@inheritDoc}
      */
-    public function setDefaultOptions(OptionsResolverInterface $resolver)
+    public function configureOptions(OptionsResolver $resolver)
     {
-        $resolver->setOptional(array('form_label', 'form_type', 'filter_collection_widget_name'));
-        $resolver->setAllowedTypes(array(
-            'form_label'                    => 'scalar',
-            'form_type'                     => '\Symfony\Component\Form\AbstractType',
-            'filter_collection_widget_name' => 'scalar',
-        ));
+        $resolver->setDefined(array('form_label', 'form_type', 'filter_collection_widget_name'));
+
+        $resolver->setAllowedTypes('form_label', ['scalar']);
+        $resolver->setAllowedTypes('form_type', ['string']);
+        $resolver->setAllowedTypes('filter_collection_widget_name', ['scalar']);
 
         $resolver->setDefaults(array(
             'data_class'                    => 'Axioma\FiltrationBundle\Filter\FilterCollection',
@@ -54,7 +54,7 @@ class FilterCollectionType extends AbstractType
     /**
      * {@inheritDoc}
      */
-    public function getName()
+    public function getBlockPrefix()
     {
         return 'axioma_flr_col';
     }
