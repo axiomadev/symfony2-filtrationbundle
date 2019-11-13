@@ -1,34 +1,34 @@
 parameters:
     # FilterTypeChain class.
-    axioma.filtration.manager.filter_type_chain.class: Axioma\FiltrationBundle\Manager\FilterTypeChain
+    axioma.filtration.manager.filter_type_chain.class: 'Axioma\FiltrationBundle\Manager\FilterTypeChain'
 
     # Classes for filtration functionality: forms, collection, manager, extension, ....
-    axioma.filtration.filters_config.form_filter_type: Axioma\FiltrationBundle\Form\Type\FilterType
-    axioma.filtration.filters_config.form_filter_collection_type: Axioma\FiltrationBundle\Form\Type\FilterCollectionType
-    axioma.filtration.filters_config.filter_collection: Axioma\FiltrationBundle\Filter\FilterCollection
-    axioma.filtration.filters_config.manager: Axioma\FiltrationBundle\Manager\FilterManager
-    axioma.filtration.filters_config.filtration_extension: Axioma\FiltrationBundle\Twig\FiltrationExtension
+    axioma.filtration.filters_config.form_filter_type: 'Axioma\FiltrationBundle\Form\Type\FilterType'
+    axioma.filtration.filters_config.form_filter_collection_type: 'Axioma\FiltrationBundle\Form\Type\FilterCollectionType'
+    axioma.filtration.filters_config.filter_collection: 'Axioma\FiltrationBundle\Filter\FilterCollection'
+    axioma.filtration.filters_config.manager: 'Axioma\FiltrationBundle\Manager\FilterManager'
+    axioma.filtration.filters_config.filtration_extension: 'Axioma\FiltrationBundle\Twig\FiltrationExtension'
 
     # This one is passed to the FilterManager. It is converted to the clipped array for convenience.
     axioma.filtration.filters_config:
-        form_filter_type: %axioma.filtration.filters_config.form_filter_type%
-        form_filter_collection_type: %axioma.filtration.filters_config.form_filter_collection_type%
-        filter_collection: %axioma.filtration.filters_config.filter_collection%
+        form_filter_type: '%axioma.filtration.filters_config.form_filter_type%'
+        form_filter_collection_type: '%axioma.filtration.filters_config.form_filter_collection_type%'
+        filter_collection: '%axioma.filtration.filters_config.filter_collection%'
 
 services:
     axioma.filtration.manager.filter_type_chain:
-        class: %axioma.filtration.manager.filter_type_chain.class%
+        class: '%axioma.filtration.manager.filter_type_chain.class%'
 
     axioma.filtration.manager.filter_manager:
-        class: %axioma.filtration.filters_config.manager%
-        arguments: [ @form.factory, @axioma.filtration.manager.filter_type_chain, %axioma.filtration.filters_config% ]
+        class: '%axioma.filtration.filters_config.manager%'
+        arguments: [ '@form.factory', '@axioma.filtration.manager.filter_type_chain', '%axioma.filtration.filters_config%' ]
 
     axioma.filtration.manager.sorting_manager:
-        class: Axioma\FiltrationBundle\Manager\SortingManager
-        arguments: [ 'doctrine_orm', @service_container ]
+        class: 'Axioma\FiltrationBundle\Manager\SortingManager'
+        arguments: [ 'doctrine_orm', '@service_container' ]
 
     axioma.filtration.twig.filtration_extension:
-        class: %axioma.filtration.filters_config.filtration_extension%
+        class: '%axioma.filtration.filters_config.filtration_extension%'
         tags:
-            - { name: twig.extension }
-        arguments: [ @axioma.filtration.manager.filter_manager ]
+            - { name: 'twig.extension' }
+        arguments: [ '@axioma.filtration.manager.filter_manager' ]
