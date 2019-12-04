@@ -9,49 +9,49 @@ parameters:
 
 services:
     axioma.filtration.filter.doctrine.mongo_db.boolean:
-        class: %axioma.filtration.filter.doctrine.mongo_db.boolean_class%
+        class: '%axioma.filtration.filter.doctrine.mongo_db.boolean_class%'
         calls:
             - [ setType, ['mongodb'] ]
         tags:
             - { name:  axioma.filtration.manager.filter, alias: mongo_boolean_filter }
 
     axioma.filtration.filter.doctrine.mongo_db.date:
-        class: %axioma.filtration.filter.doctrine.mongo_db.date_class%
+        class: '%axioma.filtration.filter.doctrine.mongo_db.date_class%'
         calls:
             - [ setType, ['mongodb'] ]
         tags:
             - { name:  axioma.filtration.manager.filter, alias: mongo_date_filter }
 
     axioma.filtration.filter.doctrine.mongo_db.daterange:
-        class: %axioma.filtration.filter.doctrine.mongo_db.daterange_class%
+        class: '%axioma.filtration.filter.doctrine.mongo_db.daterange_class%'
         calls:
             - [ setType, ['mongodb'] ]
         tags:
             - { name:  axioma.filtration.manager.filter, alias: mongo_daterange_filter }
 
     axioma.filtration.filter.doctrine.mongo_db.multiplechoice:
-        class: %axioma.filtration.filter.doctrine.mongo_db.multiplechoice_class%
+        class: '%axioma.filtration.filter.doctrine.mongo_db.multiplechoice_class%'
         calls:
             - [ setType, ['mongodb'] ]
         tags:
             - { name:  axioma.filtration.manager.filter, alias: mongo_multiplechoice_filter }
 
     axioma.filtration.filter.doctrine.mongo_db.number:
-        class: %axioma.filtration.filter.doctrine.mongo_db.number_class%
+        class: '%axioma.filtration.filter.doctrine.mongo_db.number_class%'
         calls:
             - [ setType, ['mongodb'] ]
         tags:
             - { name:  axioma.filtration.manager.filter, alias: mongo_number_filter }
 
     axioma.filtration.filter.doctrine.mongo_db.numberrange:
-        class: %axioma.filtration.filter.doctrine.mongo_db.numberrange_class%
+        class: '%axioma.filtration.filter.doctrine.mongo_db.numberrange_class%'
         calls:
             - [ setType, ['mongodb'] ]
         tags:
             - { name:  axioma.filtration.manager.filter, alias: mongo_numberrange_filter }
 
     axioma.filtration.filter.doctrine.mongo_db.text:
-        class: %axioma.filtration.filter.doctrine.mongo_db.text_class%
+        class: '%axioma.filtration.filter.doctrine.mongo_db.text_class%'
         calls:
             - [ setType, ['mongodb'] ]
         tags:
