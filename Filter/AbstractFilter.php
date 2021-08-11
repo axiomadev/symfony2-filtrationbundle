@@ -504,6 +504,69 @@ abstract class AbstractFilter implements ItemInterface, LinkedItemsInterface
     }
 
     /**
+     * @param array $choices
+     *
+     * @return AbstractFilter
+     */
+    public function setChoices(array $choices) { return $this; }
+
+    /**
+     * @param $propName
+     *
+     * @return AbstractFilter
+     */
+    public function setFromValuePropName($propName) { return $this; }
+
+    /**
+     * @param $class
+     *
+     * @return AbstractFilter
+     */
+    public function setClass($class) { return $this; }
+
+    /**
+     * @return bool
+     */
+    public function getExclude() { return false; }
+
+    /**
+     * @return array
+     */
+    public function getValues() { return array(); }
+
+    /**
+     * @param array $values
+     *
+     * @return AbstractFilter
+     */
+    public function setValues(array $values) { return $this; }
+
+    /**
+     * @param string $toValuePropName
+     *
+     * @return AbstractFilter
+     */
+    public function setToValuePropName($toValuePropName) { return $this; }
+
+    /**
+     * Sets QueryBuilderCallable.
+     *
+     * @param callable|null $queryBuilderCallable
+     *
+     * @return AbstractFilter
+     */
+    public function setQueryBuilderCallable($queryBuilderCallable) { return $this; }
+
+    /**
+     * Sets Float.
+     *
+     * @param boolean $float
+     *
+     * @return static
+     */
+    public function setFloat($float) { return $this; }
+
+    /**
      * Sets "is filter linked" value.
      *
      * @param boolean $isFilterLinked
