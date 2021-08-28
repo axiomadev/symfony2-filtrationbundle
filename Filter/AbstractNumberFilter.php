@@ -225,7 +225,7 @@ abstract class AbstractNumberFilter extends AbstractFilter
     /**
      * @param string $fromValuePropName
      *
-     * @return AbstractDateFilter
+     * @return static
      */
     public function setFromValuePropName($fromValuePropName)
     {
@@ -237,7 +237,7 @@ abstract class AbstractNumberFilter extends AbstractFilter
     /**
      * @param string $toValuePropName
      *
-     * @return AbstractDateFilter
+     * @return static
      */
     public function setToValuePropName($toValuePropName)
     {
