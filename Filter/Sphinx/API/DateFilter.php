@@ -3,7 +3,7 @@
 namespace Axioma\FiltrationBundle\Filter\Sphinx\API;
 
 use Axioma\FiltrationBundle\Filter\AbstractDateFilter;
-use \SphinxClient as SphinxClient;
+use Axioma\FiltrationBundle\Filter\Sphinx\SphinxFilteringInterface;
 
 /**
  * Class DateFilter
@@ -16,7 +16,7 @@ class DateFilter extends AbstractDateFilter
      */
     public function applyFilter($sphinxClient)
     {
-        if (!($sphinxClient instanceof SphinxClient)) {
+        if (!($sphinxClient instanceof SphinxFilteringInterface)) {
             throw new \Exception();
         }
 
@@ -32,7 +32,7 @@ class DateFilter extends AbstractDateFilter
     /**
      * Applies ranged date filter.
      *
-     * @param \SphinxClient $sphinxClient
+     * @param SphinxFilteringInterface $sphinxClient
      *
      * @return $this
      */
@@ -47,26 +47,26 @@ class DateFilter extends AbstractDateFilter
         }
 
         if ($this->getFromValue() && !$this->getToValue()) {
-            $sphinxClient->SetFilterRange(
+            $sphinxClient->setFilterRange(
                 $this->getFieldName(),
-                $this->getFromValue()->format('U'),
-                \DateTime::createFromFormat('Y-m-d', '2020-01-01')->format('U')
+                (int)$this->getFromValue()->format('U'),
+                (int)\DateTime::createFromFormat('Y-m-d', '2020-01-01')->format('U')
             );
         } elseif ($this->getFromValue() && $this->getToValue() && (
                 $this->getToValue() > $this->getFromValue()
                 || $this->getToValue() == $this->getFromValue()
             )
         ) {
-            $sphinxClient->SetFilterRange(
+            $sphinxClient->setFilterRange(
                 $this->getFieldName(),
-                $this->getFromValue()->format('U'),
-                $this->getToValue()->format('U')
+                (int)$this->getFromValue()->format('U'),
+                (int)$this->getToValue()->format('U')
             );
         } elseif (!$this->getFromValue() && $this->getToValue()) {
-            $sphinxClient->SetFilterRange(
+            $sphinxClient->setFilterRange(
                 $this->getFieldName(),
                 1,
-                $this->getToValue()->format('U')
+                (int)$this->getToValue()->format('U')
             );
         }
 
@@ -76,7 +76,7 @@ class DateFilter extends AbstractDateFilter
     /**
      * Applies exact date filter.
      *
-     * @param \SphinxClient $sphinxClient
+     * @param SphinxFilteringInterface $sphinxClient
      *
      * @return $this
      */
@@ -84,7 +84,7 @@ class DateFilter extends AbstractDateFilter
     {
         if ($this->getToValue()) {
             $timestamp = array($this->getToValue()->getTimestamp());
-            $sphinxClient->SetFilter($this->getFieldName(), $timestamp, $this->getExclude());
+            $sphinxClient->setFilter($this->getFieldName(), $timestamp, $this->getExclude());
         }
 
         return $this;

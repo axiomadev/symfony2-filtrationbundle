@@ -3,7 +3,7 @@
 namespace Axioma\FiltrationBundle\Filter\Sphinx\API;
 
 use Axioma\FiltrationBundle\Filter\AbstractTextFilter;
-use \SphinxClient as SphinxClient;
+use Axioma\FiltrationBundle\Filter\Sphinx\SphinxFilteringInterface;
 use Symfony\Component\Form\FormInterface;
 
 /**
@@ -17,12 +17,15 @@ class TextFilter extends AbstractTextFilter
      */
     public function applyFilter($sphinxClient)
     {
-        if (!($sphinxClient instanceof SphinxClient)) {
+        if (!($sphinxClient instanceof SphinxFilteringInterface)) {
             throw new \Exception();
         }
 
+        /** @var string $text */
+        $text = preg_replace('/[^a-zа-я1-9\s]/iu', '', (string)$this->getValue());
+
         if (!empty($text)) {
-            $sphinxClient->AddQuery($text);
+            $sphinxClient->addQuery($text);
         }
 
         return $this;

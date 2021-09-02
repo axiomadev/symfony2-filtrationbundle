@@ -3,7 +3,7 @@
 namespace Axioma\FiltrationBundle\Filter\Sphinx\API;
 
 use Axioma\FiltrationBundle\Filter\AbstractNumberRangeFilter;
-use \SphinxClient as SphinxClient;
+use Axioma\FiltrationBundle\Filter\Sphinx\SphinxFilteringInterface;
 
 /**
  * Class NumberRangeFilter
@@ -16,14 +16,14 @@ class NumberRangeFilter extends AbstractNumberRangeFilter
      */
     public function applyFilter($sphinxClient)
     {
-        if (!($sphinxClient instanceof SphinxClient)) {
+        if (!($sphinxClient instanceof SphinxFilteringInterface)) {
             throw new \Exception();
         }
 
         if ($this->getFromValue() && !$this->getToValue()) {
-            $sphinxClient->SetFilterRange(
+            $sphinxClient->setFilterRange(
                 $this->getFieldName() . $this->getFromPostfix(),
-                $this->getFromValue(),
+                (int)$this->getFromValue(),
                 PHP_INT_MAX
             );
         } elseif ($this->getFromValue() && $this->getToValue() && (
@@ -31,21 +31,21 @@ class NumberRangeFilter extends AbstractNumberRangeFilter
                 || $this->getToValue() == $this->getFromValue()
             )
         ) {
-            $sphinxClient->SetFilterRange(
+            $sphinxClient->setFilterRange(
                 $this->getFieldName() . $this->getFromPostfix(),
-                $this->getFromValue(),
-                $this->getToValue()
+                (int)$this->getFromValue(),
+                (int)$this->getToValue()
             );
-            $sphinxClient->SetFilterRange(
+            $sphinxClient->setFilterRange(
                 $this->getFieldName() . $this->getToPostfix(),
-                $this->getFromValue(),
-                $this->getToValue()
+                (int)$this->getFromValue(),
+                (int)$this->getToValue()
             );
         } elseif (!$this->getFromValue() && $this->getToValue()) {
-            $sphinxClient->SetFilterRange(
+            $sphinxClient->setFilterRange(
                 $this->getFieldName() . $this->getToPostfix(),
                 1,
-                $this->getToValue()
+                (int)$this->getToValue()
             );
         }
 
