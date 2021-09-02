@@ -3,8 +3,8 @@
 namespace Axioma\FiltrationBundle\Filter\Sphinx\API;
 
 use Axioma\FiltrationBundle\Filter\AbstractEntityFilter;
+use Axioma\FiltrationBundle\Filter\Sphinx\SphinxFilteringInterface;
 use Doctrine\Common\Collections\Collection;
-use \SphinxClient as SphinxClient;
 
 /**
  * Class EntityFilter
@@ -24,7 +24,7 @@ class EntityFilter extends AbstractEntityFilter
      */
     public function applyFilter($sphinxClient)
     {
-        if (!($sphinxClient instanceof SphinxClient)) {
+        if (!($sphinxClient instanceof SphinxFilteringInterface)) {
             throw new \Exception();
         }
 

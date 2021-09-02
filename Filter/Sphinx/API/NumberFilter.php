@@ -3,7 +3,7 @@
 namespace Axioma\FiltrationBundle\Filter\Sphinx\API;
 
 use Axioma\FiltrationBundle\Filter\AbstractNumberFilter;
-use \SphinxClient as SphinxClient;
+use Axioma\FiltrationBundle\Filter\Sphinx\SphinxFilteringInterface;
 
 /**
  * Class NumberFilter
@@ -16,7 +16,7 @@ class NumberFilter extends AbstractNumberFilter
      */
     public function applyFilter($sphinxClient)
     {
-        if (!($sphinxClient instanceof SphinxClient)) {
+        if (!($sphinxClient instanceof SphinxFilteringInterface)) {
             throw new \Exception();
         }
 
@@ -37,7 +37,7 @@ class NumberFilter extends AbstractNumberFilter
         }
 
         if ($hasMin && $hasMax && ($max >= $min)) {
-            $sphinxClient->$methodName($this->getFieldName(), $min, $max);
+            $this->setFilterRange($sphinxClient, $methodName, $min, $max);
         } elseif (!$hasMin && $hasMax) {
             $defaultMin = $this->defaultMin;
 
@@ -47,7 +47,7 @@ class NumberFilter extends AbstractNumberFilter
                 $defaultMin = (int) $defaultMin;
             }
 
-            $sphinxClient->$methodName($this->getFieldName(), $defaultMin, $max);
+            $this->setFilterRange($sphinxClient, $methodName, $defaultMin, $max);
         } elseif ($hasMin && !$hasMax) {
             $defaultMax = $this->defaultMax;
 
@@ -57,7 +57,7 @@ class NumberFilter extends AbstractNumberFilter
                 $defaultMax = (int) $defaultMax;
             }
 
-            $sphinxClient->$methodName($this->getFieldName(), $min, $defaultMax);
+            $this->setFilterRange($sphinxClient, $methodName, $min, $defaultMax);
         }
 
         return $this;
@@ -70,5 +70,24 @@ class NumberFilter extends AbstractNumberFilter
     {
         $this->setFromValue($item->getFromValue());
         $this->setToValue($item->getToValue());
+    }
+
+    /**
+     * @param SphinxFilteringInterface $client
+     * @param string $method
+     * @param float|int|null $min
+     * @param float|int|null $max
+     */
+    private function setFilterRange($client, $method, $min, $max)
+    {
+        if (null === $min || null === $max) {
+            return;
+        }
+
+        if ('SetFilterFloatRange' === $method) {
+            $client->setFilterFloatRange($this->getFieldName(), $min, $max);
+        } elseif ('SetFilterRange' === $method) {
+            $client->setFilterRange($this->getFieldName(), $min, $max);
+        }
     }
 }
