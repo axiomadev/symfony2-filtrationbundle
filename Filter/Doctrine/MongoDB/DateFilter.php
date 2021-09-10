@@ -4,6 +4,7 @@ namespace Axioma\FiltrationBundle\Filter\Doctrine\MongoDB;
 
 use Axioma\FiltrationBundle\Filter\AbstractDateFilter;
 use Doctrine\MongoDB\Query\Builder;
+use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\FormInterface;
 
 /**
@@ -59,7 +60,7 @@ class DateFilter extends AbstractDateFilter
      */
     public function appendFormFieldsToForm(FormInterface $form)
     {
-        $form->add($this->fromValuePropName, 'date', array(
+        $form->add($this->fromValuePropName, DateType::class, array(
             'label'         => 'от',
             'widget'        => 'single_text',
             'format'        => 'dd/MM/yyyy',
@@ -69,7 +70,7 @@ class DateFilter extends AbstractDateFilter
             ),
             'property_path' => 'fromValue',
         ));
-        $form->add($this->toValuePropName, 'date', array(
+        $form->add($this->toValuePropName, DateType::class, array(
             'label'         => 'до',
             'widget'        => 'single_text',
             'format'        => 'dd/MM/yyyy',

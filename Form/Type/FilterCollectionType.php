@@ -3,6 +3,7 @@
 namespace Axioma\FiltrationBundle\Form\Type;
 
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\OptionsResolver\OptionsResolverInterface;
@@ -18,7 +19,7 @@ class FilterCollectionType extends AbstractType
      */
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
-        $builder->add($options['filter_collection_widget_name'], 'collection', array(
+        $builder->add($options['filter_collection_widget_name'], CollectionType::class, array(
             'entry_type'          => $options['form_type'],
             'label'         => $options['form_label'],
             'property_path' => 'filters',

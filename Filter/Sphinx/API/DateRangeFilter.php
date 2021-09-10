@@ -3,7 +3,7 @@
 namespace Axioma\FiltrationBundle\Filter\Sphinx\API;
 
 use Axioma\FiltrationBundle\Filter\AbstractDateRangeFilter;
-use \SphinxClient as SphinxClient;
+use Axioma\FiltrationBundle\Filter\Sphinx\SphinxFilteringInterface;
 
 /**
  * Class DateRangeFilter
@@ -16,7 +16,7 @@ class DateRangeFilter extends AbstractDateRangeFilter
      */
     public function applyFilter($sphinxClient)
     {
-        if (!($sphinxClient instanceof SphinxClient)) {
+        if (!($sphinxClient instanceof SphinxFilteringInterface)) {
             throw new \Exception();
         }
 
@@ -29,44 +29,44 @@ class DateRangeFilter extends AbstractDateRangeFilter
         }
 
         if ($this->getFromValue() && !$this->getToValue()) {
-            $sphinxClient->SetFilterRange(
+            $sphinxClient->setFilterRange(
                 $this->getFieldName() . $this->getFromPostfix(),
-                $this->getFromValue()->format('U'),
-                \DateTime::createFromFormat('Y-m-d', '2020-01-01')->format('U')
+                (int)$this->getFromValue()->format('U'),
+                (int)\DateTime::createFromFormat('Y-m-d', '2020-01-01')->format('U')
             );
 
-            $sphinxClient->SetFilterRange(
+            $sphinxClient->setFilterRange(
                 $this->getFieldName() . $this->getToPostfix(),
-                $this->getFromValue()->format('U'),
-                \DateTime::createFromFormat('Y-m-d', '2020-01-01')->format('U')
+                (int)$this->getFromValue()->format('U'),
+                (int)\DateTime::createFromFormat('Y-m-d', '2020-01-01')->format('U')
             );
         } elseif ($this->getFromValue() && $this->getToValue() && (
                 $this->getToValue() > $this->getFromValue()
                 || $this->getToValue() == $this->getFromValue()
             )
         ) {
-            $sphinxClient->SetFilterRange(
+            $sphinxClient->setFilterRange(
                 $this->getFieldName() . $this->getFromPostfix(),
-                $this->getFromValue()->format('U'),
-                $this->getToValue()->format('U')
+                (int)$this->getFromValue()->format('U'),
+                (int)$this->getToValue()->format('U')
             );
 
-            $sphinxClient->SetFilterRange(
+            $sphinxClient->setFilterRange(
                 $this->getFieldName() . $this->getToPostfix(),
-                $this->getFromValue()->format('U'),
-                $this->getToValue()->format('U')
+                (int)$this->getFromValue()->format('U'),
+                (int)$this->getToValue()->format('U')
             );
         } elseif (!$this->getFromValue() && $this->getToValue()) {
-            $sphinxClient->SetFilterRange(
+            $sphinxClient->setFilterRange(
                 $this->getFieldName() . $this->getFromPostfix(),
                 1,
-                $this->getToValue()->format('U')
+                (int)$this->getToValue()->format('U')
             );
 
-            $sphinxClient->SetFilterRange(
+            $sphinxClient->setFilterRange(
                 $this->getFieldName() . $this->getToPostfix(),
                 1,
-                $this->getToValue()->format('U')
+                (int)$this->getToValue()->format('U')
             );
         }
 

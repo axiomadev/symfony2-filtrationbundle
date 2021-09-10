@@ -2,6 +2,7 @@
 
 namespace Axioma\FiltrationBundle\Filter;
 
+use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\FormInterface;
 
 /**
@@ -124,7 +125,7 @@ abstract class AbstractDateFilter extends AbstractFilter
      */
     protected function appendRangedDateFormFields(FormInterface $form)
     {
-        $form->add($this->fromValuePropName, 'date', array(
+        $form->add($this->fromValuePropName, DateType::class, array(
             'label'         => $this->formOptions['label_range_from'],
             'widget'        => $this->formOptions['widget'],
             'format'        => $this->formOptions['format'],
@@ -133,7 +134,7 @@ abstract class AbstractDateFilter extends AbstractFilter
             'property_path' => 'fromValue',
         ));
 
-        $form->add($this->toValuePropName, 'date', array(
+        $form->add($this->toValuePropName, DateType::class, array(
             'label'         => $this->formOptions['label_range_to'],
             'widget'        => $this->formOptions['widget'],
             'format'        => $this->formOptions['format'],
@@ -154,7 +155,7 @@ abstract class AbstractDateFilter extends AbstractFilter
      */
     protected function appendExactDateFormFields(FormInterface $form)
     {
-        $form->add($this->toValuePropName, 'date', array(
+        $form->add($this->toValuePropName, DateType::class, array(
             'label'         => $this->formOptions['label_exact'],
             'widget'        => $this->formOptions['widget'],
             'format'        => $this->formOptions['format'],

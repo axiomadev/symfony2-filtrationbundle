@@ -4,6 +4,7 @@ namespace Axioma\FiltrationBundle\Filter\Doctrine\MongoDB;
 
 use Axioma\FiltrationBundle\Filter\AbstractNumberFilter;
 use Doctrine\MongoDB\Query\Builder;
+use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\FormInterface;
 
 /**
@@ -45,7 +46,7 @@ class NumberFilter extends AbstractNumberFilter
      */
     public function appendFormFieldsToForm(FormInterface $form)
     {
-        $form->add($this->fromValuePropName, 'integer', array(
+        $form->add($this->fromValuePropName, IntegerType::class, array(
             'label'         => 'от',
             'required'      => false,
             'attr'          => array(
@@ -53,7 +54,7 @@ class NumberFilter extends AbstractNumberFilter
             ),
             'property_path' => 'fromValue',
         ));
-        $form->add($this->toValuePropName, 'integer', array(
+        $form->add($this->toValuePropName, IntegerType::class, array(
             'label'         => 'до',
             'required'      => false,
             'attr'          => array(

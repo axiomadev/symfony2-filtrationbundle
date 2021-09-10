@@ -2,6 +2,7 @@
 
 namespace Axioma\FiltrationBundle\Filter;
 
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\FormInterface;
 
 /**
@@ -38,7 +39,7 @@ abstract class AbstractEntityFilter extends AbstractFilter
      */
     public function appendFormFieldsToForm(FormInterface $form)
     {
-        $form->add($this->valuePropName, 'entity', array_merge(array(
+        $form->add($this->valuePropName, EntityType::class, array_merge(array(
             'class'         => $this->class,
             'query_builder' => $this->queryBuilderCallable,
             'label'         => $this->getTitle(),
