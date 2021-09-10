@@ -4,6 +4,7 @@ namespace Axioma\FiltrationBundle\Filter\Doctrine\MongoDB;
 
 use Axioma\FiltrationBundle\Filter\AbstractMultipleChoiceFilter;
 use Doctrine\MongoDB\Query\Builder;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\FormInterface;
 
 /**
@@ -33,7 +34,7 @@ class MultipleChoiceFilter extends AbstractMultipleChoiceFilter
      */
     public function appendFormFieldsToForm(FormInterface $form)
     {
-        $form->add($this->valuePropName, 'choice', array_merge(array(
+        $form->add($this->valuePropName, ChoiceType::class, array_merge(array(
             'choices'       => $this->getChoices(),
             'expanded'      => true,
             'multiple'      => true,

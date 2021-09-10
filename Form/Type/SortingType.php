@@ -4,6 +4,7 @@ namespace Axioma\FiltrationBundle\Form\Type;
 
 use Axioma\FiltrationBundle\Sorting\SortingItemCollection;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\OptionsResolver\OptionsResolverInterface;
@@ -36,7 +37,7 @@ class SortingType extends AbstractType
                 $choices[$item->getName()] = $item->getTitle();
             }
 
-            $form->add('selectedItemName', 'choice', array(
+            $form->add('selectedItemName', ChoiceType::class, array(
                 'label'        => 'Сортировать по:',
                 'choices'      => $choices,
                 'by_reference' => false,
