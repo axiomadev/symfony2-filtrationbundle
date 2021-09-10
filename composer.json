@@ -19,27 +19,14 @@
         }
     ],
     "require": {
-        "php": ">=5.3.3",
-        "symfony/symfony": "^2.3 || ^3.0",
-        "doctrine/orm": "^2.2,>=2.2.3",
-        "doctrine/doctrine-bundle": "^1.2",
-        "twig/extensions": "^1.0",
-        "symfony/assetic-bundle": "^2.3 || ^3.0"
-    },
-    "suggest": {
-        "doctrine/mongodb-odm": "1.0.*@dev",
-        "doctrine/mongodb-odm-bundle": "3.0.*@dev"
+        "php": "^7.3",
+        "doctrine/orm": "^2.9",
+        "doctrine/doctrine-bundle": "^2.4"
     },
     "autoload": {
-        "psr-0": {
-            "Axioma\\FiltrationBundle": ""
+        "psr-4": {
+            "Axioma\\FiltrationBundle\\": ""
         }
     },
-    "extra": {
-        "branch-alias": {
-            "dev-master": "1.0.x-dev"
-        }
-    },
-    "target-dir": "Axioma/FiltrationBundle",
-    "minimum-stability": "dev"
+    "minimum-stability": "stable"
 }
