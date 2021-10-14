@@ -10,56 +10,56 @@ parameters:
 
 services:
     axioma.filtration.filter.sphinx.api.boolean:
-        class: %axioma.filtration.filter.sphinx.api.boolean_class%
+        class: '%axioma.filtration.filter.sphinx.api.boolean_class%'
         calls:
           - [ setType, ['sphinx'] ]
         tags:
             - { name:  axioma.filtration.manager.filter, alias: sphinx_boolean_filter }
 
     axioma.filtration.filter.sphinx.api.date:
-        class: %axioma.filtration.filter.sphinx.api.date_class%
+        class: '%axioma.filtration.filter.sphinx.api.date_class%'
         calls:
           - [ setType, ['sphinx'] ]
         tags:
             - { name:  axioma.filtration.manager.filter, alias: sphinx_date_filter }
 
     axioma.filtration.filter.sphinx.api.daterange:
-        class: %axioma.filtration.filter.sphinx.api.daterange_class%
+        class: '%axioma.filtration.filter.sphinx.api.daterange_class%'
         calls:
           - [ setType, ['sphinx'] ]
         tags:
             - { name:  axioma.filtration.manager.filter, alias: sphinx_daterange_filter }
 
     axioma.filtration.filter.sphinx.api.multiplechoice:
-        class: %axioma.filtration.filter.sphinx.api.multiplechoice_class%
+        class: '%axioma.filtration.filter.sphinx.api.multiplechoice_class%'
         calls:
           - [ setType, ['sphinx'] ]
         tags:
             - { name:  axioma.filtration.manager.filter, alias: sphinx_multiplechoice_filter }
 
     axioma.filtration.filter.sphinx.api.number:
-        class: %axioma.filtration.filter.sphinx.api.number_class%
+        class: '%axioma.filtration.filter.sphinx.api.number_class%'
         calls:
           - [ setType, ['sphinx'] ]
         tags:
             - { name:  axioma.filtration.manager.filter, alias: sphinx_number_filter }
 
     axioma.filtration.filter.sphinx.api.numberrange:
-        class: %axioma.filtration.filter.sphinx.api.numberrange_class%
+        class: '%axioma.filtration.filter.sphinx.api.numberrange_class%'
         calls:
           - [ setType, ['sphinx'] ]
         tags:
             - { name:  axioma.filtration.manager.filter, alias: sphinx_numberrange_filter }
 
     axioma.filtration.filter.sphinx.api.text:
-        class: %axioma.filtration.filter.sphinx.api.text_class%
+        class: '%axioma.filtration.filter.sphinx.api.text_class%'
         calls:
           - [ setType, ['sphinx'] ]
         tags:
             - { name:  axioma.filtration.manager.filter, alias: sphinx_text_filter }
 
     axioma.filtration.filter.sphinx.api.entity:
-        class: %axioma.filtration.filter.sphinx.api.entity_class%
+        class: '%axioma.filtration.filter.sphinx.api.entity_class%'
         calls:
           - [ setType, ['sphinx'] ]
         tags:

@@ -5,8 +5,10 @@ namespace Axioma\FiltrationBundle\Form\Type;
 use Axioma\FiltrationBundle\CallableFunction\Validator\AppendFormFieldsFunctionValidator;
 use Axioma\FiltrationBundle\Filter\AbstractFilter;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\OptionsResolver\OptionsResolverInterface;
 use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
@@ -28,7 +30,7 @@ class FilterType extends AbstractType
             $form = $event->getForm();
 
             if ($filter instanceof AbstractFilter && $filter->getHasForm()) {
-                $form->add('title', 'hidden', array(
+                $form->add('title', HiddenType::class, array(
                     'disabled' => true,
                     'label'    => $filter->getTitle(),
                 ));
@@ -41,17 +43,17 @@ class FilterType extends AbstractType
     /**
      * {@inheritDoc}
      */
-    public function setDefaultOptions(OptionsResolverInterface $resolver)
+    public function configureOptions(OptionsResolver $resolver)
     {
         $resolver->setDefaults(array(
-            'data_class' => 'Axioma\FiltrationBundle\Filter\AbstractFilter'
+            'data_class' => AbstractFilter::class
         ));
     }
 
     /**
      * {@inheritDoc}
      */
-    public function getName()
+    public function getBlockPrefix()
     {
         return 'axioma_flr';
     }

@@ -4,6 +4,7 @@ namespace Axioma\FiltrationBundle\Filter\Doctrine\MongoDB;
 
 use Axioma\FiltrationBundle\Filter\AbstractBooleanFilter;
 use Doctrine\MongoDB\Query\Builder;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\FormInterface;
 
 /**
@@ -35,11 +36,11 @@ class BooleanFilter extends AbstractBooleanFilter
      */
     public function appendFormFieldsToForm(FormInterface $form)
     {
-        $form->add('value', 'choice', array(
+        $form->add('value', ChoiceType::class, array(
             'label' => $this->getTitle(),
             'expanded' => true,
             'required' => false,
-            'empty_value' => false,
+            'empty_data' => false,
             'choices' => array(
                 1 => 'Да',
                 0 => 'Нет',

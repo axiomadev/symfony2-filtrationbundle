@@ -4,6 +4,7 @@ namespace Axioma\FiltrationBundle\Manager;
 
 use Axioma\FiltrationBundle\Filter\AbstractFilter;
 use Axioma\FiltrationBundle\Filter\FilterCollection;
+use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Form;
 use Symfony\Component\Form\FormFactory;
 use Symfony\Component\OptionsResolver\Exception\MissingOptionsException;
@@ -57,15 +58,15 @@ class FilterManager extends BaseManager
      */
     public function createFilterForm(FilterCollection $filters, array $options = array(), $name = null)
     {
-        $filterType = new $this->filtersConfig['form_filter_type'];
-        $filterCollectionType = new $this->filtersConfig['form_filter_collection_type'];
+        $filterType = $this->filtersConfig['form_filter_type'];
+        $filterCollectionType = $this->filtersConfig['form_filter_collection_type'];
 
         $options = array_replace_recursive(array(
             'form_type' => $filterType
         ), $options);
 
         $form = parent::createForm($filterCollectionType, $filters, $options, $name);
-        $form->add('_sorting', 'hidden', array(
+        $form->add('_sorting', HiddenType::class, array(
             'attr' => array('class' => 'sorting-hidden-field')
         ));
 
