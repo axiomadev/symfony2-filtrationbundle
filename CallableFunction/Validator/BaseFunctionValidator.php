@@ -114,7 +114,7 @@ class BaseFunctionValidator
             $parameter = $reflectionParams[$k];
             $class = $parameter->getClass();
 
-            if ($type['type'] !== $class->getName()) {
+            if ($type['type'] !== $class->getName() && !$class->isSubclassOf($type['type'])) {
                 throw new \LogicException(sprintf('Argument %s must be type of "%s".', $k, $type['type']));
             }
 
