@@ -3,7 +3,7 @@
 namespace Axioma\FiltrationBundle\Filter\Sphinx\API;
 
 use Axioma\FiltrationBundle\Filter\AbstractMultipleChoiceFilter;
-use \SphinxClient as SphinxClient;
+use Sphinx\SphinxClient;
 
 /**
  * Class MultipleChoiceFilter

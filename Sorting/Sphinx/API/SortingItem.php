@@ -3,6 +3,7 @@
 namespace Axioma\FiltrationBundle\Sorting\Sphinx\API;
 
 use Axioma\FiltrationBundle\Sorting\AbstractBaseSortingItem;
+use Sphinx\SphinxClient;
 
 /**
  * Class SortingItem
@@ -15,7 +16,7 @@ class SortingItem extends AbstractBaseSortingItem
      */
     public function getTransformedDirection()
     {
-        return $this->direction == self::DIRECTION_ASC ? SPH_SORT_ATTR_ASC : SPH_SORT_ATTR_DESC;
+        return $this->direction == self::DIRECTION_ASC ? SphinxClient::SPH_SORT_ATTR_ASC : SphinxClient::SPH_SORT_ATTR_DESC;
     }
 
     /**

@@ -3,7 +3,7 @@
 namespace Axioma\FiltrationBundle\Filter\Sphinx\API;
 
 use Axioma\FiltrationBundle\Filter\AbstractDateFilter;
-use \SphinxClient as SphinxClient;
+use Sphinx\SphinxClient;
 
 /**
  * Class DateFilter
@@ -32,7 +32,7 @@ class DateFilter extends AbstractDateFilter
     /**
      * Applies ranged date filter.
      *
-     * @param \SphinxClient $sphinxClient
+     * @param SphinxClient $sphinxClient
      *
      * @return $this
      */
@@ -76,7 +76,7 @@ class DateFilter extends AbstractDateFilter
     /**
      * Applies exact date filter.
      *
-     * @param \SphinxClient $sphinxClient
+     * @param SphinxClient $sphinxClient
      *
      * @return $this
      */

@@ -4,7 +4,7 @@ namespace Axioma\FiltrationBundle\Filter\Sphinx\API;
 
 use Axioma\FiltrationBundle\Filter\AbstractEntityFilter;
 use Doctrine\Common\Collections\Collection;
-use \SphinxClient as SphinxClient;
+use Sphinx\SphinxClient;
 
 /**
  * Class EntityFilter

@@ -3,7 +3,7 @@
 namespace Axioma\FiltrationBundle\Filter\Sphinx\API;
 
 use Axioma\FiltrationBundle\Filter\AbstractBooleanFilter;
-use \SphinxClient as SphinxClient;
+use Sphinx\SphinxClient;
 
 /**
  * Class BooleanFilter
